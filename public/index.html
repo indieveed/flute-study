@@ -8,21 +8,26 @@
 <body>
 <header><div class="wrap mast"><div class="brand"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Flute Study</div><div class="instrument">Concert flute <i></i> C footjoint</div></div></header>
 <main class="wrap">
-<section class="intro"><div><h1>Fingering studio</h1><p>Choose a piano key to see where to place your fingers.</p></div><div class="legend"><span><i class="dot left"></i>Left hand</span><span><i class="dot right"></i>Right hand</span></div></section>
+<section class="intro"><h1>Fingering studio</h1><div class="legend" id="hand-legend" hidden><span><i class="dot left"></i>Left hand</span><span><i class="dot right"></i>Right hand</span></div></section>
+<p id="static-guide">The interactive flute guide needs JavaScript. <a href="https://www.wfg.woodwind.org/flute/">Browse the flute fingering charts</a>.</p>
+<div id="practice" hidden>
 <section class="stage" aria-label="Interactive flute and fingerings">
 <div class="viewport">
-<div id="space" tabindex="0" role="group" aria-label="3D concert flute. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets the view."></div>
+<a class="readout" id="choose-note" href="#piano">
+  <span class="pitch"><span id="pitch"></span><span id="alternate"></span></span>
+  <span class="choose-label">Choose note</span>
+</a>
+<div id="space" inert tabindex="0" role="group" aria-label="3D concert flute. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets the view."></div>
 <canvas id="leaders" aria-hidden="true"></canvas>
-<div class="readout"><span class="overline">Selected note</span><div class="pitch"><span id="pitch"></span><span id="alternate"></span></div></div>
 <div class="inset"><span class="overline">Thumb view</span><div id="rear"></div><span id="thumb-state"></span></div>
 <p id="model-status" role="status">Loading flute…</p>
-<div class="toolbar"><span class="drag-hint"><b aria-hidden="true">⤢</b> Drag to rotate</span><div class="view-actions"><button id="zoomout" aria-label="Zoom out" title="Zoom out">−</button><button id="zoomin" aria-label="Zoom in" title="Zoom in">+</button><button id="reset" title="Restore player’s view"><span aria-hidden="true">↺</span> Reset view</button></div></div>
+<div class="toolbar" id="view-tools" hidden><span class="drag-hint">Drag to rotate</span><div class="view-actions"><button id="zoomout" aria-label="Zoom out" title="Zoom out">−</button><button id="zoomin" aria-label="Zoom in" title="Zoom in">+</button><button id="reset" title="Restore player’s view"><span aria-hidden="true">↺</span> Reset view</button></div></div>
 </div>
 <div class="fingering-dock">
   <div class="fingering-controls">
     <strong id="fingering-count"></strong>
     <div id="fingerings" role="radiogroup" aria-labelledby="fingering-count"></div>
-    <a id="reference" aria-label="View fingering chart" href="https://www.wfg.woodwind.org/flute/">Chart ↗</a>
+    <a id="reference" aria-label="View fingering chart" href="https://www.wfg.woodwind.org/flute/">Fingering chart ↗</a>
   </div>
   <div id="tip-area" class="text-stack"><span id="fingering-tip" role="status"></span></div>
 </div>
@@ -62,9 +67,10 @@
   <div class="hands" id="hands" aria-live="polite" aria-atomic="true"></div>
 </section>
 <p id="cue" role="status" hidden></p>
-<section class="keyboard-panel" aria-label="Note selection"><div class="keyboard-head"><h2>Piano keyboard</h2><div class="step"><label class="sound-toggle"><input id="play-sound" type="checkbox" checked>Play sound</label><span>C4 – C7</span><button id="previous" aria-label="Previous semitone">←</button><button id="next" aria-label="Next semitone">→</button></div></div>
+<section class="keyboard-panel" aria-label="Note selection"><div class="keyboard-head"><h2>Choose a note</h2><div class="step"><label class="sound-toggle"><input id="play-sound" type="checkbox" checked>Play sound</label><span>C4 – C7</span><button id="previous" aria-label="Previous semitone">←</button><button id="next" aria-label="Next semitone">→</button></div></div>
 <p id="audio-status" role="status" hidden>Sound could not play. Select a note to try again.</p>
 <div class="scroll"><div id="piano" role="group" aria-label="Choose a pitch"></div></div></section>
-<footer><span>Concert flute fingerings</span><div><a href="https://www.wfg.woodwind.org/flute/">Fingering chart ↗</a><a href="https://grab3d.com/models/music/flute/">3D model ↗</a><a href="https://theremin.music.uiowa.edu/MISflute.html">Flute recordings ↗</a></div></footer>
+</div>
+<footer><span>Sources</span><div><a href="https://www.wfg.woodwind.org/flute/">Fingering chart ↗</a><a href="https://grab3d.com/models/music/flute/">3D model ↗</a><a href="https://theremin.music.uiowa.edu/MISflute.html">Flute recordings ↗</a></div></footer>
 </main><script type="module" src="./app.js"></script>
 </body></html>

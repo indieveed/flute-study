@@ -13,6 +13,7 @@ let whiteCount = 0;
 for (const [index,note] of notes.entries()) {
   const button = document.createElement('button');
   button.type = 'button';
+  button.id = 'note-' + note.title;
   button.className = 'pkey ' + (note.alternate ? 'black' : 'white');
   button.setAttribute('aria-label', [note.title,note.alternate].filter(Boolean).join(' / '));
   button.title = button.getAttribute('aria-label');
@@ -84,6 +85,8 @@ function select(index, focus=false) {
   get('cue').hidden=!shared;
   get('cue').textContent=shared ? 'Same fingering. ' + (note.octave>previous.octave ? 'Focus a faster air stream for the higher octave.' : 'Relax the air stream for the lower octave.') : '';
   selected=index;
+  get('choose-note').hash = keys[index].id;
+  get('choose-note').setAttribute('aria-label', 'Choose note, currently ' + keys[index].getAttribute('aria-label'));
   get('pitch').replaceChildren(note.name);
   const octave=document.createElement('sub');octave.textContent=note.octave;get('pitch').append(octave);
   get('alternate').textContent=note.alternate ? '/ '+note.alternate : '';
@@ -142,12 +145,18 @@ get('play-sound').onchange = () => {
 };
 get('previous').onclick=()=>selectAndPlay(selected-1);
 get('next').onclick=()=>selectAndPlay(selected+1);
+get('static-guide').hidden = true;
+get('practice').hidden = false;
+get('hand-legend').hidden = false;
 select(selected);
 createViewer(currentFingering().keys).then(result=>{
   viewer=result;viewer.setKeys(currentFingering().keys);get('model-status').hidden=true;
+  get('space').inert = false;
+  get('view-tools').hidden = false;
 }).catch(error=>{
   console.error(error);
+  get('space').hidden = true;
+  document.querySelector('.inset').hidden = true;
   get('model-status').textContent='The 3D view could not load. The finger positions for each hand are listed below.';
-  for (const id of ['reset','zoomin','zoomout']) get(id).disabled=true;
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.warn);
