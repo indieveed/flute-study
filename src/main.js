@@ -1,9 +1,17 @@
 import { notes, contacts } from './fingerings.js';
 import { showPitch, showKeyChart, keyPreview } from './notation.js';
 import { playPreview, stopPreview } from './audio.js';
+import { bindPageTranslations, contactName, displayPitch, initialLanguage, messages, rememberLanguage } from './language.js';
 import { createViewer } from './viewer.js';
 
 const get = id => document.getElementById(id);
+const translatePage = bindPageTranslations();
+let language = initialLanguage();
+let copy = messages[language];
+let pitches;
+let modelFailed = false;
+let octaveCue = '';
+const fingeringText = item => language === 'de' ? item.de : item;
 let selected = 7;
 let viewer;
 const choices = notes.map(() => 0);
@@ -32,10 +40,8 @@ for (const [index,note] of notes.entries()) {
   button.type = 'button';
   button.id = 'note-' + note.title;
   button.className = 'pkey ' + (note.alternate ? 'black' : 'white');
-  button.setAttribute('aria-label', [note.title,note.alternate].filter(Boolean).join(' / '));
-  button.title = button.getAttribute('aria-label');
   if (note.alternate) button.style.left = (whiteCount / 22 * 100) + '%';
-  else { whiteCount++; button.textContent = note.name === 'C' ? note.title : note.name; }
+  else whiteCount++;
   button.onclick = () => selectAndPlay(index);
   button.onkeydown = event => {
     const next = { ArrowLeft:index-1, ArrowRight:index+1, Home:0, End:notes.length-1 }[event.key];
@@ -48,8 +54,8 @@ for (const [index,note] of notes.entries()) {
 function describeHand(keys, hand) {
   return keys.map(id => contacts[id])
     .filter(([side]) => side === hand)
-    .map(([, finger, key]) => key ? finger + ' (' + key + ')' : finger)
-    .join(' · ') || 'All keys released';
+    .map(([, finger, key]) => contactName(finger, language) + (key ? ' (' + contactName(key, language) + ')' : ''))
+    .join(' · ') || copy.released;
 }
 
 // Overlay the alternatives in one grid cell to reserve their actual wrapped height.
@@ -64,18 +70,15 @@ function reserveText(stack, visible, alternatives) {
   stack.replaceChildren(visible, ...measures);
 }
 
-const higherOctaveCue = 'Same fingering. Focus a faster air stream for the higher octave.';
-const lowerOctaveCue = 'Same fingering. Relax the air stream for the lower octave.';
-
 function practiceTip(cue, tip) {
   return [cue, tip].filter(Boolean).join(' ');
 }
 
 function prepareDescriptions() {
   const fingerings = notes.flatMap(note => note.fingerings);
-  const tips = fingerings.flatMap(({ tip }) => [
-    practiceTip(higherOctaveCue, tip),
-    practiceTip(lowerOctaveCue, tip)
+  const tips = fingerings.map(fingeringText).flatMap(({ tip }) => [
+    practiceTip(copy.higher, tip),
+    practiceTip(copy.lower, tip)
   ]);
   reserveText(get('tip-area'), get('fingering-tip'), tips);
   get('hands').replaceChildren(...['Left', 'Right'].map(hand => {
@@ -84,7 +87,7 @@ function prepareDescriptions() {
     const title = document.createElement('b');
     const dot = document.createElement('i');
     dot.className = 'dot ' + hand.toLowerCase();
-    title.append(dot, hand + ' hand');
+    title.append(dot, hand === 'Left' ? copy.left : copy.right);
     const stack = document.createElement('div');
     stack.className = 'text-stack hand-summary';
     const text = document.createElement('span');
@@ -110,14 +113,27 @@ function select(index, focus=false) {
   const previousKeys = currentFingering().keys;
   const nextKeys = note.fingerings[choices[index]].keys;
   const shared = previous.octave !== note.octave && previousKeys.length === nextKeys.length && previousKeys.every(key => nextKeys.includes(key));
-  const octaveCue = shared ? (note.octave > previous.octave ? higherOctaveCue : lowerOctaveCue) : '';
+  octaveCue = shared ? (note.octave > previous.octave ? 'higher' : 'lower') : '';
   selected=index;
+  renderNote(focus);
+}
+
+function renderNote(focus = false) {
+  const index = selected;
+  const note = notes[index];
+  const pitch = pitches[index];
   get('choose-note').hash = keys[index].id;
-  get('choose-note').setAttribute('aria-label', 'Choose note, currently ' + keys[index].getAttribute('aria-label'));
-  get('pitch').replaceChildren(note.name);
-  const octave=document.createElement('sub');octave.textContent=note.octave;get('pitch').append(octave);
-  get('alternate').textContent=note.alternate ? '/ '+note.alternate : '';
-  get('fingering-count').textContent = note.fingerings.length + (note.fingerings.length === 1 ? ' fingering' : ' fingerings');
+  get('choose-note').setAttribute('aria-label', copy.choose + keys[index].getAttribute('aria-label'));
+  get('pitch').replaceChildren(pitch.name);
+  if (language === 'de') {
+    get('pitch').append(pitch.octave);
+  } else {
+    const octave = document.createElement('sub');
+    octave.textContent = pitch.octave;
+    get('pitch').append(octave);
+  }
+  get('alternate').textContent=pitch.alternate ? '/ '+pitch.alternate : '';
+  get('fingering-count').textContent = note.fingerings.length + ' ' + (note.fingerings.length === 1 ? copy.singular : copy.plural);
   fingeringRow.replaceChildren(...note.fingerings.map((item, i) => {
     const label = document.createElement('label');
     label.className = 'fingering-option';
@@ -126,18 +142,20 @@ function select(index, focus=false) {
     radio.name = 'fingering';
     radio.value = String(i);
     radio.checked = i === choices[index];
-    radio.setAttribute('aria-description', 'Left hand: ' + describeHand(item.keys, 'Left') + '. Right hand: ' + describeHand(item.keys, 'Right') + '.');
+    radio.setAttribute('aria-description', copy.left + ': ' + describeHand(item.keys, 'Left') + '. ' + copy.right + ': ' + describeHand(item.keys, 'Right') + '.');
     const caption = document.createElement('span');
     caption.className = 'choice-caption';
-    caption.append(radio, item.label);
+    caption.append(radio, fingeringText(item).label);
     label.append(caption, keyPreview(item.keys));
     return label;
   }));
-  showPitch(note);
-  renderFingering(octaveCue);
+  showPitch(note, pitch, copy);
+  renderFingering();
   keys.forEach((key,i)=>{
     key.setAttribute('aria-pressed',String(i===index));key.tabIndex=i===index ? 0 : -1;
-    key.textContent=notes[i].alternate ? (i===index ? notes[i].name : '') : notes[i].name==='C' || i===index ? notes[i].title : notes[i].name;
+    const display = pitches[i];
+    key.textContent = display.alternate ? (i === index ? display.name : '')
+      : notes[i].name === 'C' || i === index ? display.title : display.name;
   });
   if (focus) keys[index].focus({preventScroll:true});
   const scroller=get('piano').parentElement;
@@ -146,26 +164,29 @@ function select(index, focus=false) {
   if (keyBounds.right>scrollBounds.right) scroller.scrollLeft+=keyBounds.right-scrollBounds.right+5;
   get('previous').disabled=index===0;get('next').disabled=index===notes.length-1;
 }
-function renderFingering(octaveCue = '') {
-  const { keys, tip, label } = currentFingering();
+function renderFingering() {
+  const item = currentFingering();
+  const { keys, label } = item;
+  const text = fingeringText(item);
   const card = fingeringRow.children[choices[selected]];
   const right = card.offsetLeft + card.offsetWidth;
   if (card.offsetLeft < fingeringRow.scrollLeft) fingeringRow.scrollLeft = card.offsetLeft;
   else if (right > fingeringRow.scrollLeft + fingeringRow.clientWidth) fingeringRow.scrollLeft = right - fingeringRow.clientWidth;
   updateScrollButtons();
-  get('fingering-tip').textContent = practiceTip(octaveCue, tip);
+  get('fingering-tip').textContent = practiceTip(copy[octaveCue], text.tip);
   const chart = choices[selected] === 0 ? 'bas' : 'alt';
   const register = selected < 14 ? 1 : selected < 26 ? 2 : 3;
   const page = label === 'B♭ thumb position' ? 'fl_fing' : 'fl_' + chart + '_' + register;
   get('reference').href = 'https://www.wfg.woodwind.org/flute/' + page + '.html';
-  get('thumb-state').textContent=keys.includes('thumbBb') ? 'Thumb down · B♭ key' : keys.includes('thumb') ? 'Thumb down · B key' : 'Thumb lifted';
-  showKeyChart(notes[selected].title, label, keys);
+  get('thumb-state').textContent=keys.includes('thumbBb') ? copy.thumbBb : keys.includes('thumb') ? copy.thumb : copy.lifted;
+  showKeyChart(pitches[selected].title + ', ' + text.label + copy.chart, keys);
   for (const text of get('hands').querySelectorAll('.hand-description')) {
     text.textContent = describeHand(keys, text.dataset.hand);
   }
   viewer?.setKeys(keys);
 }
 fingeringRow.onchange = event => {
+  octaveCue = '';
   choices[selected] = Number(event.target.value);
   renderFingering();
 };
@@ -178,9 +199,32 @@ get('next').onclick=()=>selectAndPlay(selected+1);
 get('static-guide').hidden = true;
 get('practice').hidden = false;
 get('hand-legend').hidden = false;
-prepareDescriptions();
-select(selected);
-createViewer(currentFingering().keys).then(result=>{
+function applyLanguage() {
+  copy = messages[language];
+  pitches = notes.map(note => displayPitch(note, language));
+  translatePage(language);
+  if (modelFailed) get('model-status').textContent = copy.modelError;
+  for (const button of get('languages').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.lang === language));
+  }
+  keys.forEach((key, index) => {
+    const { title, alternate } = pitches[index];
+    key.title = [title, alternate].filter(Boolean).join(' / ');
+    key.setAttribute('aria-label', key.title);
+  });
+  prepareDescriptions();
+  renderNote();
+}
+get('languages').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button || button.lang === language) return;
+  language = button.lang;
+  rememberLanguage(language);
+  applyLanguage();
+};
+get('languages').hidden = false;
+applyLanguage();
+createViewer(currentFingering().keys, () => language).then(result=>{
   viewer=result;viewer.setKeys(currentFingering().keys);get('model-status').hidden=true;
   get('space').inert = false;
   get('view-tools').hidden = false;
@@ -188,6 +232,7 @@ createViewer(currentFingering().keys).then(result=>{
   console.error(error);
   get('space').hidden = true;
   document.querySelector('.inset').hidden = true;
-  get('model-status').textContent='The 3D view could not load. The finger positions for each hand are listed below.';
+  modelFailed = true;
+  get('model-status').textContent = copy.modelError;
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.warn);

@@ -18,10 +18,11 @@ function textAt(x, y, text, className) {
   return symbol;
 }
 
-export function showPitch(note) {
+export function showPitch(note, display, copy) {
   const staff = document.getElementById('staff');
   const pitches = [note.title, note.alternate].filter(Boolean);
-  staff.setAttribute('aria-label', 'Treble staff: ' + pitches.join(' or '));
+  if (note.name === 'A♯' && display.name === 'b') pitches.reverse();
+  staff.setAttribute('aria-label', copy.staff + [display.title, display.alternate].filter(Boolean).join(copy.or));
   const symbols = document.getElementById('staff-pitches');
   symbols.replaceChildren();
   const ottava = note.octave === 7 || (note.octave === 6 && ['A', 'B'].includes(note.name[0]));
@@ -60,8 +61,8 @@ export function keyPreview(pressedKeys) {
   return preview;
 }
 
-export function showKeyChart(pitch, fingering, pressedKeys) {
+export function showKeyChart(description, pressedKeys) {
   const chart = document.getElementById('key-chart');
-  chart.setAttribute('aria-label', pitch + ', ' + fingering + ' flute fingering. Finger positions follow.');
+  chart.setAttribute('aria-label', description);
   fillKeys(chart, pressedKeys);
 }

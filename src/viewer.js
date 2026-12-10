@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { contactName } from './language.js';
 import { contacts } from './fingerings.js';
 
 const linked = {
@@ -9,7 +10,7 @@ const linked = {
 const clamp = THREE.MathUtils.clamp;
 const colours = { Left: '#ffbf78', Right: '#75e0bd' };
 
-export async function createViewer(initialKeys) {
+export async function createViewer(initialKeys, getLanguage) {
   const host = document.querySelector('#space');
   const overlay = document.querySelector('#leaders');
   const rear = document.querySelector('#rear');
@@ -92,7 +93,10 @@ export async function createViewer(initialKeys) {
       const point = anchors[id].clone().add(parts[id].group.position).project(camera);
       if (Math.abs(point.x) > .99 || Math.abs(point.y) > .93) continue;
       const [hand, finger, key] = contacts[id];
-      const label = width < 650 ? finger : finger + (key ? ' · ' + key.replace(' lever','').replace(' key','').replace(' roller','') : '');
+      const language = getLanguage();
+      const fingerLabel = contactName(finger, language, width < 500);
+      const keyLabel = key && contactName(key, language).replace(/ (lever|key|roller)$/, '');
+      const label = width >= 650 && keyLabel ? fingerLabel + ' · ' + keyLabel : fingerLabel;
       const x = (point.x + 1) * width / 2;
       const y = (1 - point.y) * height / 2;
       items.push({ x, y, label, hand, w: ctx.measureText(label).width + 16 });

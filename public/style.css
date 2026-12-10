@@ -47,6 +47,7 @@
 .fingering-option {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
   align-items: center;
   gap: 5px;
@@ -60,6 +61,7 @@
   cursor: pointer;
 }
 .choice-caption { display: flex; align-items: center; gap: 7px; padding: 0 2px; line-height: 1.2; }
+:lang(de).choice-caption { min-height: 2lh; overflow-wrap: anywhere; }
 .choice-caption input { flex-shrink: 0; }
 .key-preview {
   display: block;
@@ -191,3 +193,9 @@
   footer { align-items: flex-start; gap: 8px; flex-wrap: wrap; font-size: 11px; }
   footer a { margin: 0 12px 0 0; }
 }
+
+.mast-tools, #languages { display: flex; align-items: center; }
+.mast-tools { gap: clamp(8px, 2vw, 24px); }
+#languages { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+#languages button { color: var(--ink); background: transparent; border: 0; min-height: 28px; padding: 0 7px; font-size: 12px; }
+#languages button[aria-pressed=true] { color: white; background: #235d4a; }
