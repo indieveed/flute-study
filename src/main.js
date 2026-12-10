@@ -9,6 +9,23 @@ let viewer;
 const choices = notes.map(() => 0);
 const currentFingering = () => notes[selected].fingerings[choices[selected]];
 const keys = [];
+const fingeringRow = get('fingerings');
+function updateScrollButtons() {
+  const end = fingeringRow.scrollWidth - fingeringRow.clientWidth;
+  get('fingering-scroll').hidden = end <= 1;
+  get('scroll-back').disabled = fingeringRow.scrollLeft <= 1;
+  get('scroll-forward').disabled = fingeringRow.scrollLeft >= end - 1;
+}
+function scrollFingerings(direction) {
+  const [first, second] = fingeringRow.children;
+  if (second) fingeringRow.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) });
+  updateScrollButtons();
+}
+get('scroll-back').onclick = () => scrollFingerings(-1);
+get('scroll-forward').onclick = () => scrollFingerings(1);
+fingeringRow.addEventListener('scroll', updateScrollButtons, { passive: true });
+new ResizeObserver(updateScrollButtons).observe(fingeringRow);
+
 let whiteCount = 0;
 for (const [index,note] of notes.entries()) {
   const button = document.createElement('button');
@@ -91,7 +108,7 @@ function select(index, focus=false) {
   const octave=document.createElement('sub');octave.textContent=note.octave;get('pitch').append(octave);
   get('alternate').textContent=note.alternate ? '/ '+note.alternate : '';
   get('fingering-count').textContent = note.fingerings.length + (note.fingerings.length === 1 ? ' fingering' : ' fingerings');
-  get('fingerings').replaceChildren(...note.fingerings.map((item, i) => {
+  fingeringRow.replaceChildren(...note.fingerings.map((item, i) => {
     const label = document.createElement('label');
     label.className = 'fingering-option';
     const radio = document.createElement('input');
@@ -122,6 +139,11 @@ function select(index, focus=false) {
 }
 function renderFingering() {
   const { keys, tip, label } = currentFingering();
+  const card = fingeringRow.children[choices[selected]];
+  const right = card.offsetLeft + card.offsetWidth;
+  if (card.offsetLeft < fingeringRow.scrollLeft) fingeringRow.scrollLeft = card.offsetLeft;
+  else if (right > fingeringRow.scrollLeft + fingeringRow.clientWidth) fingeringRow.scrollLeft = right - fingeringRow.clientWidth;
+  updateScrollButtons();
   get('fingering-tip').textContent = tip;
   const chart = choices[selected] === 0 ? 'bas' : 'alt';
   const register = selected < 14 ? 1 : selected < 26 ? 2 : 3;
@@ -134,7 +156,7 @@ function renderFingering() {
   }
   viewer?.setKeys(keys);
 }
-get('fingerings').onchange = event => {
+fingeringRow.onchange = event => {
   choices[selected] = Number(event.target.value);
   get('cue').classList.add('text-measure');
   renderFingering();

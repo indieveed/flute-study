@@ -24,7 +24,26 @@
 }
 .fingering-controls { column-gap: 16px; }
 #fingering-count { font-size: 15px; }
-#fingerings { gap: 8px; align-items: stretch; }
+#fingerings {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9cb2a5 #19332f;
+}
+#fingering-scroll { display: flex; gap: 4px; }
+#fingering-scroll button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #758a80;
+  border-radius: 50%;
+  background: transparent;
+  line-height: 1;
+}
 .fingering-option {
   position: relative;
   display: grid;
@@ -32,6 +51,7 @@
   align-items: center;
   gap: 5px;
   width: 168px;
+  flex: none;
   padding: 7px;
   border: 1px solid #758a80;
   border-radius: 8px;
@@ -58,7 +78,7 @@
   color: #19372c;
   border-color: #edf2e4;
 }
-.fingering-option:has(:focus-visible) { outline: 3px solid #ffbf78; outline-offset: 2px; }
+.fingering-option:has(:focus-visible) { outline: 3px solid #ffbf78; outline-offset: -3px; }
 .fingering-option input { margin: 0; width: 15px; height: 15px; accent-color: #235d4a; cursor: pointer; }
 #reference { font-size: 12px; color: #d3dfd5; margin-left: auto; text-underline-offset: 3px; }
 #tip-area { margin-top: 8px; font-size: 14px; color: #d9e3da; }
@@ -69,8 +89,8 @@
   #fingerings { order: 1; flex-basis: 100%; }
 }
 @media (max-width: 580px) {
-  #fingerings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fingering-option { width: auto; }
+  .fingering-option { width: calc((100% - 8px) / 2); }
+  #fingerings:has(> :nth-child(3)) .fingering-option { width: min(168px, 43%); }
 }
 @font-face {
   font-family: Bravura;
