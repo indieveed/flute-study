@@ -21,7 +21,7 @@ function textAt(x, y, text, className) {
 export function showPitch(note, display, copy) {
   const staff = document.getElementById('staff');
   const pitches = [note.title, note.alternate].filter(Boolean);
-  if (note.name === 'A♯' && display.name === 'b') pitches.reverse();
+  if (display.flatFirst) pitches.reverse();
   staff.setAttribute('aria-label', copy.staff + [display.title, display.alternate].filter(Boolean).join(copy.or));
   const symbols = document.getElementById('staff-pitches');
   symbols.replaceChildren();

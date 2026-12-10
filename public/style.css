@@ -61,7 +61,7 @@
   cursor: pointer;
 }
 .choice-caption { display: flex; align-items: center; gap: 7px; padding: 0 2px; line-height: 1.2; }
-:lang(de).choice-caption { min-height: 2lh; overflow-wrap: anywhere; }
+:is(:lang(de), :lang(it)).choice-caption { min-height: 2lh; overflow-wrap: anywhere; }
 .choice-caption input { flex-shrink: 0; }
 .key-preview {
   display: block;
@@ -199,3 +199,10 @@
 #languages { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 #languages button { color: var(--ink); background: transparent; border: 0; min-height: 28px; padding: 0 7px; font-size: 12px; }
 #languages button[aria-pressed=true] { color: white; background: #235d4a; }
+
+:lang(it) #piano { min-width: 880px; }
+@media (max-width: 420px) {
+  .mast .brand { white-space: nowrap; flex-shrink: 0; }
+  .instrument { flex-direction: column; align-items: flex-end; gap: 0; line-height: 1.2; }
+  .instrument i { display: none; }
+}

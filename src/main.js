@@ -11,7 +11,7 @@ let copy = messages[language];
 let pitches;
 let modelFailed = false;
 let octaveCue = '';
-const fingeringText = item => language === 'de' ? item.de : item;
+const fingeringText = item => language === 'en' ? item : item[language];
 let selected = 7;
 let viewer;
 const choices = notes.map(() => 0);
