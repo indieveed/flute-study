@@ -2,23 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f5ee"><title data-de="Flute Study · Griffstudio" data-it="Flute Study · Diteggiature">Flute Study · Fingering studio</title>
+<meta name="theme-color" content="#f6f5ee"><title data-de="Flute Study · Griffstudio" data-it="Flute Study · Diteggiature">Flute Study · Flute practice studio</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <header><div class="wrap mast"><div class="brand"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Flute Study</div><div class="mast-tools"><div class="instrument"><span data-de="Querflöte" data-it="Flauto traverso">Concert flute</span><i></i><span data-de="C-Fuß" data-it="Trombino in Do">C footjoint</span></div>
 <div id="languages" role="group" aria-label="Language" data-de-label="Sprache" data-it-label="Lingua" hidden><button type="button" lang="en" aria-label="English">EN</button><button type="button" lang="de" aria-label="Deutsch">DE</button><button type="button" lang="it" aria-label="Italiano">IT</button></div></div></div></header>
 <main class="wrap">
-<section class="intro"><h1 data-de="Griffstudio" data-it="Diteggiature">Fingering studio</h1><div class="legend" id="hand-legend" hidden><span><i class="dot left"></i><span data-de="Linke Hand" data-it="Mano sinistra">Left hand</span></span><span><i class="dot right"></i><span data-de="Rechte Hand" data-it="Mano destra">Right hand</span></span></div></section>
+<section class="intro"><h1 data-de="Griffstudio" data-it="Diteggiature">Flute practice studio</h1><div class="legend" id="hand-legend" hidden><span><i class="dot left"></i><span data-de="Linke Hand" data-it="Mano sinistra">Left hand</span></span><span><i class="dot right"></i><span data-de="Rechte Hand" data-it="Mano destra">Right hand</span></span></div></section>
 <p id="static-guide"><span data-de="Die interaktive Grifftabelle benötigt JavaScript." data-it="La guida interattiva richiede JavaScript.">The interactive flute guide needs JavaScript.</span> <a href="https://www.wfg.woodwind.org/flute/" data-de="Grifftabellen für Querflöte öffnen" data-it="Consulta le diteggiature per flauto traverso">Browse the flute fingering charts</a>.</p>
 <noscript><p lang="de">Die interaktive Grifftabelle benötigt JavaScript. <a href="https://www.wfg.woodwind.org/flute/">Grifftabellen für Querflöte öffnen</a>.</p><p lang="it">La guida interattiva richiede JavaScript. <a href="https://www.wfg.woodwind.org/flute/">Consulta le diteggiature per flauto traverso</a>.</p></noscript>
 <div id="practice" hidden>
 <section class="stage" aria-label="Interactive flute and fingerings" data-de-label="Interaktive Flöte und Griffe" data-it-label="Flauto interattivo e diteggiature">
 <div class="viewport">
 <a class="readout" id="choose-note" href="#piano">
-  <span class="pitch"><span id="pitch"></span><span id="alternate"></span></span>
+  <span class="pitch" id="guide-pitch"><span id="pitch"></span><span id="alternate"></span></span>
+  <span class="pitch" id="outside-pitch" hidden></span>
   <span class="choose-label" data-de="Ton wählen" data-it="Scegli una nota">Choose note</span>
 </a>
+<div class="tuner-overlay">
+<button type="button" id="tuner-toggle" aria-pressed="false" aria-controls="tuner-panel" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 3v7a5 5 0 0 0 10 0V3m-5 12v6"/></svg><span data-de="Stimmgerät" data-it="Accordatore">Tuner</span></button>
+<div id="tuner-panel" hidden>
+  <div class="tuner-controls">
+    <div class="tuner-modes" role="group" aria-label="Tuning mode" data-de-label="Stimmmodus" data-it-label="Modalità di accordatura">
+      <button type="button" id="follow" aria-pressed="true" data-de="Folgen" data-it="Segui">Follow</button>
+      <button type="button" id="stay" aria-pressed="false" data-de="Halten" data-it="Mantieni">Stay</button>
+    </div>
+    <label class="calibration"><span data-de="a′" data-it="La4">A4</span><input id="calibration" type="number" min="415" max="466" step="1" value="440" aria-label="Reference tuning in hertz" data-de-label="Kammerton in Hertz" data-it-label="Frequenza di riferimento in hertz"><span>Hz</span></label>
+  </div>
+  <div class="tuner-scale"><span aria-hidden="true" data-de="Tief" data-it="Calante">Flat</span>
+    <div class="tuner-dial">
+      <svg aria-hidden="true" viewBox="0 0 400 48" preserveAspectRatio="none">
+        <path class="arc" d="M8 41 Q200 -15 392 41"/><path id="arc-ticks" class="arc"/>
+        <path class="in-tune-band" d="M180.8 13.28 Q200 12.72 219.2 13.28"/>
+        <path class="arc-center" d="M200 9 l4 4 -4 4 -4 -4 Z"/>
+        <g id="arc-pointer" visibility="hidden"><path d="M-5 -12 H5 L0 -4 Z"/></g>
+      </svg>
+      <div class="dial-caption"><span id="tuner-reading"></span><span id="tuner-listening" role="status"></span></div>
+    </div>
+    <span aria-hidden="true" data-de="Hoch" data-it="Crescente">Sharp</span>
+  </div>
+  <div class="tuner-message"><span id="tuner-status" role="status"></span> <button type="button" id="tuner-retry" data-de="Erneut versuchen" data-it="Riprova" hidden>Retry</button></div>
+</div>
+</div>
 <div id="space" inert tabindex="0" role="group" aria-label="3D concert flute. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets the view." data-de-label="3D-Querflöte. Zum Drehen ziehen oder Pfeiltasten verwenden. Plus und Minus zoomen, Pos1 setzt die Ansicht zurück." data-it-label="Flauto traverso in 3D. Trascina o usa le frecce per ruotare. Usa più e meno per lo zoom e Home per ripristinare la vista."></div>
 <canvas id="leaders" aria-hidden="true"></canvas>
 <div class="inset"><span class="overline" data-de="Daumenansicht" data-it="Vista del pollice">Thumb view</span><div id="rear"></div><span id="thumb-state"></span></div>
@@ -27,7 +53,7 @@
 </div>
 <div class="fingering-dock">
   <div class="fingering-controls">
-    <strong id="fingering-count"></strong>
+    <div class="fingering-summary"><strong id="fingering-count"></strong><span id="retained-fingering" hidden></span></div>
     <div id="fingering-scroll" hidden>
       <button id="scroll-back" type="button" aria-label="Scroll fingerings left" data-de-label="Griffe nach links scrollen" data-it-label="Scorri le diteggiature verso sinistra" aria-controls="fingerings">←</button>
       <button id="scroll-forward" type="button" aria-label="Scroll fingerings right" data-de-label="Griffe nach rechts scrollen" data-it-label="Scorri le diteggiature verso destra" aria-controls="fingerings">→</button>
@@ -72,10 +98,25 @@
   </div>
   <div class="hands" id="hands" aria-live="polite" aria-atomic="true"></div>
 </section>
-<section class="keyboard-panel" aria-label="Note selection" data-de-label="Tonauswahl" data-it-label="Scelta della nota"><div class="keyboard-head"><h2 data-de="Ton wählen" data-it="Scegli una nota">Choose a note</h2><div class="step"><label class="sound-toggle"><input id="play-sound" type="checkbox" checked><span data-de="Ton abspielen" data-it="Riproduci il suono">Play sound</span></label><span data-de="c′ – c⁗" data-it="Do4 – Do7">C4 – C7</span><button id="previous" aria-label="Previous semitone" data-de-label="Einen Halbton tiefer" data-it-label="Scendi di un semitono">←</button><button id="next" aria-label="Next semitone" data-de-label="Einen Halbton höher" data-it-label="Sali di un semitono">→</button></div></div>
+<section class="keyboard-panel" aria-label="Note selection" data-de-label="Tonauswahl" data-it-label="Scelta della nota">
+<div class="keyboard-head">
+  <h2 data-de="Ton wählen" data-it="Scegli una nota">Choose a note</h2>
+  <div class="playback-controls">
+    <fieldset id="sound-mode" aria-label="Sound" data-de-label="Klang" data-it-label="Suono">
+      <label><input type="radio" name="sound" value="flute" checked><span data-de="Flötenton" data-it="Nota di flauto">Flute note</span></label>
+      <label><input type="radio" name="sound" value="drone"><span data-de="Bordunakkord" data-it="Accordo di bordone">Drone chord</span></label>
+      <label><input type="radio" name="sound" value="off"><span data-de="Aus" data-it="Disattivato">Off</span></label>
+    </fieldset>
+    <div class="volume-control">
+      <label for="volume" data-de="Lautstärke" data-it="Volume">Volume</label>
+      <input id="volume" type="range" min="0" max="100" value="100">
+      <span id="volume-value" aria-hidden="true">100%</span>
+    </div>
+  </div>
+  <div class="step"><span data-de="c′ – c⁗" data-it="Do4 – Do7">C4 – C7</span><button id="previous" aria-label="Previous semitone" data-de-label="Einen Halbton tiefer" data-it-label="Scendi di un semitono">←</button><button id="next" aria-label="Next semitone" data-de-label="Einen Halbton höher" data-it-label="Sali di un semitono">→</button></div></div>
 <p id="audio-status" role="status" hidden data-de="Der Ton konnte nicht abgespielt werden. Wähle erneut einen Ton." data-it="Impossibile riprodurre il suono. Seleziona una nota per riprovare.">Sound could not play. Select a note to try again.</p>
 <div class="scroll"><div id="piano" role="group" aria-label="Choose a pitch" data-de-label="Tonhöhe wählen" data-it-label="Scegli una nota"></div></div></section>
 </div>
-<footer><span data-de="Quellen" data-it="Fonti">Sources</span><div><a href="https://www.wfg.woodwind.org/flute/" data-de="Grifftabelle ↗" data-it="Diteggiature ↗">Fingering chart ↗</a><a href="https://grab3d.com/models/music/flute/" data-de="3D-Modell ↗" data-it="Modello 3D ↗">3D model ↗</a><a href="https://theremin.music.uiowa.edu/MISflute.html" data-de="Flötenaufnahmen ↗" data-it="Registrazioni di flauto ↗">Flute recordings ↗</a></div></footer>
+<footer><span data-de="Quellen" data-it="Fonti">Sources</span><div><a href="https://www.wfg.woodwind.org/flute/" data-de="Grifftabelle ↗" data-it="Diteggiature ↗">Fingering chart ↗</a><a href="https://grab3d.com/models/music/flute/" data-de="3D-Modell ↗" data-it="Modello 3D ↗">3D model ↗</a><a href="https://theremin.music.uiowa.edu/MISflute.html" data-de="Flötenaufnahmen ↗" data-it="Registrazioni di flauto ↗">Flute recordings ↗</a><a href="./assets/cello-recording.txt" data-de="Celloaufnahmen ↗" data-it="Registrazioni di violoncello ↗">Cello recordings ↗</a></div></footer>
 </main><script type="module" src="./app.js"></script>
 </body></html>

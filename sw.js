@@ -1,7 +1,7 @@
 
 const prefix = 'flute-study-' + self.registration.scope + '-';
-const cacheName = prefix + '14e44116aefd';
-const files = ["index.html","style.css","app.js","assets/bravura-LICENSE.txt","assets/bravura.woff2","assets/concert-flute.glb","assets/flute-notes.mp3","assets/flute-recording.txt","assets/sans-LICENSE.txt","assets/sans.woff2","assets/serif-LICENSE.txt","assets/serif.woff2","assets/three-LICENSE.txt"];
+const cacheName = prefix + 'c39623e3c521';
+const files = ["index.html","style.css","app.js","assets/bravura-LICENSE.txt","assets/bravura.woff2","assets/cello-drone.flac","assets/cello-recording.txt","assets/concert-flute.glb","assets/flute-notes.mp3","assets/flute-recording.txt","assets/sans-LICENSE.txt","assets/sans.woff2","assets/serif-LICENSE.txt","assets/serif.woff2","assets/three-LICENSE.txt"];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(cacheName);
   await cache.addAll(files.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
