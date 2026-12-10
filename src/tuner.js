@@ -73,13 +73,15 @@ export function createTuner({ selection, select, language, stopPreview }) {
     const index = target ?? selection();
     const outside = !inRange(index);
     const cents = hz !== null && target !== null ? (pitchIndex(hz, reference) - target) * 100 : null;
+    const inTune = cents !== null && Math.abs(cents) <= 5;
+    panel.classList.toggle('in-tune', inTune);
     const error = !['off', 'waiting', 'ready'].includes(state);
     get('guide-pitch').hidden = outside;
     get('outside-pitch').hidden = !outside;
     if (outside) setText('outside-pitch', pitchName(index, language()));
     let reading = '';
     if (cents !== null) {
-      reading = Math.abs(cents) <= 5 ? copy.inTune :
+      reading = inTune ? copy.inTune :
         Math.round(Math.abs(cents)) + ' ' + (cents < 0 ? copy.flat : copy.sharp);
       const [x, y] = point(Math.max(-50, Math.min(50, cents)));
       const angle = Math.abs(cents) > 50 ? Math.sign(cents) * -90 : 0;
@@ -87,8 +89,8 @@ export function createTuner({ selection, select, language, stopPreview }) {
     }
     pointer.setAttribute('visibility', cents === null ? 'hidden' : 'visible');
     setText('tuner-reading', reading);
-    const status = error || state === 'waiting' ? copy[state] : outside ? copy.outside :
-      state === 'ready' && !reading ? copy.ready : '';
+    setText('tuner-listening', state === 'ready' && !outside && !reading ? copy.ready : '');
+    const status = error || state === 'waiting' ? copy[state] : outside ? copy.outside : '';
     setText('tuner-status', status);
     panel.classList.toggle('needs-access', error || state === 'waiting');
     get('retained-fingering').hidden = !outside || state === 'off';

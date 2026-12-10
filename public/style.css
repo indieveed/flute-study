@@ -248,18 +248,31 @@
 .calibration input::-webkit-inner-spin-button { appearance: none; }
 .tuner-scale {
   grid-area: scale; display: flex; align-items: end; gap: 6px; min-width: 0;
+  margin-inline-end: clamp(6px, 1.5vw, 18px);
   color: #e9eee1; font-size: 12px;
 }
-.tuner-scale svg { flex: 1; min-width: 0; height: 45px; overflow: visible; }
+.tuner-dial { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.tuner-dial svg, .dial-caption { grid-area: 1 / 1; }
+.tuner-scale svg { width: 100%; height: 45px; overflow: visible; }
+.dial-caption {
+  justify-self: center; align-self: end; white-space: nowrap;
+  font-size: 13px; font-variant-numeric: tabular-nums;
+}
 .arc, .arc-center { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; }
 .arc-center { fill: #253d36; }
 #arc-pointer { fill: #fff8df; }
+.in-tune-band { display: none; }
+.in-tune .tuner-scale svg { color: #a4e99c; }
+.in-tune .in-tune-band {
+  display: inline; fill: none; stroke: currentColor; stroke-width: 3;
+  stroke-linecap: round; vector-effect: non-scaling-stroke;
+}
+.in-tune #arc-pointer, .in-tune .arc-center { fill: currentColor; }
 .tuner-message { grid-area: message; text-align: center; font-size: 12px; color: #d3dfd5; }
 .needs-access .tuner-scale { visibility: hidden; }
 .needs-access .tuner-message { grid-area: scale; align-self: center; }
 #tuner-retry { pointer-events: auto; padding: 3px; text-decoration: underline; text-underline-offset: 3px; }
-#tuner-reading { font-size: 13px; font-variant-numeric: tabular-nums; }
-#tuner-reading:empty, .viewport:has(#tuner-panel:not([hidden])) .choose-label { display: none; }
+.viewport:has(#tuner-panel:not([hidden])) .choose-label { display: none; }
 .fingering-summary { display: grid; }
 #retained-fingering { font-size: 12px; color: #d3dfd5; }
 .sound-toggle:has(:disabled) { opacity: .55; cursor: default; }
@@ -273,6 +286,8 @@
   .viewport:has(#tuner-panel:not([hidden])) .drag-hint { visibility: hidden; }
   .viewport:has(#tuner-panel:not([hidden])) #alternate { display: none; }
   .tuner-scale svg { height: 27px; }
+  .dial-caption { grid-row: 2; font-size: 11px; line-height: 14px; }
+  .tuner-scale > span { align-self: start; margin-top: 9px; }
   .tuner-scale { align-self: center; gap: 3px; font-size: 11px; }
   .tuner-controls { font-size: 12px; }
   .tuner-modes button { padding: 0 6px; min-height: 25px; }
@@ -281,8 +296,8 @@
   .needs-access .tuner-message { grid-area: controls; text-align: start; font-size: 13px; }
 }
 @media (max-width: 480px) {
-  .tuner-scale span { font-size: 0; }
-  .tuner-scale span::before { font: 16px Georgia, serif; }
-  .tuner-scale span:first-child::before { content: '♭'; }
-  .tuner-scale span:last-child::before { content: '♯'; }
+  .tuner-scale > span { font-size: 0; }
+  .tuner-scale > span::before { font: 16px Georgia, serif; }
+  .tuner-scale > span:first-child::before { content: '♭'; }
+  .tuner-scale > span:last-child::before { content: '♯'; }
 }
