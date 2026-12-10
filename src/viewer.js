@@ -13,6 +13,7 @@ export async function createViewer(initialKeys) {
   const host = document.querySelector('#space');
   const overlay = document.querySelector('#leaders');
   const rear = document.querySelector('#rear');
+  const thumbView = rear.closest('.inset');
   const ctx = overlay.getContext('2d');
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setClearColor(0, 0);
@@ -109,8 +110,15 @@ export async function createViewer(initialKeys) {
         item.left = Math.min(item.left,edge-item.w);
         edge = item.left - 4;
       }
+      let y = height * (hand === 'Left' ? .37 : .77);
+      if (hand === 'Right' && y + 10 > thumbView.offsetTop) {
+        const left = thumbView.offsetLeft;
+        const right = left + thumbView.offsetWidth;
+        if (row.some(item => item.left < right && item.left + item.w > left)) {
+          y = thumbView.offsetTop - 14;
+        }
+      }
       for (const item of row) {
-        const y = height * (hand === 'Left' ? .37 : .77);
         const endX = clamp(item.x,item.left+5,item.left+item.w-5);
         ctx.strokeStyle = colours[hand]; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(item.x,item.y);
