@@ -64,8 +64,20 @@ function reserveText(stack, visible, alternatives) {
   stack.replaceChildren(visible, ...measures);
 }
 
-function prepareDescriptions(fingerings) {
-  reserveText(get('tip-area'), get('fingering-tip'), fingerings.map(item => item.tip));
+const higherOctaveCue = 'Same fingering. Focus a faster air stream for the higher octave.';
+const lowerOctaveCue = 'Same fingering. Relax the air stream for the lower octave.';
+
+function practiceTip(cue, tip) {
+  return [cue, tip].filter(Boolean).join(' ');
+}
+
+function prepareDescriptions() {
+  const fingerings = notes.flatMap(note => note.fingerings);
+  const tips = fingerings.flatMap(({ tip }) => [
+    practiceTip(higherOctaveCue, tip),
+    practiceTip(lowerOctaveCue, tip)
+  ]);
+  reserveText(get('tip-area'), get('fingering-tip'), tips);
   get('hands').replaceChildren(...['Left', 'Right'].map(hand => {
     const group = document.createElement('div');
     group.className = 'hand';
@@ -98,9 +110,7 @@ function select(index, focus=false) {
   const previousKeys = currentFingering().keys;
   const nextKeys = note.fingerings[choices[index]].keys;
   const shared = previous.octave !== note.octave && previousKeys.length === nextKeys.length && previousKeys.every(key => nextKeys.includes(key));
-  get('cue').classList.remove('text-measure');
-  get('cue').hidden=!shared;
-  get('cue').textContent=shared ? 'Same fingering. ' + (note.octave>previous.octave ? 'Focus a faster air stream for the higher octave.' : 'Relax the air stream for the lower octave.') : '';
+  const octaveCue = shared ? (note.octave > previous.octave ? higherOctaveCue : lowerOctaveCue) : '';
   selected=index;
   get('choose-note').hash = keys[index].id;
   get('choose-note').setAttribute('aria-label', 'Choose note, currently ' + keys[index].getAttribute('aria-label'));
@@ -123,9 +133,8 @@ function select(index, focus=false) {
     label.append(caption, keyPreview(item.keys));
     return label;
   }));
-  prepareDescriptions(note.fingerings);
   showPitch(note);
-  renderFingering();
+  renderFingering(octaveCue);
   keys.forEach((key,i)=>{
     key.setAttribute('aria-pressed',String(i===index));key.tabIndex=i===index ? 0 : -1;
     key.textContent=notes[i].alternate ? (i===index ? notes[i].name : '') : notes[i].name==='C' || i===index ? notes[i].title : notes[i].name;
@@ -137,14 +146,14 @@ function select(index, focus=false) {
   if (keyBounds.right>scrollBounds.right) scroller.scrollLeft+=keyBounds.right-scrollBounds.right+5;
   get('previous').disabled=index===0;get('next').disabled=index===notes.length-1;
 }
-function renderFingering() {
+function renderFingering(octaveCue = '') {
   const { keys, tip, label } = currentFingering();
   const card = fingeringRow.children[choices[selected]];
   const right = card.offsetLeft + card.offsetWidth;
   if (card.offsetLeft < fingeringRow.scrollLeft) fingeringRow.scrollLeft = card.offsetLeft;
   else if (right > fingeringRow.scrollLeft + fingeringRow.clientWidth) fingeringRow.scrollLeft = right - fingeringRow.clientWidth;
   updateScrollButtons();
-  get('fingering-tip').textContent = tip;
+  get('fingering-tip').textContent = practiceTip(octaveCue, tip);
   const chart = choices[selected] === 0 ? 'bas' : 'alt';
   const register = selected < 14 ? 1 : selected < 26 ? 2 : 3;
   const page = label === 'B♭ thumb position' ? 'fl_fing' : 'fl_' + chart + '_' + register;
@@ -158,7 +167,6 @@ function renderFingering() {
 }
 fingeringRow.onchange = event => {
   choices[selected] = Number(event.target.value);
-  get('cue').classList.add('text-measure');
   renderFingering();
 };
 get('play-sound').onchange = () => {
@@ -170,6 +178,7 @@ get('next').onclick=()=>selectAndPlay(selected+1);
 get('static-guide').hidden = true;
 get('practice').hidden = false;
 get('hand-legend').hidden = false;
+prepareDescriptions();
 select(selected);
 createViewer(currentFingering().keys).then(result=>{
   viewer=result;viewer.setKeys(currentFingering().keys);get('model-status').hidden=true;
