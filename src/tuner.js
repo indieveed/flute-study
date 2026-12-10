@@ -37,7 +37,7 @@ function pitchName(index, language) {
   return displayPitch({ name, octave, title: name + octave }, language).title;
 }
 
-export function createTuner({ selection, select, language, stopPreview }) {
+export function createTuner({ selection, select, language, stopPlayback }) {
   const get = id => document.getElementById(id);
   const panel = get('tuner-panel'), toggle = get('tuner-toggle');
   const referenceInput = get('calibration'), pointer = get('arc-pointer');
@@ -111,9 +111,9 @@ export function createTuner({ selection, select, language, stopPreview }) {
 
   function start() {
     stopMic?.();
-    stopPreview();
+    stopPlayback();
     state = 'waiting';
-    get('play-sound').disabled = true;
+    get('sound-mode').disabled = true;
     get('audio-status').hidden = true;
     panel.hidden = false;
     toggle.setAttribute('aria-pressed', 'true');
@@ -123,7 +123,7 @@ export function createTuner({ selection, select, language, stopPreview }) {
       updatePitch,
       reason => {
         state = reason;
-        get('play-sound').disabled = false;
+        get('sound-mode').disabled = false;
         updatePitch(null, 0);
       }
     );
@@ -136,7 +136,7 @@ export function createTuner({ selection, select, language, stopPreview }) {
     held = null;
     updatePitch(null, 0);
     panel.hidden = true;
-    get('play-sound').disabled = false;
+    get('sound-mode').disabled = false;
     toggle.setAttribute('aria-pressed', 'false');
   }
   function setMode(next, target) {
@@ -160,6 +160,7 @@ export function createTuner({ selection, select, language, stopPreview }) {
   window.addEventListener('pagehide', close);
   return {
     render,
+    get reference() { return reference; },
     manualSelection(index) {
       if (state === 'off') return false;
       if (state !== 'ready' && state !== 'waiting') {

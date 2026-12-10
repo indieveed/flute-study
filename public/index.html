@@ -98,7 +98,22 @@
   </div>
   <div class="hands" id="hands" aria-live="polite" aria-atomic="true"></div>
 </section>
-<section class="keyboard-panel" aria-label="Note selection" data-de-label="Tonauswahl" data-it-label="Scelta della nota"><div class="keyboard-head"><h2 data-de="Ton wählen" data-it="Scegli una nota">Choose a note</h2><div class="step"><label class="sound-toggle"><input id="play-sound" type="checkbox" checked><span data-de="Ton abspielen" data-it="Riproduci il suono">Play sound</span></label><span data-de="c′ – c⁗" data-it="Do4 – Do7">C4 – C7</span><button id="previous" aria-label="Previous semitone" data-de-label="Einen Halbton tiefer" data-it-label="Scendi di un semitono">←</button><button id="next" aria-label="Next semitone" data-de-label="Einen Halbton höher" data-it-label="Sali di un semitono">→</button></div></div>
+<section class="keyboard-panel" aria-label="Note selection" data-de-label="Tonauswahl" data-it-label="Scelta della nota">
+<div class="keyboard-head">
+  <h2 data-de="Ton wählen" data-it="Scegli una nota">Choose a note</h2>
+  <div class="playback-controls">
+    <fieldset id="sound-mode" aria-label="Sound" data-de-label="Klang" data-it-label="Suono">
+      <label><input type="radio" name="sound" value="flute" checked><span data-de="Flötenton" data-it="Nota di flauto">Flute note</span></label>
+      <label><input type="radio" name="sound" value="drone"><span data-de="Bordunakkord" data-it="Accordo di bordone">Drone chord</span></label>
+      <label><input type="radio" name="sound" value="off"><span data-de="Aus" data-it="Disattivato">Off</span></label>
+    </fieldset>
+    <div class="volume-control">
+      <label for="volume" data-de="Lautstärke" data-it="Volume">Volume</label>
+      <input id="volume" type="range" min="0" max="100" value="100">
+      <span id="volume-value" aria-hidden="true">100%</span>
+    </div>
+  </div>
+  <div class="step"><span data-de="c′ – c⁗" data-it="Do4 – Do7">C4 – C7</span><button id="previous" aria-label="Previous semitone" data-de-label="Einen Halbton tiefer" data-it-label="Scendi di un semitono">←</button><button id="next" aria-label="Next semitone" data-de-label="Einen Halbton höher" data-it-label="Sali di un semitono">→</button></div></div>
 <p id="audio-status" role="status" hidden data-de="Der Ton konnte nicht abgespielt werden. Wähle erneut einen Ton." data-it="Impossibile riprodurre il suono. Seleziona una nota per riprovare.">Sound could not play. Select a note to try again.</p>
 <div class="scroll"><div id="piano" role="group" aria-label="Choose a pitch" data-de-label="Tonhöhe wählen" data-it-label="Scegli una nota"></div></div></section>
 </div>

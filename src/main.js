@@ -1,6 +1,6 @@
 import { notes, contacts } from './fingerings.js';
 import { showPitch, showKeyChart, keyPreview } from './notation.js';
-import { playPreview, stopPreview } from './audio.js';
+import { playNote, setVolume, stopPlayback } from './audio.js';
 import { bindPageTranslations, contactName, displayPitch, initialLanguage, messages, rememberLanguage } from './language.js';
 import { createTuner } from './tuner.js';
 import { createViewer } from './viewer.js';
@@ -15,7 +15,7 @@ let octaveCue = '';
 const fingeringText = item => language === 'en' ? item : item[language];
 let selected = 7;
 let viewer;
-const tuner = createTuner({ selection: () => selected, select, language: () => language, stopPreview });
+const tuner = createTuner({ selection: () => selected, select, language: () => language, stopPlayback });
 const choices = notes.map(() => 0);
 const currentFingering = () => notes[selected].fingerings[choices[selected]];
 const keys = [];
@@ -103,9 +103,12 @@ function prepareDescriptions() {
 
 function selectAndPlay(index, focus = false) {
   select(index, focus);
-  if (tuner.manualSelection(index) || !get('play-sound').checked) return;
+  if (!tuner.manualSelection(index)) playSelection();
+}
+
+function playSelection() {
   get('audio-status').hidden = true;
-  playPreview(index).catch(() => {
+  playNote(selected, get('sound-mode').querySelector(':checked').value, tuner.reference).catch(() => {
     get('audio-status').hidden = false;
   });
 }
@@ -192,10 +195,23 @@ fingeringRow.onchange = event => {
   choices[selected] = Number(event.target.value);
   renderFingering();
 };
-get('play-sound').onchange = () => {
-  if (!get('play-sound').checked) stopPreview();
-  get('audio-status').hidden = true;
+get('sound-mode').onchange = event => {
+  if (event.target.value === 'drone') playSelection();
+  else {
+    stopPlayback();
+    get('audio-status').hidden = true;
+  }
 };
+const volumeInput = get('volume');
+function updateVolume() {
+  setVolume(volumeInput.valueAsNumber / 100);
+  const percent = volumeInput.value + '%';
+  volumeInput.setAttribute('aria-valuetext', percent);
+  get('volume-value').textContent = percent;
+}
+volumeInput.oninput = updateVolume;
+updateVolume();
+window.addEventListener('pagehide', stopPlayback);
 get('previous').onclick=()=>selectAndPlay(selected-1);
 get('next').onclick=()=>selectAndPlay(selected+1);
 get('static-guide').hidden = true;
