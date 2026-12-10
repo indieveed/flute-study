@@ -16,9 +16,32 @@
 <section class="stage" aria-label="Interactive flute and fingerings" data-de-label="Interaktive Flöte und Griffe" data-it-label="Flauto interattivo e diteggiature">
 <div class="viewport">
 <a class="readout" id="choose-note" href="#piano">
-  <span class="pitch"><span id="pitch"></span><span id="alternate"></span></span>
+  <span class="pitch" id="guide-pitch"><span id="pitch"></span><span id="alternate"></span></span>
+  <span class="pitch" id="outside-pitch" hidden></span>
+  <span id="tuner-reading"></span>
   <span class="choose-label" data-de="Ton wählen" data-it="Scegli una nota">Choose note</span>
 </a>
+<div class="tuner-overlay">
+<button type="button" id="tuner-toggle" aria-pressed="false" aria-controls="tuner-panel" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 3v7a5 5 0 0 0 10 0V3m-5 12v6"/></svg><span data-de="Stimmgerät" data-it="Accordatore">Tuner</span></button>
+<div id="tuner-panel" hidden>
+  <div class="tuner-controls">
+    <div class="tuner-modes" role="group" aria-label="Tuning mode" data-de-label="Stimmmodus" data-it-label="Modalità di accordatura">
+      <button type="button" id="follow" aria-pressed="true" data-de="Folgen" data-it="Segui">Follow</button>
+      <button type="button" id="stay" aria-pressed="false" data-de="Halten" data-it="Mantieni">Stay</button>
+    </div>
+    <label class="calibration"><span data-de="a′" data-it="La4">A4</span><input id="calibration" type="number" min="415" max="466" step="1" value="440" aria-label="Reference tuning in hertz" data-de-label="Kammerton in Hertz" data-it-label="Frequenza di riferimento in hertz"><span>Hz</span></label>
+  </div>
+  <div class="tuner-scale" aria-hidden="true"><span data-de="Tief" data-it="Calante">Flat</span>
+    <svg viewBox="0 0 400 48" preserveAspectRatio="none">
+      <path class="arc" d="M8 41 Q200 -15 392 41"/><path id="arc-ticks" class="arc"/>
+      <path class="arc-center" d="M200 9 l4 4 -4 4 -4 -4 Z"/>
+      <g id="arc-pointer" visibility="hidden"><path d="M-5 -12 H5 L0 -4 Z"/></g>
+    </svg>
+    <span data-de="Hoch" data-it="Crescente">Sharp</span>
+  </div>
+  <div class="tuner-message"><span id="tuner-status" role="status"></span> <button type="button" id="tuner-retry" data-de="Erneut versuchen" data-it="Riprova" hidden>Retry</button></div>
+</div>
+</div>
 <div id="space" inert tabindex="0" role="group" aria-label="3D concert flute. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets the view." data-de-label="3D-Querflöte. Zum Drehen ziehen oder Pfeiltasten verwenden. Plus und Minus zoomen, Pos1 setzt die Ansicht zurück." data-it-label="Flauto traverso in 3D. Trascina o usa le frecce per ruotare. Usa più e meno per lo zoom e Home per ripristinare la vista."></div>
 <canvas id="leaders" aria-hidden="true"></canvas>
 <div class="inset"><span class="overline" data-de="Daumenansicht" data-it="Vista del pollice">Thumb view</span><div id="rear"></div><span id="thumb-state"></span></div>
@@ -27,7 +50,7 @@
 </div>
 <div class="fingering-dock">
   <div class="fingering-controls">
-    <strong id="fingering-count"></strong>
+    <div class="fingering-summary"><strong id="fingering-count"></strong><span id="retained-fingering" hidden></span></div>
     <div id="fingering-scroll" hidden>
       <button id="scroll-back" type="button" aria-label="Scroll fingerings left" data-de-label="Griffe nach links scrollen" data-it-label="Scorri le diteggiature verso sinistra" aria-controls="fingerings">←</button>
       <button id="scroll-forward" type="button" aria-label="Scroll fingerings right" data-de-label="Griffe nach rechts scrollen" data-it-label="Scorri le diteggiature verso destra" aria-controls="fingerings">→</button>
