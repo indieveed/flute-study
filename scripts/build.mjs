@@ -1,0 +1,43 @@
+import { build } from 'esbuild';
+import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+
+await mkdir('dist/assets',{ recursive:true });
+await cp('public','dist',{ recursive:true });
+for (const [family,name] of [['dm-sans','sans'],['instrument-serif','serif']]) {
+  const pkg='node_modules/@fontsource/'+family;
+  await cp(pkg+'/files/'+family+'-latin-400-normal.woff2','dist/assets/'+name+'.woff2');
+  await cp(pkg+'/LICENSE','dist/assets/'+name+'-LICENSE.txt');
+}
+await build({ entryPoints:['src/main.js'],bundle:true,format:'esm',minify:true,outfile:'dist/app.js',legalComments:'eof' });
+const musicFont = 'node_modules/@vexflow-fonts/bravura';
+await cp(musicFont + '/bravura.woff2', 'dist/assets/bravura.woff2');
+await cp(musicFont + '/LICENSE.txt', 'dist/assets/bravura-LICENSE.txt');
+await cp('node_modules/three/LICENSE','dist/assets/three-LICENSE.txt');
+const files = ['index.html','style.css','app.js',...(await readdir('dist/assets')).sort().map(f=>'assets/'+f)];
+const hash=createHash('sha256');
+for (const file of files) hash.update(await readFile('dist/'+file));
+const version=hash.digest('hex').slice(0,12);
+await writeFile('dist/sw.js',`
+const prefix = 'flute-study-' + self.registration.scope + '-';
+const cacheName = prefix + '${version}';
+const files = ${JSON.stringify(files)};
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(cacheName);
+  await cache.addAll(files.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  for (const name of await caches.keys()) if (name.startsWith(prefix) && name!==cacheName) await caches.delete(name);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+  if (event.request.method!=='GET') return;
+  const url=new URL(event.request.url);
+  const scope=new URL(self.registration.scope);
+  if (url.origin!==scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+  const path=url.pathname.slice(scope.pathname.length) || 'index.html';
+  if (!files.includes(path)) return;
+  event.respondWith(caches.open(cacheName).then(cache=>cache.match(new URL(path,scope))).then(hit=>hit || fetch(event.request)));
+});
+`);
