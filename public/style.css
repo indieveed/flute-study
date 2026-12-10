@@ -60,8 +60,15 @@
   font-size: 14px;
   cursor: pointer;
 }
-.choice-caption { display: flex; align-items: center; gap: 7px; padding: 0 2px; line-height: 1.2; }
-:is(:lang(de), :lang(it)).choice-caption { min-height: 2lh; overflow-wrap: anywhere; }
+.choice-caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 2px;
+  line-height: 1.2;
+  min-height: 2lh;
+  overflow-wrap: anywhere;
+}
 .choice-caption input { flex-shrink: 0; }
 .key-preview {
   display: block;
@@ -93,9 +100,6 @@
 }
 @media (max-width: 580px) {
   .fingering-option { width: min(168px, 43%); }
-}
-@media (max-width: 420px) {
-  .choice-caption { min-height: 2lh; }
 }
 @font-face {
   font-family: Bravura;
