@@ -111,9 +111,7 @@ function prepareDescriptions() {
     const group = document.createElement('div');
     group.className = 'hand';
     const title = document.createElement('b');
-    const dot = document.createElement('i');
-    dot.className = 'dot ' + hand.toLowerCase();
-    title.append(dot, hand === 'Left' ? copy.left : copy.right);
+    title.textContent = hand === 'Left' ? copy.left : copy.right;
     const stack = document.createElement('div');
     stack.className = 'text-stack hand-summary';
     const text = document.createElement('span');
@@ -243,7 +241,6 @@ get('previous').onclick=()=>selectAndPlay(selected-1);
 get('next').onclick=()=>selectAndPlay(selected+1);
 get('static-guide').hidden = true;
 get('practice').hidden = false;
-get('hand-legend').hidden = false;
 function applyLanguage() {
   copy = messages[language];
   pitches = notes.map(note => displayPitch(note, language));

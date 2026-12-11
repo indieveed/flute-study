@@ -2,14 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f5ee"><title data-de="Flute Study · Griffstudio" data-it="Flute Study · Diteggiature">Flute Study · Flute practice studio</title>
+<meta name="theme-color" content="#f7f1f2"><title>Flute Study</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header><div class="wrap mast"><div class="brand"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Flute Study</div><div class="mast-tools"><div class="instrument"><span data-de="Querflöte" data-it="Flauto traverso">Concert flute</span><i></i><span data-de="C-Fuß" data-it="Trombino in Do">C footjoint</span></div>
+<header><div class="wrap mast"><h1 class="brand"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Flute Study</h1><div class="mast-tools"><div class="instrument"><span data-de="Querflöte" data-it="Flauto traverso">Concert flute</span><i></i><span data-de="C-Fuß" data-it="Trombino in Do">C footjoint</span></div>
 <div id="languages" role="group" aria-label="Language" data-de-label="Sprache" data-it-label="Lingua" hidden><button type="button" lang="en" aria-label="English">EN</button><button type="button" lang="de" aria-label="Deutsch">DE</button><button type="button" lang="it" aria-label="Italiano">IT</button></div></div></div></header>
 <main class="wrap">
-<section class="intro"><h1 data-de="Griffstudio" data-it="Diteggiature">Flute practice studio</h1><div class="legend" id="hand-legend" hidden><span><i class="dot left"></i><span data-de="Linke Hand" data-it="Mano sinistra">Left hand</span></span><span><i class="dot right"></i><span data-de="Rechte Hand" data-it="Mano destra">Right hand</span></span></div></section>
 <p id="static-guide"><span data-de="Die interaktive Grifftabelle benötigt JavaScript." data-it="La guida interattiva richiede JavaScript.">The interactive flute guide needs JavaScript.</span> <a href="https://www.wfg.woodwind.org/flute/" data-de="Grifftabellen für Querflöte öffnen" data-it="Consulta le diteggiature per flauto traverso">Browse the flute fingering charts</a>.</p>
 <noscript><p lang="de">Die interaktive Grifftabelle benötigt JavaScript. <a href="https://www.wfg.woodwind.org/flute/">Grifftabellen für Querflöte öffnen</a>.</p><p lang="it">La guida interattiva richiede JavaScript. <a href="https://www.wfg.woodwind.org/flute/">Consulta le diteggiature per flauto traverso</a>.</p></noscript>
 <div id="practice" hidden>
@@ -54,7 +53,7 @@
 <div class="instrument-view">
 <div id="space" inert tabindex="0" role="group" aria-label="3D concert flute. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets the view." data-de-label="3D-Querflöte. Zum Drehen ziehen oder Pfeiltasten verwenden. Plus und Minus zoomen, Pos1 setzt die Ansicht zurück." data-it-label="Flauto traverso in 3D. Trascina o usa le frecce per ruotare. Usa più e meno per lo zoom e Home per ripristinare la vista."></div>
 <canvas id="leaders" aria-hidden="true"></canvas>
-<div class="inset"><span class="overline" data-de="Daumenansicht" data-it="Vista del pollice">Thumb view</span><div id="rear"></div><span id="thumb-state"></span></div>
+<div class="inset"><span class="overline" data-de="Linker Daumen" data-it="Pollice sinistro">Left thumb</span><div id="rear"></div><span id="thumb-state"></span></div>
 <p id="model-status" role="status" data-de="Flöte wird geladen…" data-it="Caricamento del flauto…">Loading flute…</p>
 <div class="toolbar" id="view-tools" hidden><span class="drag-hint" data-de="Zum Drehen ziehen" data-it="Trascina per ruotare">Drag to rotate</span><div class="view-actions"><button id="zoomout" aria-label="Zoom out" data-de-label="Verkleinern" data-it-label="Riduci" title="Zoom out" data-de-title="Verkleinern" data-it-title="Riduci">−</button><button id="zoomin" aria-label="Zoom in" data-de-label="Vergrößern" data-it-label="Ingrandisci" title="Zoom in" data-de-title="Vergrößern" data-it-title="Ingrandisci">+</button><button id="reset" title="Restore player’s view" data-de-title="Spielansicht wiederherstellen" data-it-title="Ripristina la vista del flautista"><span aria-hidden="true">↺</span> <span data-de="Zurücksetzen" data-it="Ripristina">Reset view</span></button></div></div>
 </div>
@@ -149,6 +148,7 @@
   <div class="hands" id="hands" aria-live="polite" aria-atomic="true"></div>
 </section>
 </div>
-<footer><span data-de="Quellen" data-it="Fonti">Sources</span><div><a href="https://www.wfg.woodwind.org/flute/" data-de="Grifftabelle ↗" data-it="Diteggiature ↗">Fingering chart ↗</a><a href="https://grab3d.com/models/music/flute/" data-de="3D-Modell ↗" data-it="Modello 3D ↗">3D model ↗</a><a href="https://theremin.music.uiowa.edu/MISflute.html" data-de="Flötenaufnahmen ↗" data-it="Registrazioni di flauto ↗">Flute recordings ↗</a></div></footer>
-</main><script type="module" src="./app.js"></script>
+</main>
+<footer class="wrap"><span data-de="Quellen" data-it="Fonti">Sources</span><div><a href="https://www.wfg.woodwind.org/flute/" data-de="Grifftabelle ↗" data-it="Diteggiature ↗">Fingering chart ↗</a><a href="https://grab3d.com/models/music/flute/" data-de="3D-Modell ↗" data-it="Modello 3D ↗">3D model ↗</a><a href="https://theremin.music.uiowa.edu/MISflute.html" data-de="Flötenaufnahmen ↗" data-it="Registrazioni di flauto ↗">Flute recordings ↗</a><a href="./assets/cello-recording.txt" data-de="Celloaufnahmen ↗" data-it="Registrazioni di violoncello ↗">Cello recordings ↗</a></div></footer>
+<script type="module" src="./app.js"></script>
 </body></html>

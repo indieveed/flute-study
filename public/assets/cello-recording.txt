@@ -1,0 +1,15 @@
+Solo cello performed by Yoo-Jung Chang on a 1923 Charles Quenoil cello,
+recorded May 11, 2012, at the University of Iowa Electronic Music Studios.
+Engineers: Shane Hoose, Brian Penkrot, and Zach Zubow.
+
+Recordings: https://theremin.music.uiowa.edu/MIS-Pitches-2012/MISCello2012.html
+Usage terms: https://theremin.music.uiowa.edu/MIS.html
+
+cello-drone.flac contains 24 individually bowed notes in chromatic order
+from C2 through B3. The source files are Cello.arco.ff.sul<STRING>.<NOTE>.stereo.aif.
+C2 through Gb2 use the C string, G2 through Db3 the G string, D3 through
+Ab3 the D string, and A3 through B3 the A string.
+
+Each two-second excerpt retains its bow attack. The recordings were mixed
+to mono, level-matched, fine-tuned to A4 = 440 Hz, and crossfaded at their
+individual sustain loop points. Every pitch uses its own recorded note.

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { contactName } from './language.js';
+import { contactName, messages } from './language.js';
 import { contacts } from './fingerings.js';
 
 const linked = {
@@ -9,6 +9,7 @@ const linked = {
 };
 const clamp = THREE.MathUtils.clamp;
 const colours = { Left: '#ffbf78', Right: '#75e0bd' };
+const keyColours = { Left: colours.Left, Right: '#51CBA6' };
 
 export async function createViewer(initialKeys, getLanguage) {
   const host = document.querySelector('#space');
@@ -53,7 +54,7 @@ export async function createViewer(initialKeys, getLanguage) {
     parts[id] = { group, surface, original: surface.material };
     anchors[id] = new THREE.Vector3(...group.userData.contactCenter);
   }
-  const highlights = Object.fromEntries(Object.entries(colours).map(([hand, color]) =>
+  const highlights = Object.fromEntries(Object.entries(keyColours).map(([hand, color]) =>
     [hand, new THREE.MeshStandardMaterial({ color, metalness: .34, roughness: .26, emissive: color, emissiveIntensity: .21 })]));
   const camera = new THREE.OrthographicCamera();
   const rearCamera = new THREE.OrthographicCamera();
@@ -88,49 +89,57 @@ export async function createViewer(initialKeys, getLanguage) {
   }
   function labelPositions() {
     const items = [];
+    const language = getLanguage();
     for (const id of active) {
       if (id === 'thumb' || id === 'thumbBb') continue;
       const point = anchors[id].clone().add(parts[id].group.position).project(camera);
       if (Math.abs(point.x) > .99 || Math.abs(point.y) > .93) continue;
       const [hand, finger, key] = contacts[id];
-      const language = getLanguage();
       const fingerLabel = contactName(finger, language, width < 500);
       const keyLabel = key && contactName(key, language).replace(/ (lever|key|roller)$/, '');
       const label = width >= 650 && keyLabel ? fingerLabel + ' · ' + keyLabel : fingerLabel;
       const x = (point.x + 1) * width / 2;
       const y = (1 - point.y) * height / 2;
-      items.push({ x, y, label, hand, w: ctx.measureText(label).width + 16 });
+      items.push({ x, y, label, hand, w: ctx.measureText(label).width });
     }
     // A separate row per hand keeps adjacent key leaders from crossing.
     for (const hand of ['Left','Right']) {
       const row = items.filter(item => item.hand === hand).sort((a,b) => a.x-b.x);
-      let edge = 6;
+      if (!row.length) continue;
+      const heading = hand === 'Left' ? messages[language].left : messages[language].right;
+      const headingWidth = ctx.measureText(heading).width;
+      let edge = 6 + headingWidth + 8;
       for (const item of row) {
         item.left = Math.max(edge, item.x - item.w/2);
-        edge = item.left + item.w + 4;
+        edge = item.left + item.w + 12;
       }
       edge = width - 6;
       for (const item of [...row].reverse()) {
         item.left = Math.min(item.left,edge-item.w);
-        edge = item.left - 4;
+        edge = item.left - 12;
       }
+      const headingX = row[0].left - headingWidth - 8;
       let y = height * (hand === 'Left' ? .37 : .77);
       if (hand === 'Right' && y + 10 > thumbView.offsetTop) {
         const left = thumbView.offsetLeft;
         const right = left + thumbView.offsetWidth;
-        if (row.some(item => item.left < right && item.left + item.w > left)) {
+        if (headingX < right && row.at(-1).left + row.at(-1).w > left) {
           y = thumbView.offsetTop - 14;
         }
       }
+      ctx.fillStyle = colours[hand];
+      ctx.fillText(heading, headingX, y + 4);
       for (const item of row) {
-        const endX = clamp(item.x,item.left+5,item.left+item.w-5);
-        ctx.strokeStyle = colours[hand]; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(item.x,item.y);
-        ctx.lineTo(endX, y + (hand==='Left' ? 10 : -10)); ctx.stroke();
-        ctx.fillStyle = '#193530';ctx.beginPath();
-        ctx.roundRect(item.left,y-10,item.w,20,5);ctx.fill();
-        ctx.fillStyle = colours[hand];ctx.fillText(item.label,item.left+8,y+4);
-        ctx.beginPath(); ctx.arc(item.x,item.y,2.1,0,Math.PI*2); ctx.fill();
+        const endX = item.left + item.w / 2;
+        ctx.strokeStyle = colours[hand];
+        ctx.beginPath();
+        ctx.moveTo(item.x, item.y);
+        ctx.lineTo(endX, y + (hand === 'Left' ? 8 : -8));
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(item.x, item.y, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillText(item.label, item.left, y + 4);
       }
     }
   }
