@@ -15,13 +15,18 @@
 <div id="practice" hidden>
 <section class="stage" aria-label="Interactive flute and fingerings" data-de-label="Interaktive Flöte und Griffe" data-it-label="Flauto interattivo e diteggiature">
 <div class="viewport">
+<div class="practice-header">
 <a class="readout" id="choose-note" href="#piano">
   <span class="pitch" id="guide-pitch"><span id="pitch"></span><span id="alternate"></span></span>
   <span class="pitch" id="outside-pitch" hidden></span>
   <span class="choose-label" data-de="Ton wählen" data-it="Scegli una nota">Choose note</span>
 </a>
 <div class="tuner-overlay">
+<div class="practice-toggles">
+<button type="button" id="metronome-toggle" aria-pressed="false" aria-controls="metronome-strip" hidden><span data-de="Metronom" data-it="Metronomo">Metronome</span></button>
 <button type="button" id="tuner-toggle" aria-pressed="false" aria-controls="tuner-panel" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 3v7a5 5 0 0 0 10 0V3m-5 12v6"/></svg><span data-de="Stimmgerät" data-it="Accordatore">Tuner</span></button>
+</div>
+<span id="metronome-paused" role="status" hidden data-de="Metronom pausiert. Zum Neustart antippen." data-it="Metronomo in pausa. Tocca per riavviare.">Metronome paused. Tap to restart.</span>
 <div id="tuner-panel" hidden>
   <div class="tuner-controls">
     <div class="tuner-modes" role="group" aria-label="Tuning mode" data-de-label="Stimmmodus" data-it-label="Modalità di accordatura">
@@ -45,12 +50,31 @@
   <div class="tuner-message"><span id="tuner-status" role="status"></span> <button type="button" id="tuner-retry" data-de="Erneut versuchen" data-it="Riprova" hidden>Retry</button></div>
 </div>
 </div>
+</div>
+<div class="instrument-view">
 <div id="space" inert tabindex="0" role="group" aria-label="3D concert flute. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets the view." data-de-label="3D-Querflöte. Zum Drehen ziehen oder Pfeiltasten verwenden. Plus und Minus zoomen, Pos1 setzt die Ansicht zurück." data-it-label="Flauto traverso in 3D. Trascina o usa le frecce per ruotare. Usa più e meno per lo zoom e Home per ripristinare la vista."></div>
 <canvas id="leaders" aria-hidden="true"></canvas>
 <div class="inset"><span class="overline" data-de="Daumenansicht" data-it="Vista del pollice">Thumb view</span><div id="rear"></div><span id="thumb-state"></span></div>
 <p id="model-status" role="status" data-de="Flöte wird geladen…" data-it="Caricamento del flauto…">Loading flute…</p>
 <div class="toolbar" id="view-tools" hidden><span class="drag-hint" data-de="Zum Drehen ziehen" data-it="Trascina per ruotare">Drag to rotate</span><div class="view-actions"><button id="zoomout" aria-label="Zoom out" data-de-label="Verkleinern" data-it-label="Riduci" title="Zoom out" data-de-title="Verkleinern" data-it-title="Riduci">−</button><button id="zoomin" aria-label="Zoom in" data-de-label="Vergrößern" data-it-label="Ingrandisci" title="Zoom in" data-de-title="Vergrößern" data-it-title="Ingrandisci">+</button><button id="reset" title="Restore player’s view" data-de-title="Spielansicht wiederherstellen" data-it-title="Ripristina la vista del flautista"><span aria-hidden="true">↺</span> <span data-de="Zurücksetzen" data-it="Ripristina">Reset view</span></button></div></div>
 </div>
+</div>
+<section id="metronome-strip" aria-labelledby="metronome-toggle" hidden>
+  <div class="metronome-row">
+    <div class="tempo-control">
+      <button type="button" id="tempo-down" aria-label="Decrease tempo" data-de-label="Tempo verringern" data-it-label="Riduci il tempo">−</button>
+      <label><input id="tempo" type="number" min="30" max="240" step="1" value="80" aria-label="Tempo in beats per minute" data-de-label="Tempo in Schlägen pro Minute" data-it-label="Tempo in battiti al minuto"> BPM</label>
+      <button type="button" id="tempo-up" aria-label="Increase tempo" data-de-label="Tempo erhöhen" data-it-label="Aumenta il tempo">+</button>
+    </div>
+    <ol id="measure" aria-label="Beats in the measure" data-de-label="Schläge im Takt" data-it-label="Battiti nella battuta"><li>1</li><li>2</li><li>3</li><li>4</li></ol>
+    <button type="button" id="metronome-settings-toggle" aria-expanded="false" aria-controls="metronome-settings" data-de="Einstellungen" data-it="Impostazioni">Settings</button>
+  </div>
+  <div id="metronome-settings" hidden>
+    <label><span data-de="Taktart" data-it="Metro">Meter</span> <select id="meter"><option value="3">3/4</option><option value="4" selected>4/4</option></select></label>
+    <label><span data-de="Klicklautstärke" data-it="Volume del clic">Click volume</span> <input id="click-volume" type="range" min="0" max="100" value="65"><span id="click-percent" aria-hidden="true">65%</span></label>
+    <label><input id="accent" type="checkbox" checked> <span data-de="Ersten Schlag betonen" data-it="Accenta il primo battito">Accent beat one</span></label>
+  </div>
+</section>
 <div class="fingering-dock">
   <div class="fingering-controls">
     <div class="fingering-summary"><strong id="fingering-count"></strong><span id="retained-fingering" hidden></span></div>
@@ -61,8 +85,34 @@
     <div id="fingerings" role="radiogroup" aria-labelledby="fingering-count"></div>
     <a id="reference" aria-label="View fingering chart" data-de-label="Grifftabelle ansehen" data-it-label="Consulta la tabella delle diteggiature" href="https://www.wfg.woodwind.org/flute/" data-de="Grifftabelle ↗" data-it="Diteggiature ↗">Fingering chart ↗</a>
   </div>
-  <div id="tip-area" class="text-stack"><span id="fingering-tip" role="status"></span></div>
+  <div id="tip-area">
+    <span id="fingering-tip" role="status"></span>
+    <button id="tip-toggle" type="button" aria-controls="fingering-tip" aria-expanded="false" hidden>
+      <span data-de="Mehr" data-it="Altro">More</span><span data-de="Weniger" data-it="Meno" hidden>Less</span>
+    </button>
+  </div>
 </div>
+</section>
+<section class="keyboard-panel" aria-label="Note selection" data-de-label="Tonauswahl" data-it-label="Scelta della nota">
+<div class="keyboard-head">
+  <div class="keyboard-title"><h2 data-de="Ton wählen" data-it="Scegli una nota">Choose a note</h2><span data-de="c′ – c⁗" data-it="Do4 – Do7">C4 – C7</span></div>
+  <div class="step"><button id="previous" aria-label="Previous semitone" data-de-label="Einen Halbton tiefer" data-it-label="Scendi di un semitono">←</button><strong id="step-pitch"></strong><button id="next" aria-label="Next semitone" data-de-label="Einen Halbton höher" data-it-label="Sali di un semitono">→</button></div>
+
+</div>
+<p id="audio-status" role="status" hidden data-de="Der Ton konnte nicht abgespielt werden. Wähle erneut einen Ton." data-it="Impossibile riprodurre il suono. Seleziona una nota per riprovare.">Sound could not play. Select a note to try again.</p>
+<div class="piano-frame"><div class="scroll" id="piano-scroll"><div id="piano" role="group" aria-label="Choose a pitch" data-de-label="Tonhöhe wählen" data-it-label="Scegli una nota"></div></div></div>
+  <div class="playback-controls">
+    <fieldset id="sound-mode" aria-label="Sound" data-de-label="Klang" data-it-label="Suono">
+      <label><input type="radio" name="sound" value="flute" checked><span data-de="Flötenton" data-it="Nota di flauto">Flute note</span></label>
+      <label><input type="radio" name="sound" value="drone"><span data-de="Bordunakkord" data-it="Accordo di bordone">Drone chord</span></label>
+      <label><input type="radio" name="sound" value="off"><span data-de="Aus" data-it="Disattivato">Off</span></label>
+    </fieldset>
+    <div class="volume-control">
+      <label for="volume" data-de="Lautstärke" data-it="Volume">Volume</label>
+      <input id="volume" type="range" min="0" max="100" value="100">
+      <span id="volume-value" aria-hidden="true">100%</span>
+    </div>
+  </div>
 </section>
 <section class="notation" aria-labelledby="notation-title">
   <div class="notation-heading">
@@ -98,24 +148,6 @@
   </div>
   <div class="hands" id="hands" aria-live="polite" aria-atomic="true"></div>
 </section>
-<section class="keyboard-panel" aria-label="Note selection" data-de-label="Tonauswahl" data-it-label="Scelta della nota">
-<div class="keyboard-head">
-  <h2 data-de="Ton wählen" data-it="Scegli una nota">Choose a note</h2>
-  <div class="playback-controls">
-    <fieldset id="sound-mode" aria-label="Sound" data-de-label="Klang" data-it-label="Suono">
-      <label><input type="radio" name="sound" value="flute" checked><span data-de="Flötenton" data-it="Nota di flauto">Flute note</span></label>
-      <label><input type="radio" name="sound" value="drone"><span data-de="Bordunakkord" data-it="Accordo di bordone">Drone chord</span></label>
-      <label><input type="radio" name="sound" value="off"><span data-de="Aus" data-it="Disattivato">Off</span></label>
-    </fieldset>
-    <div class="volume-control">
-      <label for="volume" data-de="Lautstärke" data-it="Volume">Volume</label>
-      <input id="volume" type="range" min="0" max="100" value="100">
-      <span id="volume-value" aria-hidden="true">100%</span>
-    </div>
-  </div>
-  <div class="step"><span data-de="c′ – c⁗" data-it="Do4 – Do7">C4 – C7</span><button id="previous" aria-label="Previous semitone" data-de-label="Einen Halbton tiefer" data-it-label="Scendi di un semitono">←</button><button id="next" aria-label="Next semitone" data-de-label="Einen Halbton höher" data-it-label="Sali di un semitono">→</button></div></div>
-<p id="audio-status" role="status" hidden data-de="Der Ton konnte nicht abgespielt werden. Wähle erneut einen Ton." data-it="Impossibile riprodurre il suono. Seleziona una nota per riprovare.">Sound could not play. Select a note to try again.</p>
-<div class="scroll"><div id="piano" role="group" aria-label="Choose a pitch" data-de-label="Tonhöhe wählen" data-it-label="Scegli una nota"></div></div></section>
 </div>
 <footer><span data-de="Quellen" data-it="Fonti">Sources</span><div><a href="https://www.wfg.woodwind.org/flute/" data-de="Grifftabelle ↗" data-it="Diteggiature ↗">Fingering chart ↗</a><a href="https://grab3d.com/models/music/flute/" data-de="3D-Modell ↗" data-it="Modello 3D ↗">3D model ↗</a><a href="https://theremin.music.uiowa.edu/MISflute.html" data-de="Flötenaufnahmen ↗" data-it="Registrazioni di flauto ↗">Flute recordings ↗</a><a href="./assets/cello-recording.txt" data-de="Celloaufnahmen ↗" data-it="Registrazioni di violoncello ↗">Cello recordings ↗</a></div></footer>
 </main><script type="module" src="./app.js"></script>
