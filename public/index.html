@@ -18,7 +18,6 @@
 <a class="readout" id="choose-note" href="#piano">
   <span class="pitch" id="guide-pitch"><span id="pitch"></span><span id="alternate"></span></span>
   <span class="pitch" id="outside-pitch" hidden></span>
-  <span id="tuner-reading"></span>
   <span class="choose-label" data-de="Ton wählen" data-it="Scegli una nota">Choose note</span>
 </a>
 <div class="tuner-overlay">
@@ -31,13 +30,17 @@
     </div>
     <label class="calibration"><span data-de="a′" data-it="La4">A4</span><input id="calibration" type="number" min="415" max="466" step="1" value="440" aria-label="Reference tuning in hertz" data-de-label="Kammerton in Hertz" data-it-label="Frequenza di riferimento in hertz"><span>Hz</span></label>
   </div>
-  <div class="tuner-scale" aria-hidden="true"><span data-de="Tief" data-it="Calante">Flat</span>
-    <svg viewBox="0 0 400 48" preserveAspectRatio="none">
-      <path class="arc" d="M8 41 Q200 -15 392 41"/><path id="arc-ticks" class="arc"/>
-      <path class="arc-center" d="M200 9 l4 4 -4 4 -4 -4 Z"/>
-      <g id="arc-pointer" visibility="hidden"><path d="M-5 -12 H5 L0 -4 Z"/></g>
-    </svg>
-    <span data-de="Hoch" data-it="Crescente">Sharp</span>
+  <div class="tuner-scale"><span aria-hidden="true" data-de="Tief" data-it="Calante">Flat</span>
+    <div class="tuner-dial">
+      <svg aria-hidden="true" viewBox="0 0 400 48" preserveAspectRatio="none">
+        <path class="arc" d="M8 41 Q200 -15 392 41"/><path id="arc-ticks" class="arc"/>
+        <path class="in-tune-band" d="M180.8 13.28 Q200 12.72 219.2 13.28"/>
+        <path class="arc-center" d="M200 9 l4 4 -4 4 -4 -4 Z"/>
+        <g id="arc-pointer" visibility="hidden"><path d="M-5 -12 H5 L0 -4 Z"/></g>
+      </svg>
+      <div class="dial-caption"><span id="tuner-reading"></span><span id="tuner-listening" role="status"></span></div>
+    </div>
+    <span aria-hidden="true" data-de="Hoch" data-it="Crescente">Sharp</span>
   </div>
   <div class="tuner-message"><span id="tuner-status" role="status"></span> <button type="button" id="tuner-retry" data-de="Erneut versuchen" data-it="Riprova" hidden>Retry</button></div>
 </div>
