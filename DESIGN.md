@@ -73,7 +73,7 @@ Place the A4 reference control beside Follow / Stay. Default to 440 Hz, accept 4
 
 ### Operating assumptions
 
-The tuner serves one player on their own device. Process microphone audio locally and discard it after analysis. Recording and playback of microphone input are outside the feature scope. The existing project maintainer can distribute the tuner with the static page and its offline assets. Provide the controls, tuning feedback, and recovery messages in English, German, and Italian.
+The tuner serves one player on their own device. Process microphone audio locally and discard it after analysis. Recording and playback of microphone input are outside the feature scope. The existing project maintainer can distribute the tuner with the static page and its offline assets. Provide the controls, tuning feedback, and recovery messages in English, German, Italian, and Russian.
 
 ### Tuner decision log
 
@@ -89,7 +89,7 @@ Use known tones at A4 references of 440 and 442 Hz. Check the center, both edges
 
 Use flute recordings to check breathy attacks, gaps, octave changes, and steady pitches near a note boundary. Verify prompt feedback without fingering flicker. Exercise the C4 and C7 endpoints and out-of-range labeling. Switch from Follow to Stay during a sustained note, select a new target on the keyboard, and return to Follow.
 
-Check microphone denial, interruption, retry, and release on exit. Reopen offline after a complete load. Check the readout in all three languages and inspect the arc on a phone while rotating and zooming the flute.
+Check microphone denial, interruption, retry, and release on exit. Reopen offline after a complete load. Check the readout in all supported languages and inspect the arc on a phone while rotating and zooming the flute.
 
 ## Metronome
 
@@ -113,7 +113,7 @@ At zero click volume, keep counting and advancing the markers. If the device int
 
 ### Operating assumptions
 
-The studio serves one player on their device. Remember tempo, meter, accent, and click volume locally between sessions. Open the page with playback stopped. The metronome requires no account, microphone access, or server and should work offline after the first complete load. The existing project maintainer can distribute it with the static page. Provide controls, accessible labels, and recovery text in English, German, and Italian.
+The studio serves one player on their device. Remember tempo, meter, accent, and click volume locally between sessions. Open the page with playback stopped. The metronome requires no account, microphone access, or server and should work offline after the first complete load. The existing project maintainer can distribute it with the static page. Provide controls, accessible labels, and recovery text in English, German, Italian, and Russian.
 
 ### Metronome decision log
 
@@ -131,4 +131,4 @@ The studio serves one player on their device. Remember tempo, meter, accent, and
 - Start the click and drone in either order. Adjust each volume separately, then stop each sound independently. At zero click volume, verify the markers still advance at the selected tempo.
 - Listen and watch at 30, 80, and 240 BPM while changing fingerings. Check the tempo change on the next beat and the meter change at the next bar line in both directions. Toggle the accent and verify beat one remains visually distinct.
 - On a phone, open Tuner and Metronome together. Check that the buttons, tuning reading, and full measure remain visible. With the speaker on, check whether clicks cause spurious tuner readings during rests.
-- Interrupt playback and return to the page. Verify the paused message, a silent wait, and a restart on beat one. Reopen offline and check saved settings, stopped playback, and all three languages.
+- Interrupt playback and return to the page. Verify the paused message, a silent wait, and a restart on beat one. Reopen offline and check saved settings, stopped playback, and all supported languages.

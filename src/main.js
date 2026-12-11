@@ -161,7 +161,7 @@ function renderNote(focus = false) {
     get('pitch').append(octave);
   }
   get('alternate').textContent=pitch.alternate ? '/ '+pitch.alternate : '';
-  get('fingering-count').textContent = note.fingerings.length + ' ' + (note.fingerings.length === 1 ? copy.singular : copy.plural);
+  get('fingering-count').textContent = copy.fingeringCount(note.fingerings.length);
   fingeringRow.replaceChildren(...note.fingerings.map((item, i) => {
     const label = document.createElement('label');
     label.className = 'fingering-option';

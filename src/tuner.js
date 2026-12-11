@@ -1,4 +1,4 @@
-import { displayPitch } from './language.js';
+import { displayPitch, russianCount } from './language.js';
 import { notes } from './fingerings.js';
 import { createNoteTracker, pitchIndex } from './pitch.js';
 import { listenToMicrophone } from './microphone.js';
@@ -6,24 +6,32 @@ import { listenToMicrophone } from './microphone.js';
 const messages = {
   en: {
     waiting: 'Waiting for microphone access…', ready: 'Listening…', inTune: 'In tune',
-    flat: 'cents flat', sharp: 'cents sharp', outside: 'Outside fingering range', fingering: 'Fingering',
+    deviation: (n, flat) => n + (flat ? ' cents flat' : ' cents sharp'), outside: 'Outside fingering range', fingering: 'Fingering',
     denied: 'Allow microphone access in your browser settings, then retry.',
     missing: 'Connect a microphone, then retry.', interrupted: 'Microphone interrupted. Try again.',
     unsupported: 'Microphone access requires a supported browser and HTTPS or localhost.'
   },
   de: {
     waiting: 'Warte auf Mikrofonzugriff…', ready: 'Hört zu…', inTune: 'Richtig gestimmt',
-    flat: 'Cent zu tief', sharp: 'Cent zu hoch', outside: 'Außerhalb des Griffbereichs', fingering: 'Griff',
+    deviation: (n, flat) => n + (flat ? ' Cent zu tief' : ' Cent zu hoch'), outside: 'Außerhalb des Griffbereichs', fingering: 'Griff',
     denied: 'Erlaube den Mikrofonzugriff in den Browsereinstellungen und versuche es erneut.',
     missing: 'Schließe ein Mikrofon an und versuche es erneut.', interrupted: 'Mikrofon unterbrochen. Versuche es erneut.',
     unsupported: 'Der Mikrofonzugriff erfordert einen unterstützten Browser und HTTPS oder localhost.'
   },
   it: {
     waiting: 'In attesa del microfono…', ready: 'In ascolto…', inTune: 'Intonato',
-    flat: 'cent calante', sharp: 'cent crescente', outside: 'Fuori dall’estensione delle diteggiature', fingering: 'Diteggiatura',
+    deviation: (n, flat) => n + (flat ? ' cent calante' : ' cent crescente'), outside: 'Fuori dall’estensione delle diteggiature', fingering: 'Diteggiatura',
     denied: 'Consenti l’accesso al microfono nelle impostazioni del browser e riprova.',
     missing: 'Collega un microfono e riprova.', interrupted: 'Microfono interrotto. Riprova.',
     unsupported: 'Il microfono richiede un browser compatibile e HTTPS o localhost.'
+  },
+  ru: {
+    waiting: 'Ожидание доступа к микрофону…', ready: 'Слушаю…', inTune: 'Точно',
+    deviation: (n, flat) => (flat ? 'Ниже на ' : 'Выше на ') + russianCount(n, { one: 'цент', few: 'цента', many: 'центов' }),
+    outside: 'Нота вне диапазона аппликатур', fingering: 'Аппликатура',
+    denied: 'Разрешите доступ к микрофону в настройках браузера и попробуйте снова.',
+    missing: 'Подключите микрофон и попробуйте снова.', interrupted: 'Связь с микрофоном прервалась. Попробуйте снова.',
+    unsupported: 'Для доступа к микрофону нужен совместимый браузер и подключение по HTTPS или через localhost.'
   }
 };
 const storageKey = 'flute-tuner-reference';
@@ -81,8 +89,7 @@ export function createTuner({ selection, select, language, stopPlayback }) {
     if (outside) setText('outside-pitch', pitchName(index, language()));
     let reading = '';
     if (cents !== null) {
-      reading = inTune ? copy.inTune :
-        Math.round(Math.abs(cents)) + ' ' + (cents < 0 ? copy.flat : copy.sharp);
+      reading = inTune ? copy.inTune : copy.deviation(Math.round(Math.abs(cents)), cents < 0);
       const [x, y] = point(Math.max(-50, Math.min(50, cents)));
       const angle = Math.abs(cents) > 50 ? Math.sign(cents) * -90 : 0;
       pointer.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + angle + ')');

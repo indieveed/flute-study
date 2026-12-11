@@ -304,7 +304,7 @@ footer.wrap { margin-top: auto; }
 #languages button { color: var(--ink); background: transparent; border: 0; min-height: 28px; padding: 0 7px; font-size: 12px; }
 #languages button[aria-pressed=true] { color: white; background: var(--action); }
 
-:lang(it) #piano { min-width: 880px; }
+:lang(it) #piano, :lang(ru) #piano { min-width: 880px; }
 @media (max-width: 420px) {
   .keyboard-title { display: grid; }
   .mast { gap: 8px; flex-wrap: wrap; }
