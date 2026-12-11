@@ -9,6 +9,11 @@ let volume = 1;
 let voice;
 let request = 0;
 
+export function playbackContext() {
+  context ??= new AudioContext();
+  return context;
+}
+
 async function loadRecording() {
   const response = await fetch('./assets/flute-notes.mp3');
   if (!response.ok) throw new Error('Could not load flute recording');
@@ -64,7 +69,7 @@ export async function playNote(index, mode, reference) {
   if (mode === 'off') return;
   const ticket = request;
   try {
-    context ??= new AudioContext();
+    playbackContext();
     const resume = context.state === 'running' ? undefined : context.resume();
     if (mode === 'drone') {
       await resume;

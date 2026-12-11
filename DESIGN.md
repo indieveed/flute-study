@@ -90,3 +90,45 @@ Use known tones at A4 references of 440 and 442 Hz. Check the center, both edges
 Use flute recordings to check breathy attacks, gaps, octave changes, and steady pitches near a note boundary. Verify prompt feedback without fingering flicker. Exercise the C4 and C7 endpoints and out-of-range labeling. Switch from Follow to Stay during a sustained note, select a new target on the keyboard, and return to Follow.
 
 Check microphone denial, interruption, retry, and release on exit. Reopen offline after a complete load. Check the readout in all three languages and inspect the arc on a phone while rotating and zooming the flute.
+
+## Metronome
+
+### Practice goal
+
+A flute player can hold a note against the drone or play a passage while following a steady quarter-note pulse. They can balance the click against the drone by ear, see their place in each measure, and follow the beat silently when they turn the click volume down to zero. The first release covers 3/4 and 4/4. Subdivisions and custom rhythms are outside its scope.
+
+### Controls and measure display
+
+Place **Metronome** immediately to the left of **Tuner** in the upper-right corner of the flute view. One tap starts the metronome on beat one and reveals a compact strip along the lower edge of the view. Tapping the same button again silences the click immediately and hides the strip. The drone has its own playback and volume controls. Starting or stopping either sound leaves the other running if the player has enabled it.
+
+Keep the editable tempo, beat markers, and a **Settings** button visible in the strip. Accept direct tempo entry and one-BPM steps from 30 to 240 BPM. Put the meter selector, click volume slider, and beat-one accent switch in Settings. On first use, start at 80 BPM in 4/4 with the accent enabled.
+
+Show one numbered marker per quarter note, in a single row. Fill the current marker for the full beat and outline beat one throughout the measure. In 3/4 the sequence is 1, 2, 3, then back to 1. When the accent is on, the first click of each measure sounds distinct. Turning it off gives all beats the same sound and preserves the outline on beat one. Keep the whole row visible on a phone while the tuner is open.
+
+### Timing and recovery
+
+Schedule clicks against the browser audio clock and use the same beat times to update the visible marker. Changing fingerings or playing the drone should leave the pulse steady. Apply tempo changes on the next beat while preserving the beat count. Apply meter changes at the next bar line. For example, switching to 3/4 on beat two of a 4/4 bar still gives the player beats three and four before the new meter begins.
+
+At zero click volume, keep counting and advancing the markers. If the device interrupts the page’s audio, stop the metronome and its display together. On return, show “Metronome paused. Tap to restart.” beside the button. Tapping it starts a fresh measure on beat one. A phone call taking over audio is one possible interruption. The circumstances vary by browser.
+
+### Operating assumptions
+
+The studio serves one player on their device. Remember tempo, meter, accent, and click volume locally between sessions. Open the page with playback stopped. The metronome requires no account, microphone access, or server and should work offline after the first complete load. The existing project maintainer can distribute it with the static page. Provide controls, accessible labels, and recovery text in English, German, and Italian.
+
+### Metronome decision log
+
+| Decision | Alternative considered | Reason |
+| --- | --- | --- |
+| Use a toggle beside Tuner and a compact strip with expandable settings | Put all controls in a dedicated row above the keyboard | The player wants quick access beside Tuner and enough space to watch the flute and measure together. |
+| Give the click its own volume slider | Use the drone’s volume slider for both sounds | The player can set the balance by ear or mute the click while following the measure. |
+| Support 3/4 and 4/4 with a numbered marker for each beat | Show a single pulse or offer additional meters | These meters cover the player’s initial practice needs, and the markers show their place in the bar. |
+| Accent beat one by default and offer an off switch | Always accent beat one or use identical clicks throughout | The player can hear the bar line when reading music and choose an even pulse when preferred. |
+| Finish the current bar before changing meter | Change meter immediately | Each measure has a predictable ending, even when the player changes settings mid-bar. |
+| Restart on beat one after an interruption | Resume automatically mid-measure | The player chooses when to re-enter and can hear and see the downbeat. |
+
+### Verification
+
+- Start the click and drone in either order. Adjust each volume separately, then stop each sound independently. At zero click volume, verify the markers still advance at the selected tempo.
+- Listen and watch at 30, 80, and 240 BPM while changing fingerings. Check the tempo change on the next beat and the meter change at the next bar line in both directions. Toggle the accent and verify beat one remains visually distinct.
+- On a phone, open Tuner and Metronome together. Check that the buttons, tuning reading, and full measure remain visible. With the speaker on, check whether clicks cause spurious tuner readings during rests.
+- Interrupt playback and return to the page. Verify the paused message, a silent wait, and a restart on beat one. Reopen offline and check saved settings, stopped playback, and all three languages.

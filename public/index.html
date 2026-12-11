@@ -21,7 +21,11 @@
   <span class="choose-label" data-de="Ton wählen" data-it="Scegli una nota">Choose note</span>
 </a>
 <div class="tuner-overlay">
+<div class="practice-toggles">
+<button type="button" id="metronome-toggle" aria-pressed="false" aria-controls="metronome-strip" hidden><span data-de="Metronom" data-it="Metronomo">Metronome</span></button>
 <button type="button" id="tuner-toggle" aria-pressed="false" aria-controls="tuner-panel" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 3v7a5 5 0 0 0 10 0V3m-5 12v6"/></svg><span data-de="Stimmgerät" data-it="Accordatore">Tuner</span></button>
+</div>
+<span id="metronome-paused" role="status" hidden data-de="Metronom pausiert. Zum Neustart antippen." data-it="Metronomo in pausa. Tocca per riavviare.">Metronome paused. Tap to restart.</span>
 <div id="tuner-panel" hidden>
   <div class="tuner-controls">
     <div class="tuner-modes" role="group" aria-label="Tuning mode" data-de-label="Stimmmodus" data-it-label="Modalità di accordatura">
@@ -51,6 +55,22 @@
 <p id="model-status" role="status" data-de="Flöte wird geladen…" data-it="Caricamento del flauto…">Loading flute…</p>
 <div class="toolbar" id="view-tools" hidden><span class="drag-hint" data-de="Zum Drehen ziehen" data-it="Trascina per ruotare">Drag to rotate</span><div class="view-actions"><button id="zoomout" aria-label="Zoom out" data-de-label="Verkleinern" data-it-label="Riduci" title="Zoom out" data-de-title="Verkleinern" data-it-title="Riduci">−</button><button id="zoomin" aria-label="Zoom in" data-de-label="Vergrößern" data-it-label="Ingrandisci" title="Zoom in" data-de-title="Vergrößern" data-it-title="Ingrandisci">+</button><button id="reset" title="Restore player’s view" data-de-title="Spielansicht wiederherstellen" data-it-title="Ripristina la vista del flautista"><span aria-hidden="true">↺</span> <span data-de="Zurücksetzen" data-it="Ripristina">Reset view</span></button></div></div>
 </div>
+<section id="metronome-strip" aria-labelledby="metronome-toggle" hidden>
+  <div class="metronome-row">
+    <div class="tempo-control">
+      <button type="button" id="tempo-down" aria-label="Decrease tempo" data-de-label="Tempo verringern" data-it-label="Riduci il tempo">−</button>
+      <label><input id="tempo" type="number" min="30" max="240" step="1" value="80" aria-label="Tempo in beats per minute" data-de-label="Tempo in Schlägen pro Minute" data-it-label="Tempo in battiti al minuto"> BPM</label>
+      <button type="button" id="tempo-up" aria-label="Increase tempo" data-de-label="Tempo erhöhen" data-it-label="Aumenta il tempo">+</button>
+    </div>
+    <ol id="measure" aria-label="Beats in the measure" data-de-label="Schläge im Takt" data-it-label="Battiti nella battuta"><li>1</li><li>2</li><li>3</li><li>4</li></ol>
+    <button type="button" id="metronome-settings-toggle" aria-expanded="false" aria-controls="metronome-settings" data-de="Einstellungen" data-it="Impostazioni">Settings</button>
+  </div>
+  <div id="metronome-settings" hidden>
+    <label><span data-de="Taktart" data-it="Metro">Meter</span> <select id="meter"><option value="3">3/4</option><option value="4" selected>4/4</option></select></label>
+    <label><span data-de="Klicklautstärke" data-it="Volume del clic">Click volume</span> <input id="click-volume" type="range" min="0" max="100" value="65"><span id="click-percent" aria-hidden="true">65%</span></label>
+    <label><input id="accent" type="checkbox" checked> <span data-de="Ersten Schlag betonen" data-it="Accenta il primo battito">Accent beat one</span></label>
+  </div>
+</section>
 <div class="fingering-dock">
   <div class="fingering-controls">
     <div class="fingering-summary"><strong id="fingering-count"></strong><span id="retained-fingering" hidden></span></div>
