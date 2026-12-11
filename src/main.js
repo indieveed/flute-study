@@ -21,6 +21,18 @@ setupMetronome();
 const choices = notes.map(() => 0);
 const currentFingering = () => notes[selected].fingerings[choices[selected]];
 const keys = [];
+const pianoScroll = get('piano-scroll');
+function updatePianoEdges() {
+  const end = pianoScroll.scrollWidth - pianoScroll.clientWidth;
+  const frame = pianoScroll.parentElement;
+  frame.classList.toggle('more-left', pianoScroll.scrollLeft > 1);
+  frame.classList.toggle('more-right', pianoScroll.scrollLeft < end - 1);
+}
+pianoScroll.addEventListener('scroll', updatePianoEdges, { passive: true });
+const pianoResize = new ResizeObserver(updatePianoEdges);
+pianoResize.observe(pianoScroll);
+pianoResize.observe(get('piano'));
+
 const fingeringRow = get('fingerings');
 function updateScrollButtons() {
   const end = fingeringRow.scrollWidth - fingeringRow.clientWidth;
@@ -74,17 +86,27 @@ function reserveText(stack, visible, alternatives) {
   stack.replaceChildren(visible, ...measures);
 }
 
-function practiceTip(cue, tip) {
-  return [cue, tip].filter(Boolean).join(' ');
+const tipArea = get('tip-area');
+const tipText = get('fingering-tip');
+const tipToggle = get('tip-toggle');
+function expandTip(open) {
+  tipArea.classList.toggle('expanded', open);
+  tipToggle.setAttribute('aria-expanded', String(open));
+  tipToggle.firstElementChild.hidden = open;
+  tipToggle.lastElementChild.hidden = !open;
 }
+function fitTip() {
+  tipArea.classList.add('measure-tip');
+  tipToggle.hidden = tipText.getBoundingClientRect().width <= tipArea.clientWidth;
+  tipArea.classList.remove('measure-tip');
+  if (tipToggle.hidden) expandTip(false);
+}
+tipToggle.onclick = () => expandTip(tipToggle.getAttribute('aria-expanded') === 'false');
+new ResizeObserver(fitTip).observe(tipArea);
+document.fonts.ready.then(fitTip);
 
 function prepareDescriptions() {
   const fingerings = notes.flatMap(note => note.fingerings);
-  const tips = fingerings.map(fingeringText).flatMap(({ tip }) => [
-    practiceTip(copy.higher, tip),
-    practiceTip(copy.lower, tip)
-  ]);
-  reserveText(get('tip-area'), get('fingering-tip'), tips);
   get('hands').replaceChildren(...['Left', 'Right'].map(hand => {
     const group = document.createElement('div');
     group.className = 'hand';
@@ -129,6 +151,7 @@ function renderNote(focus = false) {
   const index = selected;
   const note = notes[index];
   const pitch = pitches[index];
+  get('step-pitch').textContent = pitch.title;
   get('choose-note').hash = keys[index].id;
   get('choose-note').setAttribute('aria-label', copy.choose + keys[index].getAttribute('aria-label'));
   get('pitch').replaceChildren(pitch.name);
@@ -165,10 +188,10 @@ function renderNote(focus = false) {
       : notes[i].name === 'C' || i === index ? display.title : display.name;
   });
   if (focus) keys[index].focus({preventScroll:true});
-  const scroller=get('piano').parentElement;
-  const keyBounds=keys[index].getBoundingClientRect(),scrollBounds=scroller.getBoundingClientRect();
-  if (keyBounds.left<scrollBounds.left) scroller.scrollLeft+=keyBounds.left-scrollBounds.left-5;
-  if (keyBounds.right>scrollBounds.right) scroller.scrollLeft+=keyBounds.right-scrollBounds.right+5;
+  const keyBounds=keys[index].getBoundingClientRect(),scrollBounds=pianoScroll.getBoundingClientRect();
+  if (keyBounds.left<scrollBounds.left) pianoScroll.scrollLeft+=keyBounds.left-scrollBounds.left-5;
+  if (keyBounds.right>scrollBounds.right) pianoScroll.scrollLeft+=keyBounds.right-scrollBounds.right+5;
+  updatePianoEdges();
   get('previous').disabled=index===0;get('next').disabled=index===notes.length-1;
 }
 function renderFingering() {
@@ -180,7 +203,9 @@ function renderFingering() {
   if (card.offsetLeft < fingeringRow.scrollLeft) fingeringRow.scrollLeft = card.offsetLeft;
   else if (right > fingeringRow.scrollLeft + fingeringRow.clientWidth) fingeringRow.scrollLeft = right - fingeringRow.clientWidth;
   updateScrollButtons();
-  get('fingering-tip').textContent = practiceTip(copy[octaveCue], text.tip);
+  tipText.textContent = [copy[octaveCue], text.tip].filter(Boolean).join(' ');
+  expandTip(false);
+  fitTip();
   const chart = choices[selected] === 0 ? 'bas' : 'alt';
   const register = selected < 14 ? 1 : selected < 26 ? 2 : 3;
   const page = label === 'B♭ thumb position' ? 'fl_fing' : 'fl_' + chart + '_' + register;

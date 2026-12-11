@@ -90,7 +90,7 @@ export const messages = {
     choose: 'Choose note, currently ', singular: 'fingering', plural: 'fingerings',
     higher: 'Same fingering. Focus a faster air stream for the higher octave.',
     lower: 'Same fingering. Relax the air stream for the lower octave.',
-    thumbBb: 'Thumb down · B♭ key', thumb: 'Thumb down · B key', lifted: 'Thumb lifted',
+    thumbBb: 'B♭ thumb', thumb: 'B thumb', lifted: 'Thumb lifted',
     modelError: 'The 3D view could not load. The finger positions for each hand are listed below.',
     staff: 'Treble staff: ', or: ' or ', chart: ' flute fingering. Finger positions follow.'
   },
@@ -108,7 +108,7 @@ export const messages = {
     choose: 'Ton wählen, aktuell ', singular: 'Griff', plural: 'Griffe',
     higher: 'Gleicher Griff. Für die höhere Oktave den Luftstrom beschleunigen.',
     lower: 'Gleicher Griff. Für die tiefere Oktave den Luftstrom entspannen.',
-    thumbBb: 'Daumen auf B-Klappe', thumb: 'Daumen auf H-Klappe', lifted: 'Daumen angehoben',
+    thumbBb: 'B-Daumenklappe', thumb: 'H-Daumenklappe', lifted: 'Daumen frei',
     modelError: 'Die 3D-Ansicht konnte nicht geladen werden. Die Fingerpositionen stehen unter dem Griffbild.',
     staff: 'Violinschlüssel: ', or: ' oder ', chart: '. Die Fingerpositionen folgen.'
   }
