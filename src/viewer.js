@@ -160,7 +160,7 @@ export async function createViewer(initialKeys, getLanguage) {
     renderer.setViewport(r.left-rect.left,bottom,r.width,r.height);
     renderer.clear();renderer.render(scene,rearCamera);renderer.setScissorTest(false);
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
-    ctx.font='12px "DM Sans", sans-serif';
+    ctx.font='12px Barlow, system-ui, sans-serif';
     labelPositions();
     document.querySelector('#zoomin').disabled = zoom>=2;
     document.querySelector('#zoomout').disabled = zoom<=.8;
