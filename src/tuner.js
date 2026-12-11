@@ -2,6 +2,7 @@ import { displayPitch, russianCount } from './language.js';
 import { notes } from './fingerings.js';
 import { createNoteTracker, pitchIndex } from './pitch.js';
 import { listenToMicrophone } from './microphone.js';
+import { readPreference, savePreference } from './preferences.js';
 
 const messages = {
   en: {
@@ -68,7 +69,8 @@ export function createTuner({ selection, select, language, stopPlayback }) {
   }
   get('arc-ticks').setAttribute('d', ticks.join(' '));
 
-  let state = 'off', mode = 'follow', held = null;
+  let state = 'off', held = null;
+  let mode = readPreference('tuner-mode') === 'stay' ? 'stay' : 'follow';
   let hz = null, detected = null, stopMic;
   const track = createNoteTracker();
   function setText(id, text) {
@@ -119,6 +121,7 @@ export function createTuner({ selection, select, language, stopPlayback }) {
   function start() {
     stopMic?.();
     stopPlayback();
+    if (mode === 'stay' && held === null) held = selection();
     state = 'waiting';
     get('sound-mode').disabled = true;
     get('audio-status').hidden = true;
@@ -139,7 +142,6 @@ export function createTuner({ selection, select, language, stopPlayback }) {
     stopMic?.();
     stopMic = null;
     state = 'off';
-    mode = 'follow';
     held = null;
     updatePitch(null, 0);
     panel.hidden = true;
@@ -147,6 +149,7 @@ export function createTuner({ selection, select, language, stopPlayback }) {
     toggle.setAttribute('aria-pressed', 'false');
   }
   function setMode(next, target) {
+    if (mode !== next) savePreference('tuner-mode', next);
     mode = next;
     held = target;
     updatePitch(hz, performance.now());

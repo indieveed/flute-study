@@ -11,7 +11,7 @@ const clamp = THREE.MathUtils.clamp;
 const colours = { Left: '#ffbf78', Right: '#75e0bd' };
 const keyColours = { Left: colours.Left, Right: '#51CBA6' };
 
-export async function createViewer(initialKeys, getLanguage) {
+export async function createViewer(getKeys, getLanguage) {
   const host = document.querySelector('#space');
   const overlay = document.querySelector('#leaders');
   const rear = document.querySelector('#rear');
@@ -52,14 +52,16 @@ export async function createViewer(initialKeys, getLanguage) {
   for (const id of [...Object.keys(contacts), ...Object.keys(linked)]) {
     const group = gltf.scene.getObjectByName(id);
     const surface = group.isMesh ? group : group.children.find(child => child.isMesh);
-    parts[id] = { group, surface, original: surface.material };
+    const direction = ['thumb', 'thumbBb', 'footEb'].includes(id) ? 1 : -1;
+    parts[id] = { group, surface, original: surface.material, direction, travel: 0, target: 0 };
     anchors[id] = new THREE.Vector3(...group.userData.contactCenter);
   }
   const highlights = Object.fromEntries(Object.entries(keyColours).map(([hand, color]) =>
     [hand, new THREE.MeshStandardMaterial({ color, metalness: .34, roughness: .26, emissive: color, emissiveIntensity: .21 })]));
   const camera = new THREE.OrthographicCamera();
   const rearCamera = new THREE.OrthographicCamera();
-  let active = new Set(initialKeys);
+  let active;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let angle, yaw, zoom;
   let request = 0;
   let width = 0, height = 0, ratio = 1;
@@ -67,16 +69,32 @@ export async function createViewer(initialKeys, getLanguage) {
   function invalidate() {
     if (!request) request = requestAnimationFrame(draw);
   }
-  function setKeys(keys) {
+  function setKeys(keys, animate = true) {
     active = new Set(keys);
+    const now = performance.now();
     for (const [id, part] of Object.entries(parts)) {
       const touch = active.has(id);
-      const moving = touch || linked[id]?.some(key => active.has(key));
-      const direction = (id === 'thumb' || id === 'thumbBb' || id === 'footEb') ? 1 : -1;
-      part.group.position.set(0, moving ? direction * .0016 : 0, moving ? direction * .0012 : 0);
+      const target = touch || linked[id]?.some(key => active.has(key)) ? 1 : 0;
+      if (target !== part.target) {
+        part.from = part.travel;
+        part.started = now;
+        part.target = target;
+      }
+      if (!animate || reducedMotion.matches) part.travel = target;
       part.surface.material = touch ? highlights[contacts[id][0]] : part.original;
     }
     invalidate();
+  }
+  function moveKeys(now) {
+    for (const part of Object.values(parts)) {
+      if (part.travel !== part.target) {
+        const progress = reducedMotion.matches ? 1 : clamp((now - part.started) / 120, 0, 1);
+        part.travel = part.target + (part.from - part.target) * (1 - progress) ** 2;
+        if (progress < 1) invalidate();
+      }
+      const offset = part.direction * part.travel;
+      part.group.position.set(0, offset * .0016, offset * .0012);
+    }
   }
   function aim(cam, target, roll, turn, span, aspect) {
     const direction = new THREE.Vector3(Math.sin(turn), Math.cos(turn)*Math.cos(roll), Math.cos(turn)*Math.sin(roll));
@@ -144,11 +162,12 @@ export async function createViewer(initialKeys, getLanguage) {
       }
     }
   }
-  function draw() {
+  function draw(now) {
     request = 0;
     const rect = host.getBoundingClientRect();
     const w = Math.round(rect.width), h = Math.round(rect.height);
     if (!w || !h) return;
+    moveKeys(now);
     if (w!==width || h!==height || ratio!==Math.min(devicePixelRatio,2)) {
       width=w; height=h; ratio=Math.min(devicePixelRatio,2);
       renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);
@@ -201,6 +220,7 @@ export async function createViewer(initialKeys, getLanguage) {
   new ResizeObserver(invalidate).observe(host);
   document.fonts.ready.then(invalidate);
   document.fonts.addEventListener('loadingdone', invalidate);
-  reset();setKeys(initialKeys);draw();
+  reset();
+  setKeys(getKeys(), false);
   return { setKeys };
 }

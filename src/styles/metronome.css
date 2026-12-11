@@ -1,0 +1,160 @@
+.metronome-paused {
+  grid-area: paused;
+  justify-self: end;
+  text-align: right;
+  font-size: 12px;
+}
+
+.metronome-strip {
+  padding: 6px clamp(10px, 2vw, 28px);
+  background: #402e39;
+  border-top: 1px solid var(--stage-border);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metronome-row,
+.metronome-settings,
+.metronome-settings label,
+.tempo-control,
+.beat-markers {
+  display: flex;
+  align-items: center;
+}
+
+.metronome-row,
+.metronome-settings {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px clamp(6px, 2vw, 24px);
+}
+
+.metronome-strip button,
+.metronome-strip select,
+.tempo-control {
+  color: inherit;
+  background: var(--dock);
+  border: 1px solid var(--stage-line);
+  border-radius: 6px;
+}
+
+.metronome-strip button,
+.metronome-strip select {
+  min-height: 32px;
+  padding: 0 7px;
+  font: inherit;
+}
+
+.tempo-control label {
+  font-size: 11px;
+}
+
+.metronome-strip .tempo-control button {
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+}
+
+.tempo-input {
+  appearance: textfield;
+  width: 3.5ch;
+  border: 0;
+  border-bottom: 1px dotted var(--stage-line);
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: center;
+  font: 1rem var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.tempo-input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.beat-markers {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  gap: 15px;
+}
+
+.beat-markers li {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--stage-muted);
+  background: var(--stage-raised);
+}
+
+.beat-markers li:first-child {
+  outline: 1px solid var(--stage-selected);
+  outline-offset: 1px;
+}
+
+.beat-markers [aria-current="step"] {
+  background: var(--stage-selected);
+  color: var(--stage-selected-ink);
+  font-weight: bold;
+}
+
+.beat-markers [aria-current="step"]::after,
+.beat-markers .upcoming-beat::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid #d5b68f;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.beat-markers .upcoming-beat::before { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .beat-markers .upcoming-beat::before {
+    display: block;
+    opacity: .6;
+    mask-image: conic-gradient(#000 0 var(--beat-sweep, 0turn), transparent var(--beat-sweep, 0turn) 1turn);
+  }
+}
+
+.metronome-settings {
+  padding: 8px 0 2px;
+}
+
+.metronome-settings label {
+  gap: 6px;
+  min-height: 32px;
+}
+
+.metronome-settings input {
+  accent-color: var(--stage-selected);
+}
+
+.click-volume {
+  width: 88px;
+}
+
+.click-percent {
+  min-width: 4ch;
+}
+
+@media (max-width: 700px), (max-width: 1000px) and (max-height: 500px) {
+  .metronome-paused {
+    padding-top: 4px;
+  }
+}
+
+@media (max-width: 380px) {
+  .metronome-row {
+    column-gap: 5px;
+  }
+
+  .beat-markers li {
+    width: 21px;
+    height: 21px;
+  }
+}

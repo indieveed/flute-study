@@ -1,0 +1,135 @@
+@font-face {
+  font-family: 'Barlow';
+  src: url('./assets/barlow-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  src: url('./assets/barlow-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  src: url('./assets/barlow-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('./assets/barlow-semi-condensed-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('./assets/roboto-cyrillic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Roboto Condensed';
+  src: url('./assets/roboto-condensed-cyrillic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: Bravura;
+  src: url('./assets/bravura.woff2') format('woff2');
+  font-display: block;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f7f1f2, #1b161b);
+  --surface: light-dark(#fffafb, #292229);
+  --ink: light-dark(#342630, #f6edf2);
+  --muted: light-dark(#695b63, #c4b5c0);
+  --line: light-dark(#d7cbd0, #695965);
+  --focus: light-dark(#6a2950, #ffcee9);
+  --action: light-dark(#813f66, #e5a5cc);
+  --on-action: light-dark(white, #321c2a);
+  --hover: light-dark(#efe4e9, #3c3039);
+  --stage: #382631;
+  --dock: #30202a;
+  --stage-text: #fff7fa;
+  --stage-muted: #e0cfd7;
+  --stage-line: #9c8291;
+  --stage-selected: #f3e5ec;
+  --ui: 'Barlow', 'Roboto', system-ui, sans-serif;
+  --display: 'Barlow Semi Condensed', 'Roboto Condensed', 'Arial Narrow', var(--ui);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  container-type: inline-size;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.45 var(--ui);
+}
+
+h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.text-stack {
+  display: grid;
+}
+
+.text-stack > * {
+  grid-area: 1 / 1;
+}
+
+.text-measure {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.static-guide a {
+  color: inherit;
+}

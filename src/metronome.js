@@ -40,12 +40,14 @@ export function setupMetronome() {
   const disclosure = get('metronome-settings-toggle'), panel = get('metronome-settings');
   const tempo = get('tempo'), meter = get('meter'), volume = get('click-volume'), accent = get('accent');
   const markers = Array.from(get('measure').children);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const settings = readSettings();
   let session;
 
   function showBeat(beat, beatsPerBar) {
     markers.forEach((marker, index) => {
       marker.hidden = index >= beatsPerBar;
+      marker.classList.toggle('upcoming-beat', beat > 0 && index === beat % beatsPerBar);
       if (index + 1 === beat) marker.setAttribute('aria-current', 'step');
       else marker.removeAttribute('aria-current');
     });
@@ -56,11 +58,10 @@ export function setupMetronome() {
     run.beatsPerBar = beat.meter;
     run.lastTime = beat.time;
     run.nextTime = beat.time + 60 / settings.tempo;
-    showBeat(beat.number, beat.meter);
+    run.displayQueue.push({ number: beat.number, meter: beat.meter, time: beat.onset ?? beat.time });
   }
 
-  // Keep at most one future click queued. Its visual marker changes only once
-  // the audio clock reaches the scheduled onset.
+  // Keep at most one future click queued so edits can still replace it.
   function tick(run) {
     const now = run.context.currentTime;
     if (run.pending && run.pending.time <= now) {
@@ -77,7 +78,8 @@ export function setupMetronome() {
         click.buffer = settings.accent && number === 1 ? run.downbeat : run.click;
         click.connect(run.output);
         click.onended = () => click.disconnect();
-        click.start(Math.max(now, beat.time));
+        beat.onset = Math.max(now, beat.time);
+        click.start(beat.onset);
         beat.click = click;
       }
       if (beat.time > now) {
@@ -88,9 +90,38 @@ export function setupMetronome() {
     }
   }
 
+  function renderBeat(run) {
+    const context = run.context;
+    const stamp = context.getOutputTimestamp?.();
+    // Map the frame to the sample reaching the output, including device latency.
+    const now = stamp?.performanceTime > 0
+      ? Math.min(context.currentTime, stamp.contextTime + (performance.now() - stamp.performanceTime) / 1000)
+      : context.currentTime;
+    const queue = run.displayQueue;
+    let current = run.displayBeat;
+    while (queue.length && queue[0].time <= now) current = queue.shift();
+    if (!current) return;
+    if (current !== run.displayBeat) {
+      showBeat(current.number, current.meter);
+      run.displayBeat = current;
+    }
+    if (reducedMotion.matches || document.hidden) return;
+    const end = queue[0]?.time ?? run.nextTime;
+    const fraction = Math.max(0, Math.min(1, (now - current.time) / (end - current.time)));
+    markers[current.number % current.meter].style.setProperty('--beat-sweep', fraction + 'turn');
+  }
+
+  function frame(run) {
+    // A paint can fall between scheduler ticks, directly on a beat boundary.
+    if (run.nextTime <= run.context.currentTime) tick(run);
+    renderBeat(run);
+    run.frame = requestAnimationFrame(() => frame(run));
+  }
+
   function stop(paused = false) {
     if (session) {
       clearInterval(session.timer);
+      cancelAnimationFrame(session.frame);
       session.context.removeEventListener('statechange', session.onStateChange);
       session.output.disconnect();
       session = undefined;
@@ -109,7 +140,7 @@ export function setupMetronome() {
       const output = context.createGain();
       output.gain.value = settings.volume / 100;
       output.connect(context.destination);
-      run = { context, output, beat: 0, beatsPerBar: settings.meter };
+      run = { context, output, beat: 0, beatsPerBar: settings.meter, displayQueue: [] };
       run.click = clickBuffer(context, false);
       run.downbeat = clickBuffer(context, true);
       session = run;
@@ -124,8 +155,11 @@ export function setupMetronome() {
       if (context.state !== 'running') { stop(true); return; }
       strip.hidden = false;
       run.nextTime = context.currentTime;
-      tick(run);
-      run.timer = setInterval(() => tick(run), 20);
+      frame(run);
+      run.timer = setInterval(() => {
+        tick(run);
+        if (document.hidden) renderBeat(run);
+      }, 20);
     } catch {
       if (session === run) stop(true);
     }

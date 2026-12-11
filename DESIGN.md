@@ -12,7 +12,7 @@ Clicking or tapping a piano key selects one pitch and octave. Mark each C with i
 
 Lower and highlight the flute keys the learner presses. Place finger labels beside the instrument and point them to the precise contact surfaces. Show linked pads moving where appropriate, reserving highlights for the places the learner touches. Both views show the same fingering.
 
-Hold the selection until the learner picks another note. Keep the camera steady across changes so the learner can see which fingers move. When two successive pitches share a fingering, keep the keys in position, update the selected pitch, and show a short register cue appropriate to that transition.
+Hold the selection until the learner picks another note. Keep the camera steady across changes so the learner can see which fingers move. When two successive pitches share a fingering, keep the keys in position and update the selected pitch. For a register change, move the staff note to its new position.
 
 ## Working assumptions
 
@@ -52,7 +52,7 @@ A flute player can play a note, see its fingering, and tell at a glance whether 
 
 ### Follow and Stay
 
-Entering Tuner requests microphone access and starts in **Follow** once access is granted. Identify the nearest note using the selected reference pitch. Once a new note is steady, update the selected piano key, 3D flute, thumb view, and fingering chart together. Keep the existing fingering choices available.
+Entering Tuner requests microphone access. On first use it starts in **Follow**. On later visits it restores the player’s Follow or Stay choice, using the selected note as the Stay target. In Follow, identify the nearest note using the selected reference pitch. Once a new note is steady, update the selected piano key, 3D flute, thumb view, and fingering chart together. Keep the existing fingering choices available.
 
 One click on **Stay** holds the note currently displayed as the practice target. For example, a player who sees G4 can click Stay and adjust their pitch against G4. Selecting another piano key changes the target. One click on Follow resumes automatic selection. Both modes use the same meter in the same position.
 

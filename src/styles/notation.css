@@ -1,0 +1,160 @@
+.notation {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.75fr) minmax(310px, 1.6fr) minmax(190px, 1fr);
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  padding: 14px clamp(14px, 2vw, 28px);
+  margin: 0 0 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.notation h2 {
+  font-size: 30px;
+}
+
+.notation-legend,
+.notation-legend span {
+  display: flex;
+  align-items: center;
+}
+
+.notation-legend {
+  gap: 14px;
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.notation-legend span {
+  gap: 6px;
+}
+
+.hole {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.hole.pressed {
+  background: var(--ink);
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 152fr 240fr;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 22px);
+  color: var(--ink);
+}
+
+.chart-row svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.staff-lines {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.05;
+}
+
+.staff-lines .barline {
+  stroke-width: 1.6;
+}
+
+.music-symbol {
+  font: 32px Bravura;
+  fill: currentColor;
+}
+
+.ottava {
+  font: italic 14px Georgia, serif;
+  fill: currentColor;
+}
+
+.key-shapes {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+}
+
+.key-shapes .pressed {
+  fill: currentColor;
+}
+
+.hands {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.hand {
+  display: block;
+  font-size: 13px;
+}
+
+.hand-description {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .staff-pitches.changing-register > g {
+    transition: transform 150ms ease-out;
+  }
+}
+
+@media (max-width: 840px) {
+  .notation {
+    grid-template-columns: 1fr 1.8fr;
+    gap: 6px 16px;
+  }
+
+  .hands {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 9px 0 0;
+  }
+}
+
+@media (max-width: 580px) {
+  .notation {
+    display: block;
+    padding: 12px;
+  }
+
+  .notation-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .notation h2 {
+    font-size: 26px;
+  }
+
+  .notation-legend {
+    margin: 0;
+  }
+
+  .chart-row {
+    margin: 4px auto;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 700px) {
+  .notation {
+    margin-bottom: 16px;
+  }
+}

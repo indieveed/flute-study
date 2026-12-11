@@ -107,8 +107,6 @@ export const messages = {
   en: {
     left: 'Left hand', right: 'Right hand', released: 'All keys released',
     choose: 'Choose note, currently ', fingeringCount: n => n + (n === 1 ? ' fingering' : ' fingerings'),
-    higher: 'Same fingering. Focus a faster air stream for the higher octave.',
-    lower: 'Same fingering. Relax the air stream for the lower octave.',
     thumbBb: 'B♭ thumb', thumb: 'B thumb', lifted: 'Thumb lifted',
     modelError: 'The 3D view could not load. The finger positions for each hand are listed below.',
     staff: 'Treble staff: ', or: ' or ', chart: ' flute fingering. Finger positions follow.'
@@ -116,8 +114,6 @@ export const messages = {
   it: {
     left: 'Mano sinistra', right: 'Mano destra', released: 'Tutte le dita sollevate',
     choose: 'Scegli una nota, nota attuale ', fingeringCount: n => n + (n === 1 ? ' diteggiatura' : ' diteggiature'),
-    higher: 'Stessa diteggiatura. Per salire di ottava, aumenta la velocità del soffio.',
-    lower: 'Stessa diteggiatura. Per scendere di ottava, riduci la velocità del soffio.',
     thumbBb: 'Pollice sul Si♭', thumb: 'Pollice sul Si', lifted: 'Pollice sollevato',
     modelError: 'Impossibile caricare la vista 3D. Le posizioni delle dita sono indicate nello schema di diteggiatura.',
     staff: 'Chiave di violino: ', or: ' oppure ', chart: '. Seguono le posizioni delle dita.'
@@ -125,8 +121,6 @@ export const messages = {
   de: {
     left: 'Linke Hand', right: 'Rechte Hand', released: 'Alle Finger angehoben',
     choose: 'Ton wählen, aktuell ', fingeringCount: n => n + (n === 1 ? ' Griff' : ' Griffe'),
-    higher: 'Gleicher Griff. Für die höhere Oktave den Luftstrom beschleunigen.',
-    lower: 'Gleicher Griff. Für die tiefere Oktave den Luftstrom entspannen.',
     thumbBb: 'B-Daumenklappe', thumb: 'H-Daumenklappe', lifted: 'Daumen frei',
     modelError: 'Die 3D-Ansicht konnte nicht geladen werden. Die Fingerpositionen stehen unter dem Griffbild.',
     staff: 'Violinschlüssel: ', or: ' oder ', chart: '. Die Fingerpositionen folgen.'
@@ -135,8 +129,6 @@ export const messages = {
     left: 'Левая рука', right: 'Правая рука', released: 'Все клапаны отпущены',
     choose: 'Выбрать ноту, сейчас выбрана ',
     fingeringCount: n => russianCount(n, { one: 'аппликатура', few: 'аппликатуры', many: 'аппликатур' }),
-    higher: 'Аппликатура та же. Для верхней октавы направьте более быструю струю воздуха.',
-    lower: 'Аппликатура та же. Для нижней октавы уменьшите скорость воздушной струи.',
     thumbBb: 'На клапане си♭', thumb: 'На клапане си', lifted: 'Палец поднят',
     modelError: 'Не удалось загрузить 3D-модель. Положение пальцев для каждой руки указано под схемой аппликатуры.',
     staff: 'Скрипичный ключ: ', or: ' или ', chart: '. Далее указано положение пальцев.'

@@ -1,0 +1,140 @@
+.theme-switch {
+  --slot: 4.6rem;
+  --inset: 3px;
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(3, var(--slot));
+  padding: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: light-dark(#ebe2e7, #332a32);
+}
+
+/* The highlight moves underneath three stationary, equal-sized hit targets. */
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: var(--inset);
+  left: var(--inset);
+  width: var(--slot);
+  border-radius: inherit;
+  background: #ffe3af;
+  box-shadow: inset 0 0 0 1px #51344530, 0 1px 3px #24162124;
+}
+
+.theme-switch:has([value="system"]:checked)::before {
+  transform: translateX(100%);
+  background: light-dark(#fff9fc, #e8cfe1);
+}
+
+.theme-switch:has([value="dark"]:checked)::before {
+  transform: translateX(200%);
+  background: #50334e;
+  box-shadow: inset 0 0 0 1px #ad86a4, 0 1px 3px #24162124;
+}
+
+.theme-switch label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  border-radius: inherit;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.theme-switch svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.theme-switch label:has(:checked) {
+  color: #382436;
+}
+
+.theme-switch label:has([value="dark"]:checked) {
+  color: #fff3fe;
+}
+
+.theme-switch label:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-switch::before {
+    transition: transform 280ms cubic-bezier(.22, 1, .32, 1), background-color 200ms;
+  }
+
+  .theme-switch svg path {
+    transform-origin: center;
+    transition: transform 320ms ease-out, opacity 240ms;
+  }
+
+  .theme-switch .moon-star {
+    transform-box: fill-box;
+  }
+
+  .theme-switch input:not(:checked) + svg .sun-rays {
+    transform: rotate(-35deg) scale(.8);
+  }
+
+  .theme-switch input:not(:checked) + svg .half-disc {
+    transform: rotate(-45deg);
+  }
+
+  .theme-switch input:not(:checked) + svg .crescent {
+    transform: translateY(1px) rotate(-18deg);
+  }
+
+  .theme-switch input:not(:checked) + svg .moon-star {
+    opacity: .35;
+    transform: scale(.55);
+  }
+}
+
+@media (max-width: 700px) {
+  .theme-switch {
+    --slot: clamp(36px, 10vw, 44px);
+    --inset: 2px;
+  }
+
+  .theme-switch label {
+    min-height: 38px;
+  }
+
+  .theme-switch label span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (forced-colors: active) {
+  .theme-switch label:has(:checked) {
+    border: 2px solid Highlight;
+  }
+}

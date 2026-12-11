@@ -18,16 +18,19 @@ function textAt(x, y, text, className) {
   return symbol;
 }
 
-export function showPitch(note, display, copy) {
+export function showPitch(note, display, copy, animateRegister) {
   const staff = document.getElementById('staff');
   const pitches = [note.title, note.alternate].filter(Boolean);
   if (display.flatFirst) pitches.reverse();
   staff.setAttribute('aria-label', copy.staff + [display.title, display.alternate].filter(Boolean).join(copy.or));
   const symbols = document.getElementById('staff-pitches');
-  symbols.replaceChildren();
+  symbols.classList.toggle('changing-register', animateRegister);
+  while (symbols.childElementCount > pitches.length) symbols.lastElementChild.remove();
+  const markings = document.getElementById('staff-markings');
+  markings.replaceChildren();
   const ottava = note.octave === 7 || (note.octave === 6 && ['A', 'B'].includes(note.name[0]));
   if (ottava) {
-    symbols.append(textAt(54, 15, '8va', 'ottava'), line(76, 11, 130, 11), line(130, 11, 130, 16));
+    markings.append(textAt(54, 15, '8va', 'ottava'), line(76, 11, 130, 11), line(130, 11, 130, 16));
   }
   for (const [i, pitch] of pitches.entries()) {
     // E4 is the bottom line. Each letter moves half a staff space (4 units).
@@ -35,13 +38,17 @@ export function showPitch(note, display, copy) {
     const step = (octave - 4) * 7 + letters.indexOf(pitch[0]) - letters.indexOf('E');
     const y = 79 - 4 * step;
     const x = pitches.length === 1 ? 80 : 62 + 48 * i;
-    for (let ledger = 10; ledger <= step; ledger += 2) symbols.append(line(x - 4, 79 - 4 * ledger, x + 14, 79 - 4 * ledger));
-    for (let ledger = -2; ledger >= step; ledger -= 2) symbols.append(line(x - 4, 79 - 4 * ledger, x + 14, 79 - 4 * ledger));
-    if (glyphs[pitch[1]]) symbols.append(textAt(x - 11, y, glyphs[pitch[1]], 'music-symbol accidental'));
-    symbols.append(textAt(x, y, glyphs.head, 'music-symbol notehead'));
+    for (let ledger = 10; ledger <= step; ledger += 2) markings.append(line(x - 4, 79 - 4 * ledger, x + 14, 79 - 4 * ledger));
+    for (let ledger = -2; ledger >= step; ledger -= 2) markings.append(line(x - 4, 79 - 4 * ledger, x + 14, 79 - 4 * ledger));
+    // Keep each spelling's group mounted so a second octave change can reverse mid-flight.
+    const symbol = symbols.children[i] ?? symbols.appendChild(document.createElementNS(svgNamespace, 'g'));
+    symbol.style.transform = `translate(${x}px, ${y}px)`;
+    symbol.replaceChildren();
+    if (glyphs[pitch[1]]) symbol.append(textAt(-11, 0, glyphs[pitch[1]], 'music-symbol accidental'));
+    symbol.append(textAt(0, 0, glyphs.head, 'music-symbol notehead'));
     const up = step < 4;
-    const stemX = up ? x + 9.2 : x + .6;
-    symbols.append(line(stemX, y + (up ? -1 : 1), stemX, y + (up ? -28 : 28)));
+    const stemX = up ? 9.2 : .6;
+    symbol.append(line(stemX, up ? -1 : 1, stemX, up ? -28 : 28));
   }
 }
 
