@@ -104,6 +104,7 @@ function fitTip() {
 tipToggle.onclick = () => expandTip(tipToggle.getAttribute('aria-expanded') === 'false');
 new ResizeObserver(fitTip).observe(tipArea);
 document.fonts.ready.then(fitTip);
+document.fonts.addEventListener('loadingdone', fitTip);
 
 function prepareDescriptions() {
   const fingerings = notes.flatMap(note => note.fingerings);

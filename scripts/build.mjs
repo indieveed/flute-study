@@ -15,6 +15,13 @@ for (const [family, weights] of [['barlow', [400, 600, 700]], ['barlow-semi-cond
   await cp(pkg + '/LICENSE', 'dist/assets/' + family + '-LICENSE.txt');
   assets.push(family + '-LICENSE.txt');
 }
+for (const family of ['roboto', 'roboto-condensed']) {
+  const pkg = 'node_modules/@fontsource-variable/' + family;
+  const name = family + '-cyrillic';
+  await cp(pkg + '/files/' + name + '-wght-normal.woff2', 'dist/assets/' + name + '.woff2');
+  await cp(pkg + '/LICENSE', 'dist/assets/' + family + '-LICENSE.txt');
+  assets.push(name + '.woff2', family + '-LICENSE.txt');
+}
 await build({ entryPoints:['src/main.js'],bundle:true,format:'esm',minify:true,outfile:'dist/app.js',legalComments:'eof' });
 const musicFont = 'node_modules/@vexflow-fonts/bravura';
 await cp(musicFont + '/bravura.woff2', 'dist/assets/bravura.woff2');

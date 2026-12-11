@@ -22,6 +22,21 @@
   font-weight: 600;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Roboto';
+  src: url('./assets/roboto-cyrillic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Roboto Condensed';
+  src: url('./assets/roboto-condensed-cyrillic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
 :root {
   color-scheme: light;
   --paper: #f7f1f2;
@@ -37,8 +52,8 @@
   --stage-muted: #e0cfd7;
   --stage-line: #9c8291;
   --stage-selected: #f3e5ec;
-  --ui: 'Barlow', system-ui, sans-serif;
-  --display: 'Barlow Semi Condensed', 'Arial Narrow', var(--ui);
+  --ui: 'Barlow', 'Roboto', system-ui, sans-serif;
+  --display: 'Barlow Semi Condensed', 'Roboto Condensed', 'Arial Narrow', var(--ui);
 }
 body {
   display: flex;

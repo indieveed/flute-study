@@ -23,7 +23,7 @@ add('A4', 'thumb l1 l2 r1 eb',
   ['Slur with F', 'Leave the right index down as you move between F and A.'],
   ['Bindung mit F', 'Beim Wechsel zwischen F und A den rechten Zeigefinger liegen lassen.'],
   ['Legato con Fa', 'Tieni abbassato l’indice destro nel passaggio tra Fa e La.'],
-  ['Легато с фа', 'При переходе между фа и ля держите указательный палец правой руки нажатым.']);
+  ['Легато с фа', 'При переходе между фа и ля не поднимайте указательный палец правой руки.']);
 add('A♯4 A♯5', 'thumbBb l1 eb',
   ['Thumb B♭', 'Use the B♭ side of the left thumb key and lift the right index. This suits passages without B natural.'],
   ['B-Daumengriff', 'Die B-Daumenklappe drücken und den rechten Zeigefinger heben. Das eignet sich für Passagen ohne H.'],
@@ -48,7 +48,7 @@ add('C♯5', 'r1 r2 eb',
   ['Slur with E', 'Keep the right index and middle fingers down as you slur between C♯ and E.'],
   ['Bindung mit E', 'Bei der Bindung zwischen Cis und E den rechten Zeige- und Mittelfinger liegen lassen.'],
   ['Legato con Mi', 'Tieni abbassati indice e medio della mano destra per legare Do♯ e Mi.'],
-  ['Легато с ми', 'При переходе легато между до♯ и ми держите нажатыми указательный и средний пальцы правой руки.']);
+  ['Легато с ми', 'При переходе легато между до♯ и ми не поднимайте указательный и средний пальцы правой руки.']);
 add('D5', 'thumb l1 l2 l3 r1 r2 r3',
   ['D4 harmonic', 'Finger low D and direct the air stream into the next register.'],
   ['Oberton von d′', 'Das tiefe D greifen und in die nächste Oktave überblasen.'],
