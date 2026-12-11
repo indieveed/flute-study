@@ -185,7 +185,7 @@
   .pitch { font-size: 46px; }
   .inset { width: 112px; left: var(--gutter); bottom: 10px; height: 75px; }
   .inset #rear { height: 30px; }
-  .toolbar { top: 12px; right: var(--gutter); bottom: 10px; flex-direction: column; align-items: flex-end; }
+  .toolbar { top: 50px; right: var(--gutter); bottom: 10px; flex-direction: column; align-items: flex-end; }
   .fingering-dock { padding-inline: var(--gutter); }
 
   .keyboard-panel { margin: 16px 0; min-width: 0; }
@@ -209,4 +209,80 @@
   .mast .brand { white-space: nowrap; flex-shrink: 0; }
   .instrument { flex-direction: column; align-items: flex-end; gap: 0; line-height: 1.2; }
   .instrument i { display: none; }
+}
+
+#tuner-toggle {
+  grid-area: toggle; justify-self: end; pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 36px; padding: 0 9px; font-size: 13px;
+  color: #eef2e8; background: #19332fde; border: 1px solid #78918888; border-radius: 8px;
+}
+#tuner-toggle[aria-pressed=true] { color: #19372c; background: #edf2e4; border-color: #edf2e4; }
+/* Anchor the tuner to the existing readout and leave the model's canvas in place. */
+.tuner-overlay {
+  position: absolute; z-index: 3; pointer-events: none;
+  top: 23px; left: max(20%, 175px); right: 24px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "scale controls toggle" "message controls .";
+  align-items: start; column-gap: 6px;
+}
+#tuner-panel { display: contents; }
+.tuner-controls {
+  grid-area: controls; justify-self: end; display: flex; align-items: center;
+  pointer-events: auto; font-size: 13px; color: #eef2e8;
+  border: 1px solid #78918888; background: #19332fde; border-radius: 8px; padding: 3px;
+}
+.tuner-modes { display: flex; gap: 1px; }
+.tuner-modes button, #tuner-retry { background: transparent; border: 0; color: inherit; }
+.tuner-modes button { border-radius: 4px; min-height: 28px; padding: 0 8px; }
+.tuner-modes [aria-pressed=true] { color: #19372c; background: #edf2e4; }
+.calibration {
+  display: inline-flex; align-items: baseline; gap: 3px; padding: 0 5px 0 8px;
+  margin-left: 4px; border-left: 1px solid #78918877; font-size: 12px;
+}
+.calibration input {
+  width: 3.4ch; font: inherit; font-variant-numeric: tabular-nums; color: inherit;
+  background: transparent; border: 0; border-bottom: 1px dotted #acbdb1; text-align: center;
+  appearance: textfield; padding: 4px 0; border-radius: 0;
+}
+.calibration input::-webkit-inner-spin-button { appearance: none; }
+.tuner-scale {
+  grid-area: scale; display: flex; align-items: end; gap: 6px; min-width: 0;
+  color: #e9eee1; font-size: 12px;
+}
+.tuner-scale svg { flex: 1; min-width: 0; height: 45px; overflow: visible; }
+.arc, .arc-center { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; }
+.arc-center { fill: #253d36; }
+#arc-pointer { fill: #fff8df; }
+.tuner-message { grid-area: message; text-align: center; font-size: 12px; color: #d3dfd5; }
+.needs-access .tuner-scale { visibility: hidden; }
+.needs-access .tuner-message { grid-area: scale; align-self: center; }
+#tuner-retry { pointer-events: auto; padding: 3px; text-decoration: underline; text-underline-offset: 3px; }
+#tuner-reading { font-size: 13px; font-variant-numeric: tabular-nums; }
+#tuner-reading:empty, .viewport:has(#tuner-panel:not([hidden])) .choose-label { display: none; }
+.fingering-summary { display: grid; }
+#retained-fingering { font-size: 12px; color: #d3dfd5; }
+.sound-toggle:has(:disabled) { opacity: .55; cursor: default; }
+@media (max-width: 700px) {
+  .tuner-overlay {
+    top: 10px; left: max(31%, 108px); right: var(--gutter);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "scale toggle" "controls controls" "message message"; row-gap: 3px;
+  }
+  #tuner-toggle { min-height: 32px; }
+  .viewport:has(#tuner-panel:not([hidden])) .drag-hint { visibility: hidden; }
+  .viewport:has(#tuner-panel:not([hidden])) #alternate { display: none; }
+  .tuner-scale svg { height: 27px; }
+  .tuner-scale { align-self: center; gap: 3px; font-size: 11px; }
+  .tuner-controls { font-size: 12px; }
+  .tuner-modes button { padding: 0 6px; min-height: 25px; }
+  .tuner-message { font-size: 11px; line-height: 1.25; }
+  .needs-access .tuner-controls, .needs-access .tuner-scale { display: none; }
+  .needs-access .tuner-message { grid-area: controls; text-align: start; font-size: 13px; }
+}
+@media (max-width: 480px) {
+  .tuner-scale span { font-size: 0; }
+  .tuner-scale span::before { font: 16px Georgia, serif; }
+  .tuner-scale span:first-child::before { content: '♭'; }
+  .tuner-scale span:last-child::before { content: '♯'; }
 }

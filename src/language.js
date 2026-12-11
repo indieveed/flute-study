@@ -5,7 +5,7 @@ const germanNotes = {
   'A♭': 'as', A: 'a', 'A♯': 'ais', 'B♭': 'b', B: 'h'
 };
 const italianNotes = { C: 'Do', D: 'Re', E: 'Mi', F: 'Fa', G: 'Sol', A: 'La', B: 'Si' };
-const primes = ['′', '″', '‴', '⁗'];
+const primes = ['', '′', '″', '‴', '⁗'];
 
 export function displayPitch(note, language) {
   if (language === 'en') return note;
@@ -17,8 +17,10 @@ export function displayPitch(note, language) {
     const other = note.alternate && solfege(flatFirst ? note.name : note.alternate.slice(0, -1));
     return { name, octave: note.octave, title: name + note.octave, alternate: other && other + note.octave, flatFirst };
   }
-  const name = germanNotes[flatFirst ? 'B♭' : note.name];
-  const octave = primes[note.octave - 4];
+  const spelling = germanNotes[flatFirst ? 'B♭' : note.name];
+  const name = note.octave < 3 ? spelling[0].toUpperCase() + spelling.slice(1) : spelling;
+  const octave = note.octave < 3 ? ','.repeat(Math.max(0, 2 - note.octave))
+    : primes[note.octave - 3] ?? '′'.repeat(note.octave - 3);
   const other = flatFirst ? 'ais' : germanNotes[note.alternate?.slice(0, -1)];
   return { name, octave, title: name + octave, alternate: other && other + octave, flatFirst };
 }

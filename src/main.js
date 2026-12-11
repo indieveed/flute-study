@@ -2,6 +2,7 @@ import { notes, contacts } from './fingerings.js';
 import { showPitch, showKeyChart, keyPreview } from './notation.js';
 import { playPreview, stopPreview } from './audio.js';
 import { bindPageTranslations, contactName, displayPitch, initialLanguage, messages, rememberLanguage } from './language.js';
+import { createTuner } from './tuner.js';
 import { createViewer } from './viewer.js';
 
 const get = id => document.getElementById(id);
@@ -14,6 +15,7 @@ let octaveCue = '';
 const fingeringText = item => language === 'en' ? item : item[language];
 let selected = 7;
 let viewer;
+const tuner = createTuner({ selection: () => selected, select, language: () => language, stopPreview });
 const choices = notes.map(() => 0);
 const currentFingering = () => notes[selected].fingerings[choices[selected]];
 const keys = [];
@@ -101,7 +103,7 @@ function prepareDescriptions() {
 
 function selectAndPlay(index, focus = false) {
   select(index, focus);
-  if (!get('play-sound').checked) return;
+  if (tuner.manualSelection(index) || !get('play-sound').checked) return;
   get('audio-status').hidden = true;
   playPreview(index).catch(() => {
     get('audio-status').hidden = false;
@@ -214,6 +216,7 @@ function applyLanguage() {
   });
   prepareDescriptions();
   renderNote();
+  tuner.render();
 }
 get('languages').onclick = event => {
   const button = event.target.closest('button');
