@@ -225,19 +225,21 @@
   .instrument i { display: none; }
 }
 
-#tuner-toggle {
-  grid-area: toggle; justify-self: end; pointer-events: auto;
+.practice-toggles { grid-area: toggle; justify-self: end; display: flex; gap: 5px; }
+.practice-toggles button {
+  pointer-events: auto;
   display: inline-flex; align-items: center; gap: 5px;
   min-height: 36px; padding: 0 9px; font-size: 13px;
   color: #eef2e8; background: #19332fde; border: 1px solid #78918888; border-radius: 8px;
 }
-#tuner-toggle[aria-pressed=true] { color: #19372c; background: #edf2e4; border-color: #edf2e4; }
+.practice-toggles [aria-pressed=true] { color: #19372c; background: #edf2e4; border-color: #edf2e4; }
+#metronome-paused { grid-area: paused; justify-self: end; text-align: right; font-size: 12px; }
 /* Anchor the tuner to the existing readout and leave the model's canvas in place. */
 .tuner-overlay {
   position: absolute; z-index: 3; pointer-events: none;
   top: 23px; left: max(20%, 175px); right: 24px;
   display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
-  grid-template-areas: "scale controls toggle" "message controls .";
+  grid-template-areas: "scale controls toggle" "message controls paused";
   align-items: start; column-gap: 6px;
 }
 #tuner-panel { display: contents; }
@@ -291,11 +293,12 @@
 #retained-fingering { font-size: 12px; color: #d3dfd5; }
 @media (max-width: 700px) {
   .tuner-overlay {
-    top: 10px; left: max(31%, 108px); right: var(--gutter);
+    top: 10px; left: var(--gutter); right: var(--gutter);
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "scale toggle" "controls controls" "message message"; row-gap: 3px;
+    grid-template-areas: ". toggle" "paused paused" "scale controls" "message message"; row-gap: 3px;
   }
-  #tuner-toggle { min-height: 32px; }
+  .practice-toggles button { min-height: 32px; }
+  .tuner-scale, .tuner-controls { margin-top: 11px; }
   .viewport:has(#tuner-panel:not([hidden])) .drag-hint { visibility: hidden; }
   .viewport:has(#tuner-panel:not([hidden])) #alternate { display: none; }
   .tuner-scale svg { height: 27px; }
@@ -306,9 +309,49 @@
   .tuner-modes button { padding: 0 6px; min-height: 25px; }
   .tuner-message { font-size: 11px; line-height: 1.25; }
   .needs-access .tuner-controls, .needs-access .tuner-scale { display: none; }
-  .needs-access .tuner-message { grid-area: controls; text-align: start; font-size: 13px; }
+  .needs-access .tuner-message { grid-area: message; text-align: end; font-size: 13px; }
+}
+
+#metronome-strip {
+  padding: 6px clamp(10px, 2vw, 28px); background: #213e38;
+  border-top: 1px solid #536c62; font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.metronome-row, #metronome-settings, #metronome-settings label, .tempo-control, #measure {
+  display: flex; align-items: center;
+}
+.metronome-row, #metronome-settings { justify-content: center; flex-wrap: wrap; gap: 6px clamp(6px, 2vw, 24px); }
+#metronome-strip button, #metronome-strip select, .tempo-control {
+  color: inherit; background: #19332f; border: 1px solid #78918888; border-radius: 6px;
+}
+#metronome-strip button, #metronome-strip select { min-height: 32px; padding: 0 7px; font: inherit; }
+.tempo-control label { font-size: 11px; }
+#metronome-strip .tempo-control button { border: 0; background: transparent; font-size: 18px; }
+#tempo {
+  appearance: textfield; width: 3.5ch; border: 0; border-bottom: 1px dotted #acbdb1;
+  padding: 0; background: transparent; color: inherit; text-align: center; font: 15px 'DM Sans', sans-serif;
+}
+#tempo::-webkit-inner-spin-button { appearance: none; }
+#measure { list-style: none; margin: 0; padding: 0; gap: 4px; }
+#measure li {
+  width: 24px; height: 24px; display: grid; place-items: center;
+  border-radius: 50%; color: #dae8dc; background: #304e45;
+}
+#measure li:first-child { outline: 1px solid #ffbf78; outline-offset: 1px; }
+#measure [aria-current=step] { background: #edf2e4; color: #19372c; font-weight: bold; }
+#metronome-settings { padding: 8px 0 2px; }
+#metronome-settings label { gap: 6px; min-height: 32px; }
+#metronome-settings input { accent-color: var(--mint); }
+#click-volume { width: 88px; }
+#click-percent { min-width: 4ch; }
+@media (max-width: 380px) {
+  .metronome-row { column-gap: 5px; }
+  #measure { gap: 3px; }
+  #measure li { width: 21px; height: 21px; }
+  .pitch { font-size: clamp(34px, calc(20vw - 30px), 46px); }
+  .practice-toggles button { padding-inline: 6px; }
 }
 @media (max-width: 480px) {
+  .pitch #alternate { display: block; margin-left: 0; }
   .tuner-scale > span { font-size: 0; }
   .tuner-scale > span::before { font: 16px Georgia, serif; }
   .tuner-scale > span:first-child::before { content: '♭'; }

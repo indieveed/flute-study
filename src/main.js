@@ -3,6 +3,7 @@ import { showPitch, showKeyChart, keyPreview } from './notation.js';
 import { playNote, setVolume, stopPlayback } from './audio.js';
 import { bindPageTranslations, contactName, displayPitch, initialLanguage, messages, rememberLanguage } from './language.js';
 import { createTuner } from './tuner.js';
+import { setupMetronome } from './metronome.js';
 import { createViewer } from './viewer.js';
 
 const get = id => document.getElementById(id);
@@ -16,6 +17,7 @@ const fingeringText = item => language === 'en' ? item : item[language];
 let selected = 7;
 let viewer;
 const tuner = createTuner({ selection: () => selected, select, language: () => language, stopPlayback });
+setupMetronome();
 const choices = notes.map(() => 0);
 const currentFingering = () => notes[selected].fingerings[choices[selected]];
 const keys = [];
