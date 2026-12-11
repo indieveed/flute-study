@@ -4,17 +4,24 @@ import { createHash } from 'node:crypto';
 
 await mkdir('dist/assets',{ recursive:true });
 await cp('public','dist',{ recursive:true });
-for (const [family,name] of [['dm-sans','sans'],['instrument-serif','serif']]) {
-  const pkg='node_modules/@fontsource/'+family;
-  await cp(pkg+'/files/'+family+'-latin-400-normal.woff2','dist/assets/'+name+'.woff2');
-  await cp(pkg+'/LICENSE','dist/assets/'+name+'-LICENSE.txt');
+const assets = await readdir('public/assets');
+for (const [family, weights] of [['barlow', [400, 600, 700]], ['barlow-semi-condensed', [600]]]) {
+  const pkg = 'node_modules/@fontsource/' + family;
+  for (const weight of weights) {
+    const name = family + '-' + weight + '.woff2';
+    await cp(pkg + '/files/' + family + '-latin-' + weight + '-normal.woff2', 'dist/assets/' + name);
+    assets.push(name);
+  }
+  await cp(pkg + '/LICENSE', 'dist/assets/' + family + '-LICENSE.txt');
+  assets.push(family + '-LICENSE.txt');
 }
 await build({ entryPoints:['src/main.js'],bundle:true,format:'esm',minify:true,outfile:'dist/app.js',legalComments:'eof' });
 const musicFont = 'node_modules/@vexflow-fonts/bravura';
 await cp(musicFont + '/bravura.woff2', 'dist/assets/bravura.woff2');
 await cp(musicFont + '/LICENSE.txt', 'dist/assets/bravura-LICENSE.txt');
 await cp('node_modules/three/LICENSE','dist/assets/three-LICENSE.txt');
-const files = ['index.html','style.css','app.js',...(await readdir('dist/assets')).sort().map(f=>'assets/'+f)];
+assets.push('bravura.woff2', 'bravura-LICENSE.txt', 'three-LICENSE.txt');
+const files = ['index.html','style.css','app.js',...assets.sort().map(f=>'assets/'+f)];
 const hash=createHash('sha256');
 for (const file of files) hash.update(await readFile('dist/'+file));
 const version=hash.digest('hex').slice(0,12);

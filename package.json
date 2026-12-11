@@ -7,8 +7,8 @@
     "start": "npm run build && python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
   },
   "dependencies": {
-    "@fontsource/dm-sans": "^5.3.1",
-    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
     "@vexflow-fonts/bravura": "^1.0.2",
     "esbuild": "^0.28.2",
     "three": "^0.187.0"
