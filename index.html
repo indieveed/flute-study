@@ -1,154 +1,678 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f5ee"><title data-de="Flute Study · Griffstudio" data-it="Flute Study · Diteggiature">Flute Study · Flute practice studio</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
-</head>
-<body>
-<header><div class="wrap mast"><div class="brand"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Flute Study</div><div class="mast-tools"><div class="instrument"><span data-de="Querflöte" data-it="Flauto traverso">Concert flute</span><i></i><span data-de="C-Fuß" data-it="Trombino in Do">C footjoint</span></div>
-<div id="languages" role="group" aria-label="Language" data-de-label="Sprache" data-it-label="Lingua" hidden><button type="button" lang="en" aria-label="English">EN</button><button type="button" lang="de" aria-label="Deutsch">DE</button><button type="button" lang="it" aria-label="Italiano">IT</button></div></div></div></header>
-<main class="wrap">
-<section class="intro"><h1 data-de="Griffstudio" data-it="Diteggiature">Flute practice studio</h1><div class="legend" id="hand-legend" hidden><span><i class="dot left"></i><span data-de="Linke Hand" data-it="Mano sinistra">Left hand</span></span><span><i class="dot right"></i><span data-de="Rechte Hand" data-it="Mano destra">Right hand</span></span></div></section>
-<p id="static-guide"><span data-de="Die interaktive Grifftabelle benötigt JavaScript." data-it="La guida interattiva richiede JavaScript.">The interactive flute guide needs JavaScript.</span> <a href="https://www.wfg.woodwind.org/flute/" data-de="Grifftabellen für Querflöte öffnen" data-it="Consulta le diteggiature per flauto traverso">Browse the flute fingering charts</a>.</p>
-<noscript><p lang="de">Die interaktive Grifftabelle benötigt JavaScript. <a href="https://www.wfg.woodwind.org/flute/">Grifftabellen für Querflöte öffnen</a>.</p><p lang="it">La guida interattiva richiede JavaScript. <a href="https://www.wfg.woodwind.org/flute/">Consulta le diteggiature per flauto traverso</a>.</p></noscript>
-<div id="practice" hidden>
-<section class="stage" aria-label="Interactive flute and fingerings" data-de-label="Interaktive Flöte und Griffe" data-it-label="Flauto interattivo e diteggiature">
-<div class="viewport">
-<div class="practice-header">
-<a class="readout" id="choose-note" href="#piano">
-  <span class="pitch" id="guide-pitch"><span id="pitch"></span><span id="alternate"></span></span>
-  <span class="pitch" id="outside-pitch" hidden></span>
-  <span class="choose-label" data-de="Ton wählen" data-it="Scegli una nota">Choose note</span>
-</a>
-<div class="tuner-overlay">
-<div class="practice-toggles">
-<button type="button" id="metronome-toggle" aria-pressed="false" aria-controls="metronome-strip" hidden><span data-de="Metronom" data-it="Metronomo">Metronome</span></button>
-<button type="button" id="tuner-toggle" aria-pressed="false" aria-controls="tuner-panel" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 3v7a5 5 0 0 0 10 0V3m-5 12v6"/></svg><span data-de="Stimmgerät" data-it="Accordatore">Tuner</span></button>
-</div>
-<span id="metronome-paused" role="status" hidden data-de="Metronom pausiert. Zum Neustart antippen." data-it="Metronomo in pausa. Tocca per riavviare.">Metronome paused. Tap to restart.</span>
-<div id="tuner-panel" hidden>
-  <div class="tuner-controls">
-    <div class="tuner-modes" role="group" aria-label="Tuning mode" data-de-label="Stimmmodus" data-it-label="Modalità di accordatura">
-      <button type="button" id="follow" aria-pressed="true" data-de="Folgen" data-it="Segui">Follow</button>
-      <button type="button" id="stay" aria-pressed="false" data-de="Halten" data-it="Mantieni">Stay</button>
-    </div>
-    <label class="calibration"><span data-de="a′" data-it="La4">A4</span><input id="calibration" type="number" min="415" max="466" step="1" value="440" aria-label="Reference tuning in hertz" data-de-label="Kammerton in Hertz" data-it-label="Frequenza di riferimento in hertz"><span>Hz</span></label>
-  </div>
-  <div class="tuner-scale"><span aria-hidden="true" data-de="Tief" data-it="Calante">Flat</span>
-    <div class="tuner-dial">
-      <svg aria-hidden="true" viewBox="0 0 400 48" preserveAspectRatio="none">
-        <path class="arc" d="M8 41 Q200 -15 392 41"/><path id="arc-ticks" class="arc"/>
-        <path class="in-tune-band" d="M180.8 13.28 Q200 12.72 219.2 13.28"/>
-        <path class="arc-center" d="M200 9 l4 4 -4 4 -4 -4 Z"/>
-        <g id="arc-pointer" visibility="hidden"><path d="M-5 -12 H5 L0 -4 Z"/></g>
-      </svg>
-      <div class="dial-caption"><span id="tuner-reading"></span><span id="tuner-listening" role="status"></span></div>
-    </div>
-    <span aria-hidden="true" data-de="Hoch" data-it="Crescente">Sharp</span>
-  </div>
-  <div class="tuner-message"><span id="tuner-status" role="status"></span> <button type="button" id="tuner-retry" data-de="Erneut versuchen" data-it="Riprova" hidden>Retry</button></div>
-</div>
-</div>
-</div>
-<div class="instrument-view">
-<div id="space" inert tabindex="0" role="group" aria-label="3D concert flute. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets the view." data-de-label="3D-Querflöte. Zum Drehen ziehen oder Pfeiltasten verwenden. Plus und Minus zoomen, Pos1 setzt die Ansicht zurück." data-it-label="Flauto traverso in 3D. Trascina o usa le frecce per ruotare. Usa più e meno per lo zoom e Home per ripristinare la vista."></div>
-<canvas id="leaders" aria-hidden="true"></canvas>
-<div class="inset"><span class="overline" data-de="Daumenansicht" data-it="Vista del pollice">Thumb view</span><div id="rear"></div><span id="thumb-state"></span></div>
-<p id="model-status" role="status" data-de="Flöte wird geladen…" data-it="Caricamento del flauto…">Loading flute…</p>
-<div class="toolbar" id="view-tools" hidden><span class="drag-hint" data-de="Zum Drehen ziehen" data-it="Trascina per ruotare">Drag to rotate</span><div class="view-actions"><button id="zoomout" aria-label="Zoom out" data-de-label="Verkleinern" data-it-label="Riduci" title="Zoom out" data-de-title="Verkleinern" data-it-title="Riduci">−</button><button id="zoomin" aria-label="Zoom in" data-de-label="Vergrößern" data-it-label="Ingrandisci" title="Zoom in" data-de-title="Vergrößern" data-it-title="Ingrandisci">+</button><button id="reset" title="Restore player’s view" data-de-title="Spielansicht wiederherstellen" data-it-title="Ripristina la vista del flautista"><span aria-hidden="true">↺</span> <span data-de="Zurücksetzen" data-it="Ripristina">Reset view</span></button></div></div>
-</div>
-</div>
-<section id="metronome-strip" aria-labelledby="metronome-toggle" hidden>
-  <div class="metronome-row">
-    <div class="tempo-control">
-      <button type="button" id="tempo-down" aria-label="Decrease tempo" data-de-label="Tempo verringern" data-it-label="Riduci il tempo">−</button>
-      <label><input id="tempo" type="number" min="30" max="240" step="1" value="80" aria-label="Tempo in beats per minute" data-de-label="Tempo in Schlägen pro Minute" data-it-label="Tempo in battiti al minuto"> BPM</label>
-      <button type="button" id="tempo-up" aria-label="Increase tempo" data-de-label="Tempo erhöhen" data-it-label="Aumenta il tempo">+</button>
-    </div>
-    <ol id="measure" aria-label="Beats in the measure" data-de-label="Schläge im Takt" data-it-label="Battiti nella battuta"><li>1</li><li>2</li><li>3</li><li>4</li></ol>
-    <button type="button" id="metronome-settings-toggle" aria-expanded="false" aria-controls="metronome-settings" data-de="Einstellungen" data-it="Impostazioni">Settings</button>
-  </div>
-  <div id="metronome-settings" hidden>
-    <label><span data-de="Taktart" data-it="Metro">Meter</span> <select id="meter"><option value="3">3/4</option><option value="4" selected>4/4</option></select></label>
-    <label><span data-de="Klicklautstärke" data-it="Volume del clic">Click volume</span> <input id="click-volume" type="range" min="0" max="100" value="65"><span id="click-percent" aria-hidden="true">65%</span></label>
-    <label><input id="accent" type="checkbox" checked> <span data-de="Ersten Schlag betonen" data-it="Accenta il primo battito">Accent beat one</span></label>
-  </div>
-</section>
-<div class="fingering-dock">
-  <div class="fingering-controls">
-    <div class="fingering-summary"><strong id="fingering-count"></strong><span id="retained-fingering" hidden></span></div>
-    <div id="fingering-scroll" hidden>
-      <button id="scroll-back" type="button" aria-label="Scroll fingerings left" data-de-label="Griffe nach links scrollen" data-it-label="Scorri le diteggiature verso sinistra" aria-controls="fingerings">←</button>
-      <button id="scroll-forward" type="button" aria-label="Scroll fingerings right" data-de-label="Griffe nach rechts scrollen" data-it-label="Scorri le diteggiature verso destra" aria-controls="fingerings">→</button>
-    </div>
-    <div id="fingerings" role="radiogroup" aria-labelledby="fingering-count"></div>
-    <a id="reference" aria-label="View fingering chart" data-de-label="Grifftabelle ansehen" data-it-label="Consulta la tabella delle diteggiature" href="https://www.wfg.woodwind.org/flute/" data-de="Grifftabelle ↗" data-it="Diteggiature ↗">Fingering chart ↗</a>
-  </div>
-  <div id="tip-area">
-    <span id="fingering-tip" role="status"></span>
-    <button id="tip-toggle" type="button" aria-controls="fingering-tip" aria-expanded="false" hidden>
-      <span data-de="Mehr" data-it="Altro">More</span><span data-de="Weniger" data-it="Meno" hidden>Less</span>
-    </button>
-  </div>
-</div>
-</section>
-<section class="keyboard-panel" aria-label="Note selection" data-de-label="Tonauswahl" data-it-label="Scelta della nota">
-<div class="keyboard-head">
-  <div class="keyboard-title"><h2 data-de="Ton wählen" data-it="Scegli una nota">Choose a note</h2><span data-de="c′ – c⁗" data-it="Do4 – Do7">C4 – C7</span></div>
-  <div class="step"><button id="previous" aria-label="Previous semitone" data-de-label="Einen Halbton tiefer" data-it-label="Scendi di un semitono">←</button><strong id="step-pitch"></strong><button id="next" aria-label="Next semitone" data-de-label="Einen Halbton höher" data-it-label="Sali di un semitono">→</button></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f1f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b161b" media="(prefers-color-scheme: dark)" />
+    <script src="./theme.js"></script>
+    <title>Flute Study</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <h1 class="brand">
+          <i class="mark" aria-hidden="true">
+            <b></b>
+            <b></b>
+            <b></b>
+          </i>
+          Flute Study
+        </h1>
+        <div class="mast-tools">
+          <div class="instrument">
+            <span data-de="Querflöte" data-it="Flauto traverso" data-ru="Флейта">Concert flute</span>
+            <i></i>
+            <span data-de="C-Fuß" data-it="Trombino in Do" data-ru="Колено До">C footjoint</span>
+          </div>
+          <div
+            class="theme-switch" id="theme" role="radiogroup"
+            aria-label="Theme" data-de-label="Design" data-it-label="Tema" data-ru-label="Тема оформления"
+            hidden
+          >
+            <label title="Light theme" data-de-title="Helles Design" data-it-title="Tema chiaro" data-ru-title="Светлая тема">
+              <input type="radio" name="theme" value="light" />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="3.8" fill="currentColor" stroke="none" />
+                <path class="sun-rays" d="M12 2.5v3m0 13v3M2.5 12h3m13 0h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1M5.3 18.7l2.1-2.1m9.2-9.2 2.1-2.1" />
+              </svg>
+              <span data-de="Hell" data-it="Chiaro" data-ru="Светлая">Light</span>
+            </label>
+            <label title="Follow device appearance" data-de-title="Systemdesign verwenden" data-it-title="Segui il tema del dispositivo" data-ru-title="Использовать системную тему">
+              <input type="radio" name="theme" value="system" checked />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" />
+                <path class="half-disc" d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none" />
+              </svg>
+              <span data-de="Auto" data-it="Auto" data-ru="Авто">Auto</span>
+            </label>
+            <label title="Dark theme" data-de-title="Dunkles Design" data-it-title="Tema scuro" data-ru-title="Тёмная тема">
+              <input type="radio" name="theme" value="dark" />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="crescent" d="M15.2 3.8a8.6 8.6 0 1 0 4.9 13.9A8 8 0 0 1 15.2 3.8Z" fill="currentColor" stroke="none" />
+                <path class="moon-star" d="m19.2 2 .8 2.8 2.8.8-2.8.8-.8 2.8-.8-2.8-2.8-.8 2.8-.8Z" fill="currentColor" stroke="none" />
+              </svg>
+              <span data-de="Dunkel" data-it="Scuro" data-ru="Тёмная">Dark</span>
+            </label>
+          </div>
+          <div
+            id="languages"
+            class="language-switcher"
+            role="group"
+            aria-label="Language"
+            data-de-label="Sprache"
+            data-it-label="Lingua"
+            data-ru-label="Язык"
+            hidden
+          >
+            <span class="compact-language">
+              <span id="language-code" aria-hidden="true"></span>
+              <select id="language-choice" aria-labelledby="languages"></select>
+            </span>
+            <button type="button" lang="en" aria-label="English">EN</button>
+            <button type="button" lang="de" aria-label="Deutsch">DE</button>
+            <button type="button" lang="it" aria-label="Italiano">IT</button>
+            <button type="button" lang="ru" aria-label="Русский">RU</button>
+          </div>
+        </div>
+      </div>
+    </header>
 
-</div>
-<p id="audio-status" role="status" hidden data-de="Der Ton konnte nicht abgespielt werden. Wähle erneut einen Ton." data-it="Impossibile riprodurre il suono. Seleziona una nota per riprovare.">Sound could not play. Select a note to try again.</p>
-<div class="piano-frame"><div class="scroll" id="piano-scroll"><div id="piano" role="group" aria-label="Choose a pitch" data-de-label="Tonhöhe wählen" data-it-label="Scegli una nota"></div></div></div>
-  <div class="playback-controls">
-    <fieldset id="sound-mode" aria-label="Sound" data-de-label="Klang" data-it-label="Suono">
-      <label><input type="radio" name="sound" value="flute" checked><span data-de="Flötenton" data-it="Nota di flauto">Flute note</span></label>
-      <label><input type="radio" name="sound" value="drone"><span data-de="Bordunakkord" data-it="Accordo di bordone">Drone chord</span></label>
-      <label><input type="radio" name="sound" value="off"><span data-de="Aus" data-it="Disattivato">Off</span></label>
-    </fieldset>
-    <div class="volume-control">
-      <label for="volume" data-de="Lautstärke" data-it="Volume">Volume</label>
-      <input id="volume" type="range" min="0" max="100" value="100">
-      <span id="volume-value" aria-hidden="true">100%</span>
-    </div>
-  </div>
-</section>
-<section class="notation" aria-labelledby="notation-title">
-  <div class="notation-heading">
-    <h2 id="notation-title" data-de="Griffbild" data-it="Schema di diteggiatura">Fingering notation</h2>
-    <div class="notation-legend"><span><i class="hole pressed"></i><span data-de="Gedrückt" data-it="Premuta">Pressed</span></span><span><i class="hole"></i><span data-de="Offen" data-it="Aperta">Open</span></span></div>
-  </div>
-  <div class="chart-row">
-    <svg id="staff" viewBox="0 0 152 98" role="img">
-      <g class="staff-lines">
-        <path d="M3 47H149 M3 55H149 M3 63H149 M3 71H149 M3 79H149"/>
-        <path d="M145 47V79 M149 47V79" class="barline"/>
-      </g>
-      <text class="music-symbol" x="9" y="71">&#xe050;</text>
-      <g id="staff-pitches"></g>
-    </svg>
-    <svg id="key-chart" viewBox="0 0 240 86" role="img">
-      <g class="key-shapes">
-        <circle data-key="l1" cx="16" cy="40" r="10"/><circle data-key="l2" cx="44" cy="40" r="10"/>
-        <circle data-key="l3" cx="72" cy="40" r="10"/>
-        <path data-key="thumbBb" d="M3 55H46V60H19V70Q19 78 11 78Q3 78 3 70Z"/>
-        <path data-key="thumb" d="M25 64H55Q54 78 40 78Q26 78 25 64Z"/>
-        <path data-key="gsharp" d="M76 7H88Q93 7 93 13V40H88V18H78Q72 18 72 13Q72 9 76 7Z"/>
-        <path data-key="leverBb" d="M86 58Q90 57 96 53Q101 50 103 54L104 59Q101 63 87 63Q82 63 86 58Z"/>
-        <circle data-key="r1" cx="115" cy="40" r="10"/><circle data-key="r2" cx="144" cy="40" r="10"/>
-        <circle data-key="r3" cx="173" cy="40" r="10"/>
-        <rect data-key="trillD" x="126" y="50" width="7" height="13" rx="3.5"/>
-        <rect data-key="trillDs" x="155" y="50" width="7" height="13" rx="3.5"/>
-        <path data-key="eb" d="M195 42H200V78H194Q187 78 187 72V63Q187 59 195 56Z"/>
-        <rect data-key="lowc" x="208" y="40" width="23" height="7" rx="1.5"/>
-        <path data-key="csharp" d="M208 50H231V54Q230 65 220 65Q209 65 208 54Z"/>
-      </g>
-    </svg>
-  </div>
-  <div class="hands" id="hands" aria-live="polite" aria-atomic="true"></div>
-</section>
-</div>
-<footer><span data-de="Quellen" data-it="Fonti">Sources</span><div><a href="https://www.wfg.woodwind.org/flute/" data-de="Grifftabelle ↗" data-it="Diteggiature ↗">Fingering chart ↗</a><a href="https://grab3d.com/models/music/flute/" data-de="3D-Modell ↗" data-it="Modello 3D ↗">3D model ↗</a><a href="https://theremin.music.uiowa.edu/MISflute.html" data-de="Flötenaufnahmen ↗" data-it="Registrazioni di flauto ↗">Flute recordings ↗</a><a href="./assets/cello-recording.txt" data-de="Celloaufnahmen ↗" data-it="Registrazioni di violoncello ↗">Cello recordings ↗</a></div></footer>
-</main><script type="module" src="./app.js"></script>
-</body></html>
+    <main class="wrap">
+      <p id="static-guide" class="static-guide">
+        <span
+          data-de="Die interaktive Grifftabelle benötigt JavaScript."
+          data-it="La guida interattiva richiede JavaScript."
+          data-ru="Для интерактивного справочника нужен JavaScript."
+        >The interactive flute guide needs JavaScript.</span>
+        <a
+          href="https://www.wfg.woodwind.org/flute/"
+          target="_blank"
+          rel="noopener"
+          data-de="Grifftabellen für Querflöte öffnen"
+          data-it="Consulta le diteggiature per flauto traverso"
+          data-ru="Открыть таблицы аппликатуры для флейты"
+        >Browse the flute fingering charts</a>.
+      </p>
+      <noscript>
+        <p lang="de">
+          Die interaktive Grifftabelle benötigt JavaScript.
+          <a href="https://www.wfg.woodwind.org/flute/" target="_blank" rel="noopener">Grifftabellen für Querflöte öffnen</a>.
+        </p>
+        <p lang="it">
+          La guida interattiva richiede JavaScript.
+          <a
+            href="https://www.wfg.woodwind.org/flute/"
+            target="_blank"
+            rel="noopener"
+          >Consulta le diteggiature per flauto traverso</a>.
+        </p>
+        <p lang="ru">
+          Для интерактивного справочника нужен JavaScript.
+          <a href="https://www.wfg.woodwind.org/flute/" target="_blank" rel="noopener">Открыть таблицы аппликатуры для флейты</a>.
+        </p>
+      </noscript>
+      <div id="practice" hidden>
+        <section
+          class="stage"
+          aria-label="Interactive flute and fingerings"
+          data-de-label="Interaktive Flöte und Griffe"
+          data-it-label="Flauto interattivo e diteggiature"
+          data-ru-label="Интерактивная флейта и аппликатура"
+        >
+          <div class="viewport">
+            <div class="practice-header">
+              <a class="readout" id="choose-note" href="#piano">
+                <span class="pitch guide-pitch" id="guide-pitch">
+                  <span id="pitch"></span>
+                  <span id="alternate" class="pitch-alternate"></span>
+                </span>
+                <span class="pitch" id="outside-pitch" hidden></span>
+                <span
+                  class="choose-label"
+                  data-de="Ton wählen"
+                  data-it="Scegli una nota"
+                  data-ru="Выбрать ноту"
+                >Choose note</span>
+              </a>
+              <div class="tuner-overlay">
+                <div class="practice-toggles">
+                  <button
+                    type="button"
+                    id="metronome-toggle"
+                    aria-pressed="false"
+                    aria-controls="metronome-strip"
+                    hidden
+                  >
+                    <span data-de="Metronom" data-it="Metronomo" data-ru="Метроном">Metronome</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="tuner-toggle"
+                    aria-pressed="false"
+                    aria-controls="tuner-panel"
+                    hidden
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                    >
+                      <path
+                        stroke-width="1.5"
+                        vector-effect="non-scaling-stroke"
+                        d="M7 3v7a5 5 0 0 0 10 0V3m-5 12v6"
+                      />
+                    </svg>
+                    <span data-de="Stimmgerät" data-it="Accordatore" data-ru="Тюнер">Tuner</span>
+                  </button>
+                </div>
+                <span
+                  id="metronome-paused"
+                  class="metronome-paused"
+                  role="status"
+                  hidden
+                  data-de="Metronom pausiert. Zum Neustart antippen."
+                  data-it="Metronomo in pausa. Tocca per riavviare."
+                  data-ru="Метроном на паузе. Нажмите, чтобы запустить снова."
+                >Metronome paused. Tap to restart.</span>
+                <div id="tuner-panel" class="tuner-panel" hidden>
+                  <div class="tuner-controls">
+                    <div
+                      class="tuner-modes"
+                      role="group"
+                      aria-label="Tuning mode"
+                      data-de-label="Stimmmodus"
+                      data-it-label="Modalità di accordatura"
+                      data-ru-label="Режим тюнера"
+                    >
+                      <button
+                        type="button"
+                        id="follow"
+                        aria-pressed="true"
+                        data-de="Folgen"
+                        data-it="Segui"
+                        data-ru="Авто"
+                      >Follow</button>
+                      <button
+                        type="button"
+                        id="stay"
+                        aria-pressed="false"
+                        data-de="Halten"
+                        data-it="Mantieni"
+                        data-ru="Удерживать"
+                      >Stay</button>
+                    </div>
+                    <label class="calibration">
+                      <span data-de="a′" data-it="La4" data-ru="Ля4">A4</span>
+                      <input
+                        id="calibration"
+                        type="number"
+                        min="415"
+                        max="466"
+                        step="1"
+                        value="440"
+                        aria-label="Reference tuning in hertz"
+                        data-de-label="Kammerton in Hertz"
+                        data-it-label="Frequenza di riferimento in hertz"
+                        data-ru-label="Опорная частота в герцах"
+                      />
+                      <span data-de="Hz" data-it="Hz" data-ru="Гц">Hz</span>
+                    </label>
+                  </div>
+                  <div class="tuner-scale">
+                    <span aria-hidden="true" data-de="Tief" data-it="Calante" data-ru="Ниже">Flat</span>
+                    <div class="tuner-dial">
+                      <svg aria-hidden="true" viewBox="0 0 400 48" preserveAspectRatio="none">
+                        <path class="arc" d="M8 41 Q200 -15 392 41" />
+                        <path id="arc-ticks" class="arc" />
+                        <path class="in-tune-band" d="M180.8 13.28 Q200 12.72 219.2 13.28" />
+                        <path class="arc-center" d="M200 9 l4 4 -4 4 -4 -4 Z" />
+                        <g id="arc-pointer" class="arc-pointer" visibility="hidden">
+                          <path d="M-5 -12 H5 L0 -4 Z" />
+                        </g>
+                      </svg>
+                      <div class="dial-caption">
+                        <span id="tuner-reading"></span>
+                        <span id="tuner-listening" role="status"></span>
+                      </div>
+                    </div>
+                    <span aria-hidden="true" data-de="Hoch" data-it="Crescente" data-ru="Выше">Sharp</span>
+                  </div>
+                  <div class="tuner-message">
+                    <span id="tuner-status" class="tuner-status" role="status"></span>
+                    <button
+                      type="button"
+                      id="tuner-retry"
+                      class="tuner-retry"
+                      data-de="Erneut versuchen"
+                      data-it="Riprova"
+                      data-ru="Повторить"
+                      hidden
+                    >Retry</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="instrument-view">
+              <div
+                id="space"
+                class="model-viewport"
+                inert
+                tabindex="0"
+                role="group"
+                aria-label="3D concert flute. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets the view."
+                data-de-label="3D-Querflöte. Zum Drehen ziehen oder Pfeiltasten verwenden. Plus und Minus zoomen, Pos1 setzt die Ansicht zurück."
+                data-it-label="Flauto traverso in 3D. Trascina o usa le frecce per ruotare. Usa più e meno per lo zoom e Home per ripristinare la vista."
+                data-ru-label="3D-модель флейты. Вращайте её перетаскиванием или клавишами со стрелками. Клавиши плюс и минус меняют масштаб, а Home возвращает исходный вид."
+              ></div>
+              <canvas id="leaders" class="finger-labels" aria-hidden="true"></canvas>
+              <div class="inset">
+                <span
+                  class="overline"
+                  data-de="Linker Daumen"
+                  data-it="Pollice sinistro"
+                  data-ru="Большой палец левой руки"
+                >Left thumb</span>
+                <div id="rear" class="thumb-view"></div>
+                <span id="thumb-state" class="thumb-state"></span>
+              </div>
+              <p
+                id="model-status"
+                class="model-status"
+                role="status"
+                data-de="Flöte wird geladen…"
+                data-it="Caricamento del flauto…"
+                data-ru="Загрузка модели флейты…"
+              >Loading flute…</p>
+              <div class="toolbar" id="view-tools" hidden>
+                <span
+                  class="drag-hint"
+                  data-de="Zum Drehen ziehen"
+                  data-it="Trascina per ruotare"
+                  data-ru="Потяните, чтобы повернуть"
+                >Drag to rotate</span>
+                <div class="view-actions">
+                  <button
+                    id="zoomout"
+                    aria-label="Zoom out"
+                    data-de-label="Verkleinern"
+                    data-it-label="Riduci"
+                    data-ru-label="Отдалить"
+                    title="Zoom out"
+                    data-de-title="Verkleinern"
+                    data-it-title="Riduci"
+                    data-ru-title="Отдалить"
+                  >−</button>
+                  <button
+                    id="zoomin"
+                    aria-label="Zoom in"
+                    data-de-label="Vergrößern"
+                    data-it-label="Ingrandisci"
+                    data-ru-label="Приблизить"
+                    title="Zoom in"
+                    data-de-title="Vergrößern"
+                    data-it-title="Ingrandisci"
+                    data-ru-title="Приблизить"
+                  >+</button>
+                  <button
+                    id="reset"
+                    title="Restore player’s view"
+                    data-de-title="Spielansicht wiederherstellen"
+                    data-it-title="Ripristina la vista del flautista"
+                    data-ru-title="Вернуть вид со стороны флейтиста"
+                  >
+                    <span aria-hidden="true">↺</span>
+                    <span data-de="Zurücksetzen" data-it="Ripristina" data-ru="Сбросить вид">Reset view</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <section
+            id="metronome-strip"
+            class="metronome-strip"
+            aria-labelledby="metronome-toggle"
+            hidden
+          >
+            <div class="metronome-row">
+              <div class="tempo-control">
+                <button
+                  type="button"
+                  id="tempo-down"
+                  aria-label="Decrease tempo"
+                  data-de-label="Tempo verringern"
+                  data-it-label="Riduci il tempo"
+                  data-ru-label="Уменьшить темп"
+                >−</button>
+                <label>
+                  <input
+                    id="tempo"
+                    class="tempo-input"
+                    type="number"
+                    min="30"
+                    max="240"
+                    step="1"
+                    value="80"
+                    aria-label="Tempo in beats per minute"
+                    data-de-label="Tempo in Schlägen pro Minute"
+                    data-it-label="Tempo in battiti al minuto"
+                    data-ru-label="Темп в ударах в минуту"
+                  />
+                  <span data-de="BPM" data-it="BPM" data-ru="уд/мин">BPM</span>
+                </label>
+                <button
+                  type="button"
+                  id="tempo-up"
+                  aria-label="Increase tempo"
+                  data-de-label="Tempo erhöhen"
+                  data-it-label="Aumenta il tempo"
+                  data-ru-label="Увеличить темп"
+                >+</button>
+              </div>
+              <ol
+                id="measure"
+                class="beat-markers"
+                aria-label="Beats in the measure"
+                data-de-label="Schläge im Takt"
+                data-it-label="Battiti nella battuta"
+                data-ru-label="Доли такта"
+              >
+                <li>1</li>
+                <li>2</li>
+                <li>3</li>
+                <li>4</li>
+              </ol>
+              <button
+                type="button"
+                id="metronome-settings-toggle"
+                aria-expanded="false"
+                aria-controls="metronome-settings"
+                data-de="Einstellungen"
+                data-it="Impostazioni"
+                data-ru="Настройки"
+              >Settings</button>
+            </div>
+            <div id="metronome-settings" class="metronome-settings" hidden>
+              <label>
+                <span data-de="Taktart" data-it="Metro" data-ru="Размер такта">Meter</span>
+                <select id="meter">
+                  <option value="3">3/4</option>
+                  <option value="4" selected>4/4</option>
+                </select>
+              </label>
+              <label>
+                <span data-de="Klicklautstärke" data-it="Volume del clic" data-ru="Громкость щелчка">Click volume</span>
+                <input
+                  id="click-volume"
+                  class="click-volume"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="65"
+                />
+                <span id="click-percent" class="click-percent" aria-hidden="true">65%</span>
+              </label>
+              <label>
+                <input id="accent" type="checkbox" checked />
+                <span
+                  data-de="Ersten Schlag betonen"
+                  data-it="Accenta il primo battito"
+                  data-ru="Акцент на первой доле"
+                >Accent beat one</span>
+              </label>
+            </div>
+          </section>
+          <div class="fingering-dock">
+            <div class="fingering-controls">
+              <div class="fingering-summary">
+                <strong id="fingering-count" class="fingering-count"></strong>
+                <span id="retained-fingering" class="retained-fingering" hidden></span>
+              </div>
+              <div id="fingering-scroll" class="fingering-scroll" hidden>
+                <button
+                  id="scroll-back"
+                  type="button"
+                  aria-label="Scroll fingerings left"
+                  data-de-label="Griffe nach links scrollen"
+                  data-it-label="Scorri le diteggiature verso sinistra"
+                  data-ru-label="Прокрутить аппликатуры влево"
+                  aria-controls="fingerings"
+                >←</button>
+                <button
+                  id="scroll-forward"
+                  type="button"
+                  aria-label="Scroll fingerings right"
+                  data-de-label="Griffe nach rechts scrollen"
+                  data-it-label="Scorri le diteggiature verso destra"
+                  data-ru-label="Прокрутить аппликатуры вправо"
+                  aria-controls="fingerings"
+                >→</button>
+              </div>
+              <div
+                id="fingerings"
+                class="fingering-options"
+                role="radiogroup"
+                aria-labelledby="fingering-count"
+              ></div>
+              <a
+                id="reference"
+                class="fingering-reference"
+                aria-label="View fingering chart"
+                data-de-label="Grifftabelle ansehen"
+                data-it-label="Consulta la tabella delle diteggiature"
+                data-ru-label="Открыть таблицу аппликатуры"
+                href="https://www.wfg.woodwind.org/flute/"
+                target="_blank"
+                rel="noopener"
+                data-de="Grifftabelle ↗"
+                data-it="Diteggiature ↗"
+                data-ru="Таблица аппликатуры ↗"
+              >Fingering chart ↗</a>
+            </div>
+            <div id="tip-area" class="tip-area">
+              <span id="fingering-tip" class="fingering-tip" role="status"></span>
+              <button
+                id="tip-toggle"
+                class="tip-toggle"
+                type="button"
+                aria-controls="fingering-tip"
+                aria-expanded="false"
+                hidden
+              >
+                <span data-de="Mehr" data-it="Altro" data-ru="Подробнее">More</span>
+                <span data-de="Weniger" data-it="Meno" data-ru="Свернуть" hidden>Less</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="keyboard-panel"
+          aria-label="Note selection"
+          data-de-label="Tonauswahl"
+          data-it-label="Scelta della nota"
+          data-ru-label="Выбор ноты"
+        >
+          <div class="keyboard-head">
+            <div class="keyboard-title">
+              <h2 data-de="Ton wählen" data-it="Scegli una nota" data-ru="Выбрать ноту">Choose a note</h2>
+              <span data-de="c′ – c⁗" data-it="Do4 – Do7" data-ru="До4 – До7">C4 – C7</span>
+            </div>
+            <div class="pitch-stepper">
+              <button
+                id="previous"
+                aria-label="Previous semitone"
+                data-de-label="Einen Halbton tiefer"
+                data-it-label="Scendi di un semitono"
+                data-ru-label="На полтона ниже"
+              >←</button>
+              <strong id="step-pitch" class="step-pitch"></strong>
+              <button
+                id="next"
+                aria-label="Next semitone"
+                data-de-label="Einen Halbton höher"
+                data-it-label="Sali di un semitono"
+                data-ru-label="На полтона выше"
+              >→</button>
+            </div>
+          </div>
+          <p
+            id="audio-status"
+            class="audio-status"
+            role="status"
+            hidden
+            data-de="Der Ton konnte nicht abgespielt werden. Wähle erneut einen Ton."
+            data-it="Impossibile riprodurre il suono. Seleziona una nota per riprovare."
+            data-ru="Не удалось воспроизвести звук. Выберите ноту ещё раз."
+          >Sound could not play. Select a note to try again.</p>
+          <div class="piano-frame">
+            <div class="piano-scroll" id="piano-scroll">
+              <div
+                id="piano"
+                class="piano"
+                role="group"
+                aria-label="Choose a pitch"
+                data-de-label="Tonhöhe wählen"
+                data-it-label="Scegli una nota"
+                data-ru-label="Выбрать ноту"
+              ></div>
+            </div>
+          </div>
+          <div class="playback-controls">
+            <fieldset
+              id="sound-mode"
+              class="sound-mode"
+              aria-label="Sound"
+              data-de-label="Klang"
+              data-it-label="Suono"
+              data-ru-label="Звук"
+            >
+              <label>
+                <input type="radio" name="sound" value="flute" checked />
+                <span data-de="Flötenton" data-it="Nota di flauto" data-ru="Звук флейты">Flute note</span>
+              </label>
+              <label>
+                <input type="radio" name="sound" value="drone" />
+                <span data-de="Bordunakkord" data-it="Accordo di bordone" data-ru="Бурдонный аккорд">Drone chord</span>
+              </label>
+              <label>
+                <input type="radio" name="sound" value="off" />
+                <span data-de="Aus" data-it="Disattivato" data-ru="Выкл.">Off</span>
+              </label>
+            </fieldset>
+            <div class="volume-control">
+              <label for="volume" data-de="Lautstärke" data-it="Volume" data-ru="Громкость">Volume</label>
+              <input id="volume" type="range" min="0" max="100" value="100" />
+              <span id="volume-value" class="volume-value" aria-hidden="true">100%</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="notation" aria-labelledby="notation-title">
+          <div class="notation-heading">
+            <h2
+              id="notation-title"
+              data-de="Griffbild"
+              data-it="Schema di diteggiatura"
+              data-ru="Схема аппликатуры"
+            >Fingering notation</h2>
+            <div class="notation-legend">
+              <span>
+                <i class="hole pressed"></i>
+                <span data-de="Gedrückt" data-it="Premuta" data-ru="Нажат">Pressed</span>
+              </span>
+              <span>
+                <i class="hole"></i>
+                <span data-de="Offen" data-it="Aperta" data-ru="Открыт">Open</span>
+              </span>
+            </div>
+          </div>
+          <div class="chart-row">
+            <svg id="staff" viewBox="0 0 152 98" role="img">
+              <g class="staff-lines">
+                <path d="M3 47H149 M3 55H149 M3 63H149 M3 71H149 M3 79H149" />
+                <path d="M145 47V79 M149 47V79" class="barline" />
+              </g>
+              <text class="music-symbol" x="9" y="71">&#xe050;</text>
+              <g id="staff-markings"></g>
+              <g id="staff-pitches" class="staff-pitches"></g>
+            </svg>
+            <svg id="key-chart" viewBox="0 0 240 86" role="img">
+              <g class="key-shapes">
+                <circle data-key="l1" cx="16" cy="40" r="10" />
+                <circle data-key="l2" cx="44" cy="40" r="10" />
+                <circle data-key="l3" cx="72" cy="40" r="10" />
+                <path data-key="thumbBb" d="M3 55H46V60H19V70Q19 78 11 78Q3 78 3 70Z" />
+                <path data-key="thumb" d="M25 64H55Q54 78 40 78Q26 78 25 64Z" />
+                <path
+                  data-key="gsharp"
+                  d="M76 7H88Q93 7 93 13V40H88V18H78Q72 18 72 13Q72 9 76 7Z"
+                />
+                <path
+                  data-key="leverBb"
+                  d="M86 58Q90 57 96 53Q101 50 103 54L104 59Q101 63 87 63Q82 63 86 58Z"
+                />
+                <circle data-key="r1" cx="115" cy="40" r="10" />
+                <circle data-key="r2" cx="144" cy="40" r="10" />
+                <circle data-key="r3" cx="173" cy="40" r="10" />
+                <rect data-key="trillD" x="126" y="50" width="7" height="13" rx="3.5" />
+                <rect data-key="trillDs" x="155" y="50" width="7" height="13" rx="3.5" />
+                <path data-key="eb" d="M195 42H200V78H194Q187 78 187 72V63Q187 59 195 56Z" />
+                <rect data-key="lowc" x="208" y="40" width="23" height="7" rx="1.5" />
+                <path data-key="csharp" d="M208 50H231V54Q230 65 220 65Q209 65 208 54Z" />
+              </g>
+            </svg>
+          </div>
+          <div class="hands" id="hands" aria-live="polite" aria-atomic="true"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="wrap">
+      <span data-de="Quellen" data-it="Fonti" data-ru="Источники">Sources</span>
+      <div>
+        <a
+          href="https://www.wfg.woodwind.org/flute/"
+          target="_blank"
+          rel="noopener"
+          data-de="Grifftabelle ↗"
+          data-it="Diteggiature ↗"
+          data-ru="Таблица аппликатуры ↗"
+        >Fingering chart ↗</a>
+        <a
+          href="https://grab3d.com/models/music/flute/"
+          target="_blank"
+          rel="noopener"
+          data-de="3D-Modell ↗"
+          data-it="Modello 3D ↗"
+          data-ru="3D-модель ↗"
+        >3D model ↗</a>
+        <a
+          href="https://theremin.music.uiowa.edu/MISflute.html"
+          target="_blank"
+          rel="noopener"
+          data-de="Flötenaufnahmen ↗"
+          data-it="Registrazioni di flauto ↗"
+          data-ru="Записи флейты ↗"
+        >Flute recordings ↗</a>
+        <a
+          href="./assets/cello-recording.txt"
+          target="_blank"
+          rel="noopener"
+          data-de="Celloaufnahmen ↗"
+          data-it="Registrazioni di violoncello ↗"
+          data-ru="Записи виолончели ↗"
+        >Cello recordings ↗</a>
+      </div>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
