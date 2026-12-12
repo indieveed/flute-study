@@ -1,6 +1,6 @@
 
 const prefix = 'flute-study-' + self.registration.scope + '-';
-const cacheName = prefix + 'bdf0aff97d9b';
+const cacheName = prefix + '2631a028ac24';
 const files = ["index.html","style.css","theme.js","app.js","assets/barlow-400.woff2","assets/barlow-600.woff2","assets/barlow-700.woff2","assets/barlow-LICENSE.txt","assets/barlow-semi-condensed-600.woff2","assets/barlow-semi-condensed-LICENSE.txt","assets/bravura-LICENSE.txt","assets/bravura.woff2","assets/cello-drone.flac","assets/cello-recording.txt","assets/concert-flute.glb","assets/flute-notes.mp3","assets/flute-recording.txt","assets/roboto-LICENSE.txt","assets/roboto-condensed-LICENSE.txt","assets/roboto-condensed-cyrillic.woff2","assets/roboto-cyrillic.woff2","assets/three-LICENSE.txt"];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(cacheName);
