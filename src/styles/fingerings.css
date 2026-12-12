@@ -188,12 +188,76 @@
 
 @media (max-width: 700px) {
   .fingering-dock {
-    padding-inline: var(--gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "retained retained"
+      "cards cards"
+      "tip reference";
+    column-gap: 8px;
+    padding: 7px 12px 6px;
   }
-}
 
-@media (max-width: 580px) {
+  .fingering-controls,
+  .fingering-summary {
+    display: contents;
+  }
+
+  .fingering-count,
+  .choice-caption input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .retained-fingering {
+    grid-area: retained;
+    margin-bottom: 4px;
+  }
+
+  .fingering-scroll {
+    display: none;
+  }
+
+  .fingering-options {
+    grid-area: cards;
+    gap: 6px;
+  }
+
   .fingering-option {
-    width: min(168px, 43%);
+    grid-template: "diagram caption" auto / 85px minmax(0, 1fr);
+    gap: 8px;
+    width: max-content;
+    max-width: min(78%, 230px);
+    min-height: 51px;
+    padding: 6px;
+    border-radius: 7px;
+  }
+
+  .key-preview {
+    grid-area: diagram;
+    padding: 3px;
+  }
+
+  .choice-caption {
+    grid-area: caption;
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .tip-area {
+    grid-area: tip;
+    margin-top: 6px;
+  }
+
+  .fingering-reference {
+    grid-area: reference;
+    align-self: start;
+    margin-top: 6px;
+    font-size: 13px;
   }
 }
