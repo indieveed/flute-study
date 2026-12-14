@@ -25,6 +25,11 @@
   --tuner-start: max(20%, 175px);
 }
 
+/* Let longer translations use the idle tuner's space without wrapping. */
+.viewport:has(.tuner-panel[hidden]) {
+  --tuner-start: 50%;
+}
+
 .instrument-view {
   position: absolute;
   inset: 0;
@@ -303,6 +308,16 @@
 
   .guide-pitch {
     flex-direction: column;
+  }
+
+  /* Keep the alternate spelling's line even on natural notes. */
+  .pitch-alternate {
+    line-height: 1.25;
+  }
+
+  .pitch-alternate:empty {
+    display: block;
+    height: 1lh;
   }
 }
 

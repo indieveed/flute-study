@@ -123,7 +123,7 @@ function describeHand(pressedKeys, hand) {
   return fingers.join(' · ') || copy.released;
 }
 
-// Overlay the alternatives in one grid cell to reserve their actual wrapped height.
+// Overlay the alternatives in one grid cell to reserve their rendered size.
 function reserveText(stack, visible, alternatives) {
   const measures = [...new Set(alternatives)].filter(Boolean).map(text => {
     const measure = document.createElement('span');
@@ -383,6 +383,8 @@ for (const button of languageButtons) {
 function applyLanguage() {
   copy = messages[language];
   pitches = notes.map(note => displayPitch(note, language));
+  const stepPitch = get('step-pitch');
+  reserveText(stepPitch.parentElement, stepPitch, pitches.map(pitch => pitch.title));
   translatePage(language);
   if (modelFailed) get('model-status').textContent = copy.modelError;
   languageChoice.value = language;
