@@ -114,10 +114,26 @@ footer {
   font-size: 12px;
 }
 
+footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-left: 20px;
+}
+
 footer a {
   color: inherit;
   text-underline-offset: 3px;
-  margin-left: 20px;
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 @media (max-width: 700px) {
@@ -153,8 +169,9 @@ footer a {
     font-size: 11px;
   }
 
-  footer a {
-    margin: 0 12px 0 0;
+  footer > div {
+    margin-left: 0;
+    column-gap: 12px;
   }
 }
 
