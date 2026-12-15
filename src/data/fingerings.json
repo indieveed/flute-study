@@ -1,0 +1,1875 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "sources": {
+    "taffanel": {
+      "title": "Paul Taffanel & Philippe Gaubert, Méthode complète de flûte (1923)",
+      "pdf": "https://s9.imslp.org/files/imglnks/usimg/3/39/IMSLP541797-PMLP644139-Taffanel.pdf"
+    },
+    "prill": {
+      "title": "Emil Prill, Schule für die Böhm-Flöte (1927), charts",
+      "pdf": "https://s9.imslp.org/files/imglnks/usimg/f/ff/IMSLP335936-SIBLEY1802.21474.672e-39087011249275charts.pdf"
+    },
+    "prillText": {
+      "title": "Emil Prill, Schule für die Böhm-Flöte (1927), p. 21",
+      "pdf": "https://s9.imslp.org/files/imglnks/usimg/6/68/IMSLP335935-SIBLEY1802.21474.e402-39087011249275score.pdf"
+    },
+    "altes": {
+      "title": "Joseph-Henri Altès, Méthode de flûte, part 3 (1906)",
+      "pdf": "https://s9.imslp.org/files/imglnks/usimg/d/d0/IMSLP362093-PMLP454721-AltesMethodPart3b.pdf"
+    },
+    "haslam": {
+      "title": "E. Haslam, New Method for the Boehm Flute (1868)",
+      "pdf": "https://s9.imslp.org/files/imglnks/usimg/a/aa/IMSLP339322-SIBLEY1802.21384.8fd8-39087011249002score.pdf"
+    },
+    "brooke": {
+      "title": "Arthur Brooke, The Modern Method for Boehm Flute (1912)",
+      "pdf": "https://s9.imslp.org/files/imglnks/usimg/1/12/IMSLP125626-SIBLEY1802.6982.d8f5-39087013843919.pdf"
+    }
+  },
+  "translations": {
+    "standard": {
+      "en": {
+        "label": "Standard",
+        "tip": ""
+      },
+      "de": {
+        "label": "Standardgriff",
+        "tip": ""
+      },
+      "it": {
+        "label": "Standard",
+        "tip": ""
+      },
+      "ru": {
+        "label": "Основная",
+        "tip": ""
+      }
+    },
+    "thumb-position": {
+      "en": {
+        "label": "B♭ thumb position",
+        "tip": "If your thumb is already on the B♭ key, leave it there for this note."
+      },
+      "de": {
+        "label": "B-Daumenklappe",
+        "tip": "Liegt der Daumen schon auf der B-Klappe, kann er dort bleiben."
+      },
+      "it": {
+        "label": "Pollice sul Si♭",
+        "tip": "Se il pollice è già sulla chiave del Si♭, lascialo lì per questa nota."
+      },
+      "ru": {
+        "label": "Клапан си♭",
+        "tip": "Если большой палец уже на клапане си♭, оставьте его там и на этой ноте."
+      }
+    },
+    "trill-e": {
+      "en": {
+        "label": "E–F♯ trill",
+        "tip": "For the upper note of the trill, lift the right index finger and keep the middle finger down."
+      },
+      "de": {
+        "label": "Triller E–Fis",
+        "tip": "Für den oberen Trillerton rechts den Zeigefinger heben und den Mittelfinger liegen lassen."
+      },
+      "it": {
+        "label": "Trillo Mi–Fa♯",
+        "tip": "Per la nota superiore del trillo solleva l’indice destro e tieni abbassato il medio."
+      },
+      "ru": {
+        "label": "Трель ми–фа♯",
+        "tip": "На верхней ноте трели поднимите правый указательный палец, оставив средний на клапане."
+      }
+    },
+    "trill-ab": {
+      "en": {
+        "label": "A♭–B♭ trill",
+        "tip": "Play the lower note of this trill with your left thumb on B♭."
+      },
+      "de": {
+        "label": "Triller As–B",
+        "tip": "Für den unteren Trillerton den linken Daumen auf die B-Klappe legen."
+      },
+      "it": {
+        "label": "Trillo La♭–Si♭",
+        "tip": "Per la nota inferiore del trillo usa la chiave del Si♭ con il pollice sinistro."
+      },
+      "ru": {
+        "label": "Трель ля♭–си♭",
+        "tip": "На нижней ноте трели нажмите клапан си♭ большим пальцем левой руки."
+      }
+    },
+    "trill-a": {
+      "en": {
+        "label": "A–B♭ trill",
+        "tip": "Keep the right index finger down on A and trill with the left middle finger."
+      },
+      "de": {
+        "label": "Triller A–B",
+        "tip": "Beim A bleibt der rechte Zeigefinger liegen. Mit dem linken Mittelfinger trillern."
+      },
+      "it": {
+        "label": "Trillo La–Si♭",
+        "tip": "Sul La tieni abbassato l’indice destro e trilla con il medio sinistro."
+      },
+      "ru": {
+        "label": "Трель ля–си♭",
+        "tip": "На ноте ля оставьте правый указательный палец на клапане. Играйте трель левым средним пальцем."
+      }
+    },
+    "thumb-bb": {
+      "en": {
+        "label": "Thumb B♭",
+        "tip": "Use the B♭ thumb key. The right index finger stays free."
+      },
+      "de": {
+        "label": "B mit Daumen",
+        "tip": "Mit der B-Daumenklappe bleibt der rechte Zeigefinger frei."
+      },
+      "it": {
+        "label": "Si♭ col pollice",
+        "tip": "Premi la chiave del Si♭ con il pollice per lasciare libero l’indice destro."
+      },
+      "ru": {
+        "label": "Си♭ большим пальцем",
+        "tip": "Нажмите клапан си♭ большим пальцем левой руки. Правый указательный палец остаётся свободным."
+      }
+    },
+    "lever-bb": {
+      "en": {
+        "label": "B♭ lever",
+        "tip": "Keep the left thumb on B natural and press the B♭ lever with the right index finger."
+      },
+      "de": {
+        "label": "B mit Hebel",
+        "tip": "Den linken Daumen auf der H-Klappe lassen und den B-Hebel mit dem rechten Zeigefinger drücken."
+      },
+      "it": {
+        "label": "Leva del Si♭",
+        "tip": "Lascia il pollice sinistro sul Si naturale e premi la leva del Si♭ con l’indice destro."
+      },
+      "ru": {
+        "label": "Рычаг си♭",
+        "tip": "Оставьте большой палец на клапане си и нажмите рычаг си♭ правым указательным пальцем."
+      }
+    },
+    "hold-ring": {
+      "en": {
+        "label": "B and F♯",
+        "tip": "In a quick B–F♯ passage, hold the right ring finger down through both notes."
+      },
+      "de": {
+        "label": "H und Fis",
+        "tip": "Beim schnellen Wechsel zwischen H und Fis bleibt der rechte Ringfinger liegen."
+      },
+      "it": {
+        "label": "Si e Fa♯",
+        "tip": "Nei passaggi rapidi fra Si e Fa♯ tieni abbassato l’anulare destro su entrambe le note."
+      },
+      "ru": {
+        "label": "Си и фа♯",
+        "tip": "При быстром переходе между си и фа♯ держите правый безымянный палец на клапане."
+      }
+    },
+    "hold-d": {
+      "en": {
+        "label": "C and D",
+        "tip": "For a quick change from D to C, leave all three right fingers down and keep the E♭ key released."
+      },
+      "de": {
+        "label": "C und D",
+        "tip": "Beim schnellen Wechsel von D zu C bleiben rechts drei Finger liegen. Die Es-Klappe bleibt frei."
+      },
+      "it": {
+        "label": "Do e Re",
+        "tip": "Per passare rapidamente dal Re al Do tieni abbassati indice, medio e anulare destri e lascia libera la chiave del Mi♭."
+      },
+      "ru": {
+        "label": "До и ре",
+        "tip": "При быстром переходе с ре на до оставьте три пальца правой руки на клапанах. Мизинцем не нажимайте ми♭."
+      }
+    },
+    "tremolo-e": {
+      "en": {
+        "label": "C♯–E tremolo",
+        "tip": "Keep the right index and middle fingers down throughout the tremolo. Change notes with the left hand."
+      },
+      "de": {
+        "label": "Tremolo Cis–E",
+        "tip": "Rechts bleiben Zeige- und Mittelfinger liegen. Die linke Hand wechselt zwischen den Tönen."
+      },
+      "it": {
+        "label": "Tremolo Do♯–Mi",
+        "tip": "Tieni abbassati indice e medio destri e alterna le due note con la mano sinistra."
+      },
+      "ru": {
+        "label": "Тремоло до♯–ми",
+        "tip": "Удерживайте указательный и средний пальцы правой руки на клапанах. Меняйте ноты левой рукой."
+      }
+    },
+    "trill-d": {
+      "en": {
+        "label": "D–E♭ trill",
+        "tip": "Leave the left index finger down on D. Use the right little finger to trill."
+      },
+      "de": {
+        "label": "Triller D–Es",
+        "tip": "Den linken Zeigefinger beim D liegen lassen. Mit dem rechten kleinen Finger trillern."
+      },
+      "it": {
+        "label": "Trillo Re–Mi♭",
+        "tip": "Sul Re tieni abbassato l’indice sinistro. Trilla con il mignolo destro."
+      },
+      "ru": {
+        "label": "Трель ре–ми♭",
+        "tip": "На ноте ре оставьте левый указательный палец на клапане. Играйте трель правым мизинцем."
+      }
+    },
+    "soft-ab": {
+      "en": {
+        "label": "Soft A♭",
+        "tip": "Finger low D♭ and add the G♯ lever for a very soft A♭. Check the pitch against the standard fingering."
+      },
+      "de": {
+        "label": "Leises As",
+        "tip": "Für ein sehr leises As tiefes Des greifen und den Gis-Hebel drücken. Die Stimmung mit dem Standardgriff vergleichen."
+      },
+      "it": {
+        "label": "La♭ pianissimo",
+        "tip": "Per un La♭ pianissimo usa la posizione del Re♭ grave e aggiungi la leva del Sol♯. Confronta l’intonazione con la posizione standard."
+      },
+      "ru": {
+        "label": "Тихое ля♭",
+        "tip": "Для тихого ля♭ возьмите низкое ре♭ и добавьте рычаг соль♯. Сравните высоту звука с основной аппликатурой."
+      }
+    },
+    "trill-eb": {
+      "en": {
+        "label": "D–E♭ trill",
+        "tip": "Start from high D and press the G♯ lever for the upper note of this trill."
+      },
+      "de": {
+        "label": "Triller D–Es",
+        "tip": "Vom hohen D aus für den oberen Trillerton den Gis-Hebel drücken."
+      },
+      "it": {
+        "label": "Trillo Re–Mi♭",
+        "tip": "Parti dal Re acuto e premi la leva del Sol♯ per la nota superiore del trillo."
+      },
+      "ru": {
+        "label": "Трель ре–ми♭",
+        "tip": "Начните с высокого ре. Для верхней ноты трели нажмите рычаг соль♯."
+      }
+    },
+    "attack-e": {
+      "en": {
+        "label": "Strong attack",
+        "tip": "For a fortissimo entrance on high E, lift your right little finger off the E♭ key."
+      },
+      "de": {
+        "label": "Kräftiger Einsatz",
+        "tip": "Beim Fortissimo-Einsatz auf dem hohen E den rechten kleinen Finger von der Es-Klappe nehmen."
+      },
+      "it": {
+        "label": "Attacco forte",
+        "tip": "Per attaccare il Mi acuto in fortissimo solleva il mignolo destro dalla chiave del Mi♭."
+      },
+      "ru": {
+        "label": "Яркая атака",
+        "tip": "Для вступления на высоком ми в фортиссимо снимите правый мизинец с клапана ми♭."
+      }
+    },
+    "trill-f": {
+      "en": {
+        "label": "F–F♯ trill",
+        "tip": "Keep the right ring finger down. Lift the right index finger to reach F♯ in the trill."
+      },
+      "de": {
+        "label": "Triller F–Fis",
+        "tip": "Der rechte Ringfinger bleibt liegen. Für Fis den rechten Zeigefinger heben."
+      },
+      "it": {
+        "label": "Trillo Fa–Fa♯",
+        "tip": "Tieni abbassato l’anulare destro. Solleva l’indice destro per il Fa♯ del trillo."
+      },
+      "ru": {
+        "label": "Трель фа–фа♯",
+        "tip": "Оставьте правый безымянный палец на клапане. Для фа♯ поднимите правый указательный палец."
+      }
+    },
+    "middle-fs": {
+      "en": {
+        "label": "E and F♯",
+        "tip": "When high F♯ comes next to E, play it with the right middle finger in place of the ring finger."
+      },
+      "de": {
+        "label": "E und Fis",
+        "tip": "Steht das hohe Fis neben E, rechts mit dem Mittelfinger statt mit dem Ringfinger greifen."
+      },
+      "it": {
+        "label": "Mi e Fa♯",
+        "tip": "Quando il Fa♯ acuto precede o segue il Mi, usa il medio destro al posto dell’anulare."
+      },
+      "ru": {
+        "label": "Ми и фа♯",
+        "tip": "Если рядом с высоким фа♯ стоит ми, сыграйте фа♯ средним пальцем правой руки вместо безымянного."
+      }
+    },
+    "forte-ab": {
+      "en": {
+        "label": "Strong A♭",
+        "tip": "For a fortissimo A♭, add the right middle and ring fingers to the usual fingering."
+      },
+      "de": {
+        "label": "Kräftiges As",
+        "tip": "Für ein As im Fortissimo zusätzlich den rechten Mittel- und Ringfinger aufsetzen."
+      },
+      "it": {
+        "label": "La♭ fortissimo",
+        "tip": "Per un La♭ in fortissimo aggiungi il medio e l’anulare della mano destra."
+      },
+      "ru": {
+        "label": "Громкое ля♭",
+        "tip": "Для ля♭ в фортиссимо добавьте к основной аппликатуре средний и безымянный пальцы правой руки."
+      }
+    },
+    "harmonic-c4": {
+      "en": {
+        "label": "Low C harmonic",
+        "tip": "Hold the low C fingering and overblow until G5 sounds."
+      },
+      "de": {
+        "label": "Oberton von c′",
+        "tip": "Tiefes C greifen und bis zum g″ überblasen."
+      },
+      "it": {
+        "label": "Armonico del Do4",
+        "tip": "Con la diteggiatura del Do grave aumenta la velocità dell’aria fino a ottenere il Sol5."
+      },
+      "ru": {
+        "label": "Обертон до4",
+        "tip": "Возьмите низкое до и ускорьте струю воздуха до появления соль5."
+      }
+    },
+    "harmonic-f4": {
+      "en": {
+        "label": "F4 harmonic",
+        "tip": "Play F4, then aim for C6 without changing any fingers."
+      },
+      "de": {
+        "label": "Oberton von f′",
+        "tip": "Das f′ greifen und ohne Griffwechsel zum c‴ überblasen."
+      },
+      "it": {
+        "label": "Armonico del Fa4",
+        "tip": "Suona il Fa4 e cerca il Do6 senza muovere le dita."
+      },
+      "ru": {
+        "label": "Обертон фа4",
+        "tip": "Сыграйте фа4 и ускорьте струю воздуха, чтобы на той же аппликатуре прозвучало до6."
+      }
+    },
+    "harmonic-g4": {
+      "en": {
+        "label": "G4 harmonic",
+        "tip": "Keep the G4 fingering as you overblow to D6."
+      },
+      "de": {
+        "label": "Oberton von g′",
+        "tip": "Mit dem Griff für g′ bis zum d‴ überblasen."
+      },
+      "it": {
+        "label": "Armonico del Sol4",
+        "tip": "Mantieni la posizione del Sol4 e aumenta la velocità dell’aria fino al Re6."
+      },
+      "ru": {
+        "label": "Обертон соль4",
+        "tip": "Сохраните аппликатуру соль4 и ускорьте струю воздуха, чтобы получить ре6."
+      }
+    },
+    "harmonic-c5": {
+      "en": {
+        "label": "C5 harmonic",
+        "tip": "Sound G6 with the C5 fingering by changing the air stream."
+      },
+      "de": {
+        "label": "Oberton von c″",
+        "tip": "Das c″ greifen und den Luftstrom so verändern, dass g‴ erklingt."
+      },
+      "it": {
+        "label": "Armonico del Do5",
+        "tip": "Mantieni la diteggiatura del Do5 e modifica il getto d’aria per ottenere il Sol6."
+      },
+      "ru": {
+        "label": "Обертон до5",
+        "tip": "Меняйте струю воздуха, пока на аппликатуре до5 не прозвучит соль6."
+      }
+    }
+  },
+  "notes": [
+    {
+      "midi": 60,
+      "pitch": "C4",
+      "fingerings": [
+        {
+          "id": "60-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3",
+            "lowc"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "60-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3",
+            "lowc"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 61,
+      "pitch": "C♯4",
+      "fingerings": [
+        {
+          "id": "61-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3",
+            "csharp"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "61-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3",
+            "csharp"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 62,
+      "pitch": "D4",
+      "fingerings": [
+        {
+          "id": "62-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "62-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 63,
+      "pitch": "D♯4",
+      "fingerings": [
+        {
+          "id": "63-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "63-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 64,
+      "pitch": "E4",
+      "fingerings": [
+        {
+          "id": "64-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "64-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 65,
+      "pitch": "F4",
+      "fingerings": [
+        {
+          "id": "65-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "65-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 66,
+      "pitch": "F♯4",
+      "fingerings": [
+        {
+          "id": "66-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r3",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "66-trill-e",
+          "variant": "trill-e",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r2",
+            "eb"
+          ],
+          "evidence": "trill",
+          "source": "taffanel",
+          "page": 70,
+          "location": "p. 50, E to F♯, upper note"
+        },
+        {
+          "id": "66-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "r3",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 67,
+      "pitch": "G4",
+      "fingerings": [
+        {
+          "id": "67-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "67-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 68,
+      "pitch": "G♯4",
+      "fingerings": [
+        {
+          "id": "68-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "gsharp",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "68-trill-ab",
+          "variant": "trill-ab",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "gsharp",
+            "eb"
+          ],
+          "evidence": "trill",
+          "source": "taffanel",
+          "page": 70,
+          "location": "p. 50, A♭ to B♭, footnote C"
+        }
+      ]
+    },
+    {
+      "midi": 69,
+      "pitch": "A4",
+      "fingerings": [
+        {
+          "id": "69-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "69-trill-a",
+          "variant": "trill-a",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "r1",
+            "eb"
+          ],
+          "evidence": "trill",
+          "source": "taffanel",
+          "page": 70,
+          "location": "p. 50, A to B♭, lower note"
+        },
+        {
+          "id": "69-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 70,
+      "pitch": "A♯4",
+      "fingerings": [
+        {
+          "id": "70-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "r1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "70-thumb-bb",
+          "variant": "thumb-bb",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "prill",
+          "page": 2,
+          "location": "Closed G♯ chart, ais/b, middle option"
+        },
+        {
+          "id": "70-lever-bb",
+          "variant": "lever-bb",
+          "keys": [
+            "thumb",
+            "l1",
+            "leverBb",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "prill",
+          "page": 2,
+          "location": "Closed G♯ chart, ais/b, left option"
+        }
+      ]
+    },
+    {
+      "midi": 71,
+      "pitch": "B4",
+      "fingerings": [
+        {
+          "id": "71-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "71-hold-ring",
+          "variant": "hold-ring",
+          "keys": [
+            "thumb",
+            "l1",
+            "r3",
+            "eb"
+          ],
+          "evidence": "passage",
+          "source": "altes",
+          "page": 6,
+          "location": "p. 254, Tableau D no. 1, lower octave instruction"
+        }
+      ]
+    },
+    {
+      "midi": 72,
+      "pitch": "C5",
+      "fingerings": [
+        {
+          "id": "72-standard",
+          "variant": "standard",
+          "keys": [
+            "l1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 20,
+          "location": "Chromatic chart, first register"
+        },
+        {
+          "id": "72-hold-d",
+          "variant": "hold-d",
+          "keys": [
+            "l1",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "evidence": "passage",
+          "source": "altes",
+          "page": 7,
+          "location": "p. 255, Tableau D no. 2, penultimate staff, bar 2"
+        }
+      ]
+    },
+    {
+      "midi": 73,
+      "pitch": "C♯5",
+      "fingerings": [
+        {
+          "id": "73-standard",
+          "variant": "standard",
+          "keys": [
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        },
+        {
+          "id": "73-tremolo-e",
+          "variant": "tremolo-e",
+          "keys": [
+            "r1",
+            "r2",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "altes",
+          "page": 10,
+          "location": "p. 258, Tableau D no. 5, lower system, C♯ to E tremolo"
+        }
+      ]
+    },
+    {
+      "midi": 74,
+      "pitch": "D5",
+      "fingerings": [
+        {
+          "id": "74-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        },
+        {
+          "id": "74-trill-d",
+          "variant": "trill-d",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "evidence": "trill",
+          "source": "taffanel",
+          "page": 70,
+          "location": "p. 50, D to E♭, lower note"
+        },
+        {
+          "id": "74-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 75,
+      "pitch": "D♯5",
+      "fingerings": [
+        {
+          "id": "75-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        },
+        {
+          "id": "75-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 76,
+      "pitch": "E5",
+      "fingerings": [
+        {
+          "id": "76-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        },
+        {
+          "id": "76-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 77,
+      "pitch": "F5",
+      "fingerings": [
+        {
+          "id": "77-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        },
+        {
+          "id": "77-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 78,
+      "pitch": "F♯5",
+      "fingerings": [
+        {
+          "id": "78-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r3",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        },
+        {
+          "id": "78-trill-e",
+          "variant": "trill-e",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r2",
+            "eb"
+          ],
+          "evidence": "trill",
+          "source": "taffanel",
+          "page": 70,
+          "location": "p. 50, E to F♯, upper note"
+        },
+        {
+          "id": "78-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "r3",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 79,
+      "pitch": "G5",
+      "fingerings": [
+        {
+          "id": "79-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        },
+        {
+          "id": "79-harmonic-c4",
+          "variant": "harmonic-c4",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "r2",
+            "r3",
+            "lowc"
+          ],
+          "evidence": "harmonic",
+          "source": "haslam",
+          "page": 65,
+          "location": "p. 63, low C example"
+        },
+        {
+          "id": "79-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 80,
+      "pitch": "G♯5",
+      "fingerings": [
+        {
+          "id": "80-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "gsharp",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        },
+        {
+          "id": "80-trill-ab",
+          "variant": "trill-ab",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "gsharp",
+            "eb"
+          ],
+          "evidence": "trill",
+          "source": "taffanel",
+          "page": 70,
+          "location": "p. 50, A♭ to B♭, footnote C"
+        },
+        {
+          "id": "80-soft-ab",
+          "variant": "soft-ab",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "gsharp",
+            "r1",
+            "r2",
+            "r3",
+            "csharp"
+          ],
+          "evidence": "passage",
+          "source": "taffanel",
+          "page": 71,
+          "location": "p. 51, special fingerings, Saint-Saëns example"
+        }
+      ]
+    },
+    {
+      "midi": 81,
+      "pitch": "A5",
+      "fingerings": [
+        {
+          "id": "81-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        },
+        {
+          "id": "81-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 82,
+      "pitch": "A♯5",
+      "fingerings": [
+        {
+          "id": "82-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "r1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        },
+        {
+          "id": "82-thumb-bb",
+          "variant": "thumb-bb",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "prill",
+          "page": 2,
+          "location": "Closed G♯ chart, ais/b, middle option"
+        },
+        {
+          "id": "82-lever-bb",
+          "variant": "lever-bb",
+          "keys": [
+            "thumb",
+            "l1",
+            "leverBb",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "prill",
+          "page": 2,
+          "location": "Closed G♯ chart, ais/b, left option"
+        }
+      ]
+    },
+    {
+      "midi": 83,
+      "pitch": "B5",
+      "fingerings": [
+        {
+          "id": "83-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        }
+      ]
+    },
+    {
+      "midi": 84,
+      "pitch": "C6",
+      "fingerings": [
+        {
+          "id": "84-standard",
+          "variant": "standard",
+          "keys": [
+            "l1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, second register"
+        },
+        {
+          "id": "84-harmonic-f4",
+          "variant": "harmonic-f4",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "r1",
+            "eb"
+          ],
+          "evidence": "harmonic",
+          "source": "haslam",
+          "page": 66,
+          "location": "p. 64, twelfths above F4 (see p. 63 for technique)"
+        }
+      ]
+    },
+    {
+      "midi": 85,
+      "pitch": "C♯6",
+      "fingerings": [
+        {
+          "id": "85-standard",
+          "variant": "standard",
+          "keys": [
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        }
+      ]
+    },
+    {
+      "midi": 86,
+      "pitch": "D6",
+      "fingerings": [
+        {
+          "id": "86-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l2",
+            "l3",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        },
+        {
+          "id": "86-harmonic-g4",
+          "variant": "harmonic-g4",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "eb"
+          ],
+          "evidence": "harmonic",
+          "source": "haslam",
+          "page": 66,
+          "location": "p. 64, twelfths above G4 (see p. 63 for technique)"
+        },
+        {
+          "id": "86-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l2",
+            "l3",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 87,
+      "pitch": "D♯6",
+      "fingerings": [
+        {
+          "id": "87-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "l3",
+            "gsharp",
+            "r1",
+            "r2",
+            "r3",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        },
+        {
+          "id": "87-trill-eb",
+          "variant": "trill-eb",
+          "keys": [
+            "thumb",
+            "l2",
+            "l3",
+            "gsharp",
+            "eb"
+          ],
+          "evidence": "trill",
+          "source": "taffanel",
+          "page": 70,
+          "location": "p. 50, high D to E♭, upper note"
+        },
+        {
+          "id": "87-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "l3",
+            "gsharp",
+            "r1",
+            "r2",
+            "r3",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 88,
+      "pitch": "E6",
+      "fingerings": [
+        {
+          "id": "88-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "r1",
+            "r2",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        },
+        {
+          "id": "88-attack-e",
+          "variant": "attack-e",
+          "keys": [
+            "thumb",
+            "l1",
+            "l2",
+            "r1",
+            "r2"
+          ],
+          "evidence": "diagram",
+          "source": "altes",
+          "page": 6,
+          "location": "p. 254, fortissimo column 1, blank E♭ row interpreted as released"
+        },
+        {
+          "id": "88-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l2",
+            "r1",
+            "r2",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 89,
+      "pitch": "F6",
+      "fingerings": [
+        {
+          "id": "89-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l3",
+            "r1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        },
+        {
+          "id": "89-trill-f",
+          "variant": "trill-f",
+          "keys": [
+            "thumb",
+            "l1",
+            "l3",
+            "r1",
+            "r3",
+            "eb"
+          ],
+          "evidence": "trill",
+          "source": "taffanel",
+          "page": 70,
+          "location": "p. 50, E♯ to F♯, lower note (E♯ = F)"
+        },
+        {
+          "id": "89-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l1",
+            "l3",
+            "r1",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 90,
+      "pitch": "F♯6",
+      "fingerings": [
+        {
+          "id": "90-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l3",
+            "r3",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        },
+        {
+          "id": "90-middle-fs",
+          "variant": "middle-fs",
+          "keys": [
+            "thumb",
+            "l1",
+            "l3",
+            "r2",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "brooke",
+          "page": 49,
+          "location": "p. 49, Auxiliary Fingerings, fourth column"
+        }
+      ]
+    },
+    {
+      "midi": 91,
+      "pitch": "G6",
+      "fingerings": [
+        {
+          "id": "91-standard",
+          "variant": "standard",
+          "keys": [
+            "l1",
+            "l2",
+            "l3",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        },
+        {
+          "id": "91-harmonic-c5",
+          "variant": "harmonic-c5",
+          "keys": [
+            "l1",
+            "eb"
+          ],
+          "evidence": "harmonic",
+          "source": "haslam",
+          "page": 66,
+          "location": "p. 64, twelfths above C5 (see p. 63 for technique)"
+        }
+      ]
+    },
+    {
+      "midi": 92,
+      "pitch": "G♯6",
+      "fingerings": [
+        {
+          "id": "92-standard",
+          "variant": "standard",
+          "keys": [
+            "l2",
+            "l3",
+            "gsharp",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        },
+        {
+          "id": "92-forte-ab",
+          "variant": "forte-ab",
+          "keys": [
+            "l2",
+            "l3",
+            "gsharp",
+            "r2",
+            "r3",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "altes",
+          "page": 6,
+          "location": "p. 254, fortissimo column 3"
+        }
+      ]
+    },
+    {
+      "midi": 93,
+      "pitch": "A6",
+      "fingerings": [
+        {
+          "id": "93-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l2",
+            "r1",
+            "eb"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        },
+        {
+          "id": "93-thumb-position",
+          "variant": "thumb-position",
+          "keys": [
+            "thumbBb",
+            "l2",
+            "r1",
+            "eb"
+          ],
+          "evidence": "rule",
+          "source": "prillText",
+          "page": 23,
+          "location": "p. 21, double-key substitution on the standard fingering"
+        }
+      ]
+    },
+    {
+      "midi": 94,
+      "pitch": "A♯6",
+      "fingerings": [
+        {
+          "id": "94-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "r1",
+            "trillD"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        }
+      ]
+    },
+    {
+      "midi": 95,
+      "pitch": "B6",
+      "fingerings": [
+        {
+          "id": "95-standard",
+          "variant": "standard",
+          "keys": [
+            "thumb",
+            "l1",
+            "l3",
+            "trillDs"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        }
+      ]
+    },
+    {
+      "midi": 96,
+      "pitch": "C7",
+      "fingerings": [
+        {
+          "id": "96-standard",
+          "variant": "standard",
+          "keys": [
+            "l1",
+            "l2",
+            "l3",
+            "gsharp",
+            "r1"
+          ],
+          "evidence": "diagram",
+          "source": "taffanel",
+          "page": 21,
+          "location": "Chromatic chart, third register"
+        }
+      ]
+    }
+  ]
+}

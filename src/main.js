@@ -1,4 +1,4 @@
-import { notes, contacts } from './fingerings.js';
+import { bibliography, choiceIndex, contacts, fingeringText, notes, referenceFor } from './fingerings.js';
 import { showPitch, showKeyChart, keyPreview } from './notation.js';
 import { playNote, setVolume, stopPlayback } from './audio.js';
 import {
@@ -19,7 +19,7 @@ const translatePage = bindPageTranslations();
 let language = initialLanguage();
 let copy = messages[language];
 let pitches;
-const fingeringText = item => (language === 'en' ? item : item[language]);
+get('bibliography').href = bibliography;
 
 const savedNote = readPreference('note');
 const savedIndex = notes.findIndex(note => note.title === savedNote);
@@ -35,11 +35,7 @@ const tuner = createTuner({
 });
 setupMetronome();
 
-const choices = notes.map(note => {
-  const label = readPreference('fingering-' + note.title);
-  const savedChoice = note.fingerings.findIndex(item => item.label === label);
-  return Math.max(0, savedChoice);
-});
+const choices = notes.map(note => choiceIndex(note, readPreference('fingering-' + note.title)));
 const currentFingering = () => notes[selected].fingerings[choices[selected]];
 const pianoKeys = [];
 const pianoScroll = get('piano-scroll');
@@ -239,7 +235,7 @@ function createFingeringOption(item, index) {
 
   const caption = document.createElement('span');
   caption.className = 'choice-caption';
-  caption.append(radio, fingeringText(item).label);
+  caption.append(radio, fingeringText(item, language).label);
 
   const label = document.createElement('label');
   label.className = 'fingering-option';
@@ -292,8 +288,8 @@ function renderNote(focus = false, animateRegister = false) {
 
 function renderFingering() {
   const item = currentFingering();
-  const { keys: pressedKeys, label } = item;
-  const description = fingeringText(item);
+  const { keys: pressedKeys } = item;
+  const description = fingeringText(item, language);
   const card = fingeringRow.children[choices[selected]];
   const right = card.offsetLeft + card.offsetWidth;
   if (card.offsetLeft < fingeringRow.scrollLeft) {
@@ -307,11 +303,7 @@ function renderFingering() {
   expandTip(false);
   fitTip();
 
-  const chart = choices[selected] === 0 ? 'bas' : 'alt';
-  // The reference chart pages start at C4, D5, and D6.
-  const register = selected < 14 ? 1 : selected < 26 ? 2 : 3;
-  const page = label === 'B♭ thumb position' ? 'fl_fing' : 'fl_' + chart + '_' + register;
-  get('reference').href = 'https://www.wfg.woodwind.org/flute/' + page + '.html';
+  get('reference').href = referenceFor(item);
 
   const thumbState = get('thumb-state');
   if (pressedKeys.includes('thumbBb')) {
@@ -328,7 +320,7 @@ function renderFingering() {
 
 fingeringRow.onchange = event => {
   choices[selected] = Number(event.target.value);
-  savePreference('fingering-' + notes[selected].title, currentFingering().label);
+  savePreference('fingering-' + notes[selected].title, currentFingering().id);
   renderFingering();
 };
 

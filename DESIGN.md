@@ -40,7 +40,7 @@ Verify every pitch against the selected reference, then inspect the rendered res
 
 The viewer uses [Grab3D's concert flute](https://grab3d.com/models/music/flute/), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The bundled GLB retains the source instrument and textures. Its keywork has been separated into movable pieces, with adapted touch positions for the G♯ lever, trill levers and low-foot keys. The mechanism is a visual approximation.
 
-The note table uses the basic fingerings from Timothy Reichard's Woodwind Fingering Guide, using the B-natural thumb, the index-finger B♭, and the C-foot high C. [First octave](https://www.wfg.woodwind.org/flute/fl_bas_1.html) · [Second octave](https://www.wfg.woodwind.org/flute/fl_bas_2.html) · [Third octave](https://www.wfg.woodwind.org/flute/fl_bas_3.html)
+[Flute Data](https://github.com/indieveed/flute-data#sources) supplies the note table, translations and source references. The web app bundles a tagged snapshot to keep practice available offline. Each choice links to its evidence in a historical method. The chart uses the B-natural thumb, index-finger B♭ and C-foot high C as its standard positions. Saved choices use stable fingering IDs. The app maps older English captions to the corresponding shapes and falls back to the standard when a shape has been retired.
 
 Run `npm install` and `npm start` to build and serve the guide locally on port 4173. The static production files are written to `dist/`. Offline caching requires localhost or HTTPS.
 

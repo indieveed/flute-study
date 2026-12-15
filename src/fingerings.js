@@ -1,7 +1,5 @@
-import { fingeringsFor } from './alternatives.js';
+import data from './data/fingerings.json' with { type: 'json' };
 
-// One primary fingering per pitch, with the B-natural thumb and the C-foot high C.
-// Reference: https://www.wfg.woodwind.org/flute/fl_bas_1.html through fl_bas_3.html.
 export const contacts = {
   thumb: ['Left', 'Thumb', 'B thumb key'], thumbBb: ['Left', 'Thumb', 'B♭ thumb key'],
   leverBb: ['Right', 'Index', 'B♭ lever'],
@@ -13,32 +11,46 @@ export const contacts = {
   trillD: ['Right', 'Middle', 'D trill'], trillDs: ['Right', 'Ring', 'D♯ trill']
 };
 
-const first = [
-  'thumb l1 l2 l3 r1 r2 r3 lowc',
-  'thumb l1 l2 l3 r1 r2 r3 csharp',
-  'thumb l1 l2 l3 r1 r2 r3',
-  'thumb l1 l2 l3 r1 r2 r3 eb',
-  'thumb l1 l2 l3 r1 r2 eb',
-  'thumb l1 l2 l3 r1 eb',
-  'thumb l1 l2 l3 r3 eb',
-  'thumb l1 l2 l3 eb',
-  'thumb l1 l2 l3 gsharp eb',
-  'thumb l1 l2 eb',
-  'thumb l1 r1 eb',
-  'thumb l1 eb'
-];
-const second = ['l1 eb', 'eb', 'thumb l2 l3 r1 r2 r3', 'thumb l2 l3 r1 r2 r3 eb', ...first.slice(4)];
-const third = [
-  'l1 eb', 'eb', 'thumb l2 l3 eb', 'thumb l1 l2 l3 gsharp r1 r2 r3 eb',
-  'thumb l1 l2 r1 r2 eb', 'thumb l1 l3 r1 eb', 'thumb l1 l3 r3 eb', 'l1 l2 l3 eb',
-  'l2 l3 gsharp eb', 'thumb l2 r1 eb', 'thumb r1 trillD', 'thumb l1 l3 trillDs',
-  'l1 l2 l3 gsharp r1'
-];
-const names = ['C', 'C♯/D♭', 'D', 'D♯/E♭', 'E', 'F', 'F♯/G♭', 'G', 'G♯/A♭', 'A', 'A♯/B♭', 'B'];
-export const notes = [...first, ...second, ...third].map((pattern, index) => {
-  const octave = 4 + Math.floor(index / 12);
-  const [name, alternate] = names[index % 12].split('/');
-  const title = name + octave;
-  const keys = pattern.split(' ');
-  return { name, title, octave, alternate: alternate && alternate + octave, fingerings: fingeringsFor(title, keys) };
+const flats = { 'C♯': 'D♭', 'D♯': 'E♭', 'F♯': 'G♭', 'G♯': 'A♭', 'A♯': 'B♭' };
+
+export const notes = data.notes.map(({ pitch: title, fingerings }) => {
+  const name = title.slice(0, -1);
+  const octave = Number(title.at(-1));
+  const alternate = flats[name] && flats[name] + octave;
+  return { name, title, octave, alternate, fingerings };
 });
+
+export const bibliography = 'https://github.com/indieveed/flute-data/tree/v' + data.version + '#sources';
+
+export function referenceFor(item) {
+  return data.sources[item.source].pdf + '#page=' + item.page;
+}
+
+export function fingeringText(item, language) {
+  return data.translations[item.variant][language];
+}
+
+// Earlier versions stored English captions. Resolve them only within the saved
+// pitch so a removed option never selects a different fingering with that label.
+const previousLabels = {
+  'trill-e': 'Middle-finger F♯',
+  'trill-ab': 'B♭ thumb position',
+  'trill-a': 'Slur with F',
+  'hold-ring': 'Slur with F♯',
+  'hold-d': 'Slur with D',
+  'tremolo-e': 'Slur with E',
+  'trill-d': 'D4 harmonic',
+  'soft-ab': 'Quiet harmonic',
+  'trill-eb': 'Slur from D6',
+  'attack-e': 'Firm attack',
+  'trill-f': 'Lower the pitch',
+  'middle-fs': 'Slur with E6',
+  'forte-ab': 'Loud passage'
+};
+
+export function choiceIndex(note, saved) {
+  const index = note.fingerings.findIndex(item =>
+    item.id === saved || (previousLabels[item.variant] ?? fingeringText(item, 'en').label) === saved
+  );
+  return Math.max(0, index);
+}

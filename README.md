@@ -1,6 +1,6 @@
 # Flute Study
 
-[Open Flute Study](https://indieveed.github.io/flute-study/) to explore all 37 notes from **C4 through C7** on a C-foot concert flute. Pick a note on the piano keyboard to hear it, see it on the staff, and watch the keys move on a rotatable 3D flute.
+[Open Flute Study](https://indieveed.github.io/flute-study/) to explore 81 fingerings for all 37 notes from **C4 through C7** on a C-foot concert flute. Pick a note on the piano keyboard to hear it, see it on the staff, and watch the keys move on a rotatable 3D flute.
 
 ![Flute Study showing the B♭4 lever fingering on the 3D flute, with three fingering diagrams, the piano keyboard, and staff notation.](docs/flute-study.png)
 
@@ -27,12 +27,28 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173). The server builds the site 
 
 ## Test and deploy
 
-- `node --test` runs the pitch detection and metronome tests.
+- `node --test` runs the fingering, pitch detection and metronome tests.
 - `npm run build` bundles the static site into `dist/`. Serve it over HTTPS or on localhost to enable microphone access and offline caching.
 - On pushes to `main`, the [GitHub Pages workflow](.github/workflows/pages.yml) runs the tests, builds the site, and deploys `dist/`.
 
 ## Fingerings and credits
 
-The [standard fingerings](src/fingerings.js) and [alternatives with practice tips](src/alternatives.js) draw on Timothy Reichard’s [Woodwind Fingering Guide](https://www.wfg.woodwind.org/flute/). The 3D model adapts [Grab3D’s concert flute](https://grab3d.com/models/music/flute/) (CC0). See [DESIGN.md](DESIGN.md) for the design decisions and model adaptations.
+The app bundles a [snapshot](src/data/fingerings.json) of [Flute Data](https://github.com/indieveed/flute-data) under its [MIT license](public/assets/flute-data-LICENSE.txt). Select **Source** to open the historical method at the page for the current fingering. The practice tips distinguish trills, harmonics and other special passages. The chart and translations work offline. The scanned methods require a connection.
+
+### Update the snapshot
+
+A regular build needs only this repository. For a data update, clone `indieveed/flute-data` alongside this checkout or fetch its latest tags. Choose a reviewed tag and run
+
+```sh
+npm run sync:fingerings -- v0.1.0
+node --test
+npm run build
+```
+
+Pass the path to another local clone after the tag if needed. The sync command copies the JSON and license from the tagged commit, ignoring uncommitted changes in the data checkout. Review and commit both files together. Make corrections upstream in Flute Data.
+
+### Other credits
+
+The 3D model adapts [Grab3D’s concert flute](https://grab3d.com/models/music/flute/) (CC0). See [DESIGN.md](DESIGN.md) for the design decisions and model adaptations.
 
 The code is available under the [MIT License](LICENSE). The University of Iowa recordings have separate credits and usage terms for [Sonja Feig’s flute samples](public/assets/flute-recording.txt) and [Yoo-Jung Chang’s cello samples](public/assets/cello-recording.txt).
